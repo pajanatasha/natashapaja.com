@@ -1,0 +1,470 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KODE OS Design System 4.0 — Natasha Paja</title>
+  <meta name="description" content="مكتبتنا الخاصة، مبنية من الصفر. مع بقية مصممي UI/UX في KODE، أعدتُ بناء نظام التصميم الذي يُصنع منه كل منتج في KODE.">
+  <link rel="canonical" href="https://www.natashapaja.com/ar/work/kode-design-system.html">
+  <link rel="alternate" hreflang="en" href="https://www.natashapaja.com/work/kode-design-system.html">
+  <link rel="alternate" hreflang="sq" href="https://www.natashapaja.com/sq/work/kode-design-system.html">
+  <link rel="alternate" hreflang="it" href="https://www.natashapaja.com/it/work/kode-design-system.html">
+  <link rel="alternate" hreflang="de" href="https://www.natashapaja.com/de/work/kode-design-system.html">
+  <link rel="alternate" hreflang="fr" href="https://www.natashapaja.com/fr/work/kode-design-system.html">
+  <link rel="alternate" hreflang="es" href="https://www.natashapaja.com/es/work/kode-design-system.html">
+  <link rel="alternate" hreflang="pt" href="https://www.natashapaja.com/pt/work/kode-design-system.html">
+  <link rel="alternate" hreflang="ar" href="https://www.natashapaja.com/ar/work/kode-design-system.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.natashapaja.com/work/kode-design-system.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Natasha Paja">
+  <meta property="og:title" content="KODE OS Design System 4.0 — Natasha Paja">
+  <meta property="og:description" content="مكتبتنا الخاصة، مبنية من الصفر. مع بقية مصممي UI/UX في KODE، أعدتُ بناء نظام التصميم الذي يُصنع منه كل منتج في KODE.">
+  <meta property="og:url" content="https://www.natashapaja.com/ar/work/kode-design-system.html">
+  <meta property="og:image" content="https://www.natashapaja.com/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Schoolbell&family=Inter:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=4">
+  <style>
+    /* KODE tokens, used only for the live specimens on this page */
+    .kds {
+      --k-primary: #0985ff; --k-primary-h: #50a7fc; --k-primary-a: #065db3;
+      --k-secondary: #f5f5f5; --k-accent: #fa6b2c;
+      --k-b01: #ffffff; --k-b02: #f6f6f6; --k-b03: #ededed; --k-b04: #e0e0e0; --k-b05: #b0b0b0;
+      --k-t01: #303345; --k-t02: #6b6d80; --k-t03: #a4a5b1;
+      --k-err: #da1414; --k-err-n: #fdecee; --k-ok: #4ac99b; --k-ok-n: #e9f9f3; --k-ok-t: #1f8f68;
+      --k-warn: #e38902; --k-warn-n: #fff5e5; --k-info: #70b6f6; --k-info-n: #eef6fe; --k-neu: #7383a4;
+      --k-shadow: 0 1px 2px rgba(48,51,69,.06); --k-shadow-dd: 0 4px 16px rgba(48,51,69,.14);
+      --k-focus: 0 0 0 2px #fff, 0 0 0 4px #0985ff;
+      font-family: "Manrope", system-ui, sans-serif; color: var(--k-t01);
+    }
+
+    /* Hero board */
+    .ds-hero { background: #0f1020; border-radius: 20px; padding: clamp(20px, 4vw, 48px); margin-top: 8px; overflow: hidden; position: relative; }
+    .ds-hero__grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 16px; }
+    .ds-hero__aa { color: #fff; font: 800 clamp(96px, 16vw, 220px)/.8 "Manrope", sans-serif; letter-spacing: -.06em; margin: 0 0 18px; }
+    .ds-hero__aa span { color: var(--k-primary); }
+    .ds-hero__meta { color: #9a9cb4; font: 400 12px/1.6 "Inter", sans-serif;  letter-spacing: .08em; }
+    .ds-hero__swatches { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 22px; }
+    .ds-hero__swatches i { aspect-ratio: 1; border-radius: 8px; display: block; }
+    .k-card { background: var(--k-b01); border-radius: 12px; padding: 16px; box-shadow: var(--k-shadow); }
+    .ds-hero__stack { display: grid; gap: 12px; }
+
+    /* Live components */
+    .k-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .k-btn { font: 600 14px/20px "Manrope", sans-serif; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; transition: background .15s, box-shadow .15s; }
+    .k-btn--primary { background: var(--k-primary); color: #fff; }
+    .k-btn--primary:hover { background: var(--k-primary-h); }
+    .k-btn--primary:active { background: var(--k-primary-a); }
+    .k-btn--secondary { background: var(--k-secondary); color: var(--k-t01); }
+    .k-btn--outline { background: #fff; color: var(--k-t01); box-shadow: inset 0 0 0 1px var(--k-b04); }
+    .k-btn--flat { background: transparent; color: var(--k-primary); }
+    .k-btn--accent { background: var(--k-accent); color: #fff; }
+    .k-btn:focus-visible { outline: none; box-shadow: var(--k-focus); }
+    .k-btn[disabled] { opacity: .5; cursor: not-allowed; }
+    .k-chip { font: 600 12px/16px "Manrope", sans-serif; padding: 4px 10px; border-radius: 9999px; display: inline-flex; gap: 6px; align-items: center; }
+    .k-chip::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+    .k-chip--err { background: var(--k-err-n); color: var(--k-err); }
+    .k-chip--ok { background: var(--k-ok-n); color: var(--k-ok-t); }
+    .k-chip--warn { background: var(--k-warn-n); color: #9a5c00; }
+    .k-chip--info { background: var(--k-info-n); color: #1e6fbe; }
+    .k-switch { width: 36px; height: 20px; border-radius: 9999px; background: var(--k-primary); position: relative; display: inline-block; }
+    .k-switch::after { content: ""; position: absolute; width: 16px; height: 16px; border-radius: 50%; background: #fff; top: 2px; right: 2px; box-shadow: 0 1px 2px rgba(0,0,0,.2); }
+    .k-switch--off { background: var(--k-b04); }
+    .k-switch--off::after { right: auto; left: 2px; }
+    .k-input { border: 1px solid var(--k-b04); border-radius: 8px; padding: 9px 12px; font: 400 14px "Manrope", sans-serif; color: var(--k-t03); background: #fff; }
+    .k-input--focus { border-color: var(--k-primary); box-shadow: 0 0 0 3px rgba(9,133,255,.15); color: var(--k-t01); }
+    .k-label { font: 600 12px/16px "Manrope", sans-serif; color: var(--k-t02); margin-bottom: 6px; display: block; }
+    .k-seg { display: inline-flex; background: var(--k-b02); border-radius: 10px; padding: 3px; gap: 2px; }
+    .k-seg span { font: 600 13px "Manrope", sans-serif; padding: 6px 12px; border-radius: 8px; color: var(--k-t02); }
+    .k-seg span.on { background: #fff; color: var(--k-t01); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .k-avatars { display: flex; }
+    .k-avatars b { width: 32px; height: 32px; border-radius: 50%; border: 2px solid #fff; margin-left: -6px; display: grid; place-items: center; font: 700 10px "Manrope", sans-serif; color: #fff; }
+    .k-avatars b:first-child { margin-left: 0; }
+    .k-acc { border-top: 1px solid var(--k-b03); }
+    .k-acc div { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--k-b03); }
+    .k-acc strong { font: 600 14px "Manrope", sans-serif; display: block; }
+    .k-acc small { font: 400 12px "Manrope", sans-serif; color: var(--k-t02); }
+    .k-count { font: 600 11px "Manrope", sans-serif; background: var(--k-b02); border-radius: 6px; padding: 2px 7px; color: var(--k-t02); }
+    .k-alert { border-radius: 10px; padding: 12px 14px; background: var(--k-warn-n); box-shadow: inset 0 0 0 1px #ffd9a0; font: 400 13px/1.45 "Manrope", sans-serif; }
+    .k-alert strong { display: block; font-weight: 700; }
+
+    /* Specimen sections */
+    .spec { margin-top: 28px; background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: clamp(18px, 3vw, 32px); }
+    .spec__head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 18px; }
+    .spec__head .label { color: var(--muted); }
+    .ramp { display: grid; grid-template-columns: repeat(9, 1fr); border-radius: 10px; overflow: hidden; height: 56px; box-shadow: inset 0 0 0 1px #e0e0e0; }
+    .ramp i { display: block; }
+    .status-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 16px; }
+    .status-grid div { border-radius: 10px; overflow: hidden; border: 1px solid var(--line); }
+    .status-grid i { display: block; height: 44px; }
+    .status-grid i + i { height: 22px; }
+    .status-grid span { display: block; font: 400 11px "Inter", sans-serif; padding: 8px 10px; color: var(--muted); }
+    .mosaic { display: grid; grid-template-columns: repeat(11, 1fr); gap: 6px; margin-top: 16px; }
+    .mosaic i { aspect-ratio: 1; border-radius: 50%; display: block; }
+    .type-ladder { display: grid; gap: 6px; }
+    .type-ladder div { display: grid; grid-template-columns: 90px 1fr; align-items: baseline; gap: 16px; border-bottom: 1px solid var(--line); padding: 8px 0; }
+    .type-ladder span { font: 400 12px "Inter", sans-serif; color: var(--muted); }
+    .type-ladder p { margin: 0; font-family: "Manrope", sans-serif; color: #303345; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .radii { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+    .radii div { text-align: center; }
+    .radii i { display: block; aspect-ratio: 1; background: #eef6fe; border: 1.5px solid #0985ff; border-radius: var(--r); max-width: 72px; margin: 0 auto; }
+    .radii span, .shadows span { display: block; font: 400 11px "Inter", sans-serif; color: var(--muted); margin-top: 8px; }
+    .shadows { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; padding: 18px; background: #f6f6f6; border-radius: 12px; }
+    .shadows i { display: block; height: 70px; background: #fff; border-radius: 10px; }
+    .arch { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: center; gap: 10px; }
+    .arch div { border: 1px solid var(--line); border-radius: 12px; padding: 14px; background: var(--bg-soft); }
+    .arch b { display: block; font: 500 11px "Inter", sans-serif;  letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
+    .arch code { font: 500 13px "Inter", sans-serif; color: var(--ink); }
+    .arch em { font-style: normal; color: var(--accent); font-size: 20px; }
+    .states { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; text-align: center; }
+    .states span { display: block; font: 400 11px "Inter", sans-serif; color: var(--muted); margin-top: 10px; }
+    .contrast { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 18px; }
+    .contrast div { border-radius: 12px; padding: 16px; font-family: "Manrope", sans-serif; }
+    .contrast strong { font: 700 28px/1 "Manrope", sans-serif; display: block; }
+    .contrast small { font: 500 11px "Inter", sans-serif; display: block; margin-top: 8px; opacity: .85; }
+    .owned { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 20px; }
+    .owned > div { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 16px; min-height: 130px; display: flex; flex-direction: column; justify-content: space-between; gap: 12px; }
+    .owned h4 { margin: 0; font: 500 12px "Inter", sans-serif;  letter-spacing: .06em; color: var(--muted); }
+    .k-cal { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; font: 600 11px "Manrope", sans-serif; text-align: center; color: var(--k-t02); }
+    .k-cal span { padding: 4px 0; border-radius: 6px; }
+    .k-cal .sel { background: var(--k-primary); color: #fff; }
+    .k-cal .rng { background: #eef6fe; color: #1e6fbe; }
+    .k-apps { display: grid; grid-template-columns: repeat(3, 28px); gap: 8px; }
+    .k-apps i { width: 28px; height: 28px; border-radius: 8px; display: block; }
+    .k-dd { border-radius: 10px; box-shadow: var(--k-shadow-dd); background: #fff; padding: 4px; font: 500 13px "Manrope", sans-serif; }
+    .k-dd div { padding: 6px 10px; border-radius: 6px; }
+    .k-dd .on { background: #eef6fe; color: #0985ff; }
+    .k-cells { display: grid; gap: 0; font: 500 13px "Manrope", sans-serif; }
+    .k-cells div { display: flex; justify-content: space-between; padding: 7px 0; border-bottom: 1px solid var(--k-b03); }
+    .k-cells span { color: var(--k-t02); }
+    .k-dots { display: flex; gap: 6px; }
+    .k-dots i { width: 6px; height: 6px; border-radius: 9999px; background: var(--k-b04); }
+    .k-dots i.on { width: 18px; background: var(--k-primary); }
+    .k-carousel { height: 54px; border-radius: 10px; background: linear-gradient(120deg, #a8cef1, #3682db 60%, #020b42); }
+
+    @media (max-width: 900px) {
+      .ds-hero__grid { grid-template-columns: 1fr; }
+      .shadows { grid-template-columns: repeat(2, 1fr); }
+      .owned { grid-template-columns: repeat(2, 1fr); }
+      .contrast { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 640px) {
+      .status-grid { grid-template-columns: repeat(2, 1fr); }
+      .mosaic { grid-template-columns: repeat(8, 1fr); }
+      .radii { grid-template-columns: repeat(3, 1fr); }
+      .arch { grid-template-columns: 1fr; }
+      .arch em { transform: rotate(90deg); justify-self: center; }
+      .states { grid-template-columns: repeat(3, 1fr); }
+      .owned { grid-template-columns: 1fr; }
+      .type-ladder div { grid-template-columns: 70px 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">انتقل إلى المحتوى</a>
+
+  <header class="nav">
+    <a href="../index.html" class="nav__logo">natasha</a>
+    <nav class="nav__links" aria-label="القائمة">
+      <a href="../index.html#work">أعمالي</a>
+      <a href="../index.html#services">ماذا أفعل</a>
+      <a href="../index.html#about">نبذة عني</a>
+    </nav>
+    <div class="nav__actions"><details class="lang"><summary aria-label="اللغة"><span class="lang__code">AR</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="lang__list"><li><a href="/work/kode-design-system.html" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="/sq/work/kode-design-system.html" lang="sq" hreflang="sq" data-lang="sq">Shqip</a></li><li><a href="/it/work/kode-design-system.html" lang="it" hreflang="it" data-lang="it">Italiano</a></li><li><a href="/de/work/kode-design-system.html" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/work/kode-design-system.html" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="/es/work/kode-design-system.html" lang="es" hreflang="es" data-lang="es">Español</a></li><li><a href="/pt/work/kode-design-system.html" lang="pt" hreflang="pt" data-lang="pt">Português</a></li><li><a href="/ar/work/kode-design-system.html" lang="ar" hreflang="ar" data-lang="ar" aria-current="true">العربية</a></li></ul></details><a href="../index.html#contact" class="btn btn--small">تواصل معي <span aria-hidden="true">↗</span></a></div>
+  </header>
+
+  <main id="main" class="cs">
+
+    <!-- Intro -->
+    <section class="cs__intro">
+      <a class="label cs__back" href="../index.html#work">→ كل الأعمال</a>
+      <p class="label">دراسة حالة 03 · نظام تصميم · سهولة الوصول</p>
+      <h1 class="cs__title">KODE OS Design System 4.0</h1>
+      <p class="cs__lead">مكتبتنا الخاصة، مبنية من الصفر. مع بقية مصممي UI/UX في KODE، أعدتُ بناء نظام التصميم الذي يُصنع منه كل منتج في KODE. انتقلنا من مكتبة طرف ثالث إلى مكتبة نملكها: أوضح وأكثر أمانًا وسهلة الوصول، وجاهزة للعمل مع الحكومة الأمريكية.</p>
+
+      <dl class="cs__meta">
+        <div><dt class="label">دوري</dt><dd>مصممة منتجات في فريق نظام التصميم: المراجعة، والأسس، ومجموعتي من المكونات، والانتقال إلى الكود</dd></div>
+        <div><dt class="label">الفريق</dt><dd>مصممو UI/UX في KODE، مع هندسة الواجهات</dd></div>
+        <div><dt class="label">الجدول الزمني</dt><dd>2026</dd></div>
+        <div><dt class="label">الأدوات</dt><dd>Figma, Cursor, Claude, React</dd></div>
+      </dl>
+    </section>
+
+    <!-- Hero board: live components -->
+    <figure class="cs__hero kds">
+      <div lang="en" class="ds-hero" role="img" aria-label="A board of KODE design system components: the Manrope type specimen, color swatches, buttons, status chips, a text input with focus, a segmented control, switches, avatars, an accordion and an alert.">
+        <div class="ds-hero__grid">
+          <div>
+            <p class="ds-hero__aa">Aa<span>.</span></p>
+            <p class="ds-hero__meta">Manrope · 12 — 24px · light / regular / medium / bold</p>
+            <div class="ds-hero__swatches" aria-hidden="true">
+              <i style="background:#0985ff"></i><i style="background:#065db3"></i><i style="background:#fa6b2c"></i><i style="background:#4ac99b"></i>
+              <i style="background:#e38902"></i><i style="background:#da1414"></i><i style="background:#7383a4"></i><i style="background:#303345"></i>
+              <i style="background:#a8cef1"></i><i style="background:#8dda71"></i><i style="background:#dab3f9"></i><i style="background:#fcc068"></i>
+              <i style="background:#7fd7cc"></i><i style="background:#e29398"></i><i style="background:#2fad96"></i><i style="background:#020b42;outline:1px solid #2a2c44"></i>
+            </div>
+          </div>
+          <div class="ds-hero__stack" aria-hidden="true">
+            <div class="k-card">
+              <div class="k-row">
+                <button class="k-btn k-btn--primary" tabindex="-1">Create work order</button>
+                <button class="k-btn k-btn--secondary" tabindex="-1">Cancel</button>
+                <button class="k-btn k-btn--flat" tabindex="-1">Details</button>
+              </div>
+              <div class="k-row" style="margin-top:12px">
+                <span class="k-chip k-chip--err">Critical</span><span class="k-chip k-chip--warn">Warning</span><span class="k-chip k-chip--ok">Resolved</span><span class="k-chip k-chip--info">Info</span>
+              </div>
+            </div>
+            <div class="k-card">
+              <span class="k-label">Building filter</span>
+              <div class="k-input k-input--focus">145 King St W</div>
+              <div class="k-row" style="margin-top:12px; justify-content:space-between">
+                <span class="k-seg"><span class="on">Day</span><span>Week</span><span>Month</span></span>
+                <span class="k-row"><span class="k-switch"></span><span class="k-switch k-switch--off"></span></span>
+                <span class="k-avatars"><b style="background:#3682db">MC</b><b style="background:#2fad96">DO</b><b style="background:#7b439e">JP</b></span>
+              </div>
+            </div>
+            <div class="k-alert"><strong>External source delayed</strong>Trend data may be incomplete for the last hour.</div>
+          </div>
+        </div>
+      </div>
+      <figcaption class="caption">مكونات ورموز KODE حقيقية، أُعيد بناؤها مباشرة في هذه الصفحة بقيم النظام نفسه.</figcaption>
+    </figure>
+
+    <!-- Numbers -->
+    <section class="cs__block">
+      <p class="label cs__kicker">نظرة سريعة</p>
+      <div class="kpis kpis--4">
+        <div class="kpi"><span class="kpi__num">167</span><span class="kpi__lab">متغيرات تصميم في Figma: قيم أولية ورموز وخطوط</span></div>
+        <div class="kpi"><span class="kpi__num">47</span><span class="kpi__lab">مكونات بُنيت في الكود، كل منها مرتبط بمصدره في Figma</span></div>
+        <div class="kpi"><span class="kpi__num">1,476</span><span class="kpi__lab">أيقونات: 297 أيقونة خاصة بـ KODE مع مجموعة مفتوحة المصدر</span></div>
+        <div class="kpi"><span class="kpi__num">100%</span><span class="kpi__lab">من المكونات موثقة مع قواعد سهولة الوصول</span></div>
+      </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">01 — المشكلة</p>
+      <div class="cs__body">
+        <h2>كنا نبني على مكتبة شخص آخر</h2>
+        <p>حتى الآن بُنيت منتجات KODE على Taiga UI، وهي مكتبة مكونات مفتوحة المصدر. ساعدتنا على البدء بسرعة، لكنها قيّدتنا مع نمو KODE:</p>
+        <ul class="cs__list">
+          <li><strong>ليست ملكنا:</strong> لم نتحكم بالكامل في شكل المكونات أو سلوكها أو تغيّرها مع كل تحديث.</li>
+          <li><strong>صعبة التوسيع:</strong> احتاجت المنتجات الجديدة إلى مكونات جديدة، وبناؤها فوق مكتبة عامة جعلها فوضوية وغير متسقة.</li>
+          <li><strong>الأمان:</strong> تعمل KODE الآن مع الحكومة الأمريكية، لذلك يجب أن يكون كل شيء آمنًا جدًا. امتلاك كودنا ومراجعته أكثر أمانًا من الاعتماد على كود خارجي لا نتحكم فيه.</li>
+          <li><strong>سهولة الوصول:</strong> كان الالتزام بمعايير سهولة الوصول من شروط العمل مع الحكومة الأمريكية، وكان علينا أن نثبته، مكونًا بعد مكون.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">02 — العملية</p>
+      <div class="cs__body">
+        <h2>من المراجعة إلى الكود، في خمس خطوات</h2>
+        <ol class="flow">
+          <li><span class="label">المراجعة</span><span>راجعنا كل ميزة في المنتج: أي المكونات استخدمت، وأين اختلفت، وأين فشلت في فحوص سهولة الوصول.</span></li>
+          <li><span class="label">الأسس</span><span>حددنا القاعدة التي يقوم عليها كل شيء: الألوان والخطوط والأشكال والظلال.</span></li>
+          <li><span class="label">المكونات</span><span>كان لكل مصمم مجموعة مكونات. ولكل مكون: كل نسخة وحجم وحالة وإصدار، مع أمثلة استخدام حقيقية.</span></li>
+          <li><span class="label">Figma</span><span>أُنجز كل شيء ورُوجع في Figma أولًا: مصدر واحد للحقيقة للفريق كله.</span></li>
+          <li><span class="label">الكود</span><span>ثم بنيناه في الكود باستخدام Cursor وClaude، مطابقًا لـ Figma تمامًا.</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Foundations -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">03 — الأسس</p>
+      <div class="cs__body">
+        <h2>قواعد قليلة، مستخدمة في كل مكان</h2>
+        <p>لكل قيمة اسم ووظيفة. القيم الخام في <em>القيم الأولية</em>. و<em>الرموز</em> تمنحها معنى، والمكونات تستخدم الرموز فقط. غيّر رمزًا مرة واحدة، فيتحدث كل منتج.</p>
+
+        <div class="spec kds">
+          <div class="arch">
+            <div><b>قيمة أولية</b><code>radius / 12</code></div><em aria-hidden="true">←</em>
+            <div><b>رمز</b><code>ui-radius-12</code></div><em aria-hidden="true">←</em>
+            <div><b>مكوّن</b><code>Card, Dropdown</code></div>
+          </div>
+        </div>
+
+        <!-- Color -->
+        <div class="spec kds">
+          <div class="spec__head"><h3 class="cs__h3" style="margin:0">اللون</h3><span class="label">4 مجموعات · أساس · حالة · نص · دعم</span></div>
+          <div lang="en" class="ramp" role="img" aria-label="Base grey ramp from white to black in nine steps">
+            <i style="background:#fff;border-right:1px solid #eee"></i><i style="background:#f6f6f6"></i><i style="background:#ededed"></i><i style="background:#e0e0e0"></i><i style="background:#b0b0b0"></i><i style="background:#959595"></i><i style="background:#808080"></i><i style="background:#333"></i><i style="background:#000"></i>
+          </div>
+          <div class="status-grid">
+            <div><i style="background:#da1414"></i><i style="background:#fdecee"></i><span>error</span></div>
+            <div><i style="background:#e38902"></i><i style="background:#fff5e5"></i><span>warning</span></div>
+            <div><i style="background:#4ac99b"></i><i style="background:#e9f9f3"></i><span>success</span></div>
+            <div><i style="background:#70b6f6"></i><i style="background:#eef6fe"></i><span>info</span></div>
+          </div>
+          <div lang="en" class="mosaic" role="img" aria-label="22 support colors for charts and categories">
+            <i style="background:#a8cef1"></i><i style="background:#3682db"></i><i style="background:#8dda71"></i><i style="background:#34b41f"></i><i style="background:#e29398"></i><i style="background:#b8474e"></i><i style="background:#fcc068"></i><i style="background:#ff8a00"></i><i style="background:#dab3f9"></i><i style="background:#7b439e"></i><i style="background:#fee797"></i>
+            <i style="background:#fcbb14"></i><i style="background:#ea97c4"></i><i style="background:#bd65a4"></i><i style="background:#7fd7cc"></i><i style="background:#2fad96"></i><i style="background:#d4aca2"></i><i style="background:#9d6f64"></i><i style="background:#d2e9a2"></i><i style="background:#aadc42"></i><i style="background:#a0c5df"></i><i style="background:#020b42"></i>
+          </div>
+          <p class="caption">لكل حالة لون قوي وخلفية ناعمة، لتبقى الشارات والتنبيهات مقروءة دائمًا. و22 لونًا داعمًا في أزواج فاتحة وداكنة للمخططات.</p>
+        </div>
+
+        <!-- Type -->
+        <div class="spec kds">
+          <div class="spec__head"><h3 class="cs__h3" style="margin:0">الخطوط</h3><span class="label">Manrope · one scale</span></div>
+          <div class="type-ladder">
+            <div><span>xl · 24</span><p style="font-size:24px;font-weight:700">Condenser tube fouling</p></div>
+            <div><span>l · 20</span><p style="font-size:20px;font-weight:600">Priority score 71 / 100</p></div>
+            <div><span>m · 16</span><p style="font-size:16px;font-weight:500">Confirm the root cause to release the work order</p></div>
+            <div><span>s · 14</span><p style="font-size:14px">Chiller CH-1 · 145 King St W · Central Plant</p></div>
+            <div><span>xs · 12</span><p style="font-size:12px;color:#6b6d80">Updated 6:00 AM · Last 7 days</p></div>
+          </div>
+        </div>
+
+        <!-- Shape + shadow -->
+        <div class="spec kds">
+          <div class="spec__head"><h3 class="cs__h3" style="margin:0">الشكل</h3><span class="label">مقياس الزوايا</span></div>
+          <div class="radii">
+            <div><i style="--r:2px"></i><span>2</span></div>
+            <div><i style="--r:6px"></i><span>6</span></div>
+            <div><i style="--r:10px"></i><span>10</span></div>
+            <div><i style="--r:16px"></i><span>16</span></div>
+            <div><i style="--r:24px"></i><span>24</span></div>
+            <div><i style="--r:9999px"></i><span>full</span></div>
+          </div>
+          <div class="spec__head" style="margin-top:28px"><h3 class="cs__h3" style="margin:0">الارتفاع</h3><span class="label">14 ظلًا · لكل منها وظيفة</span></div>
+          <div class="shadows">
+            <div><i style="box-shadow:0 1px 2px rgba(48,51,69,.06)"></i><span>card</span></div>
+            <div><i style="box-shadow:0 4px 16px rgba(48,51,69,.14)"></i><span>dropdown</span></div>
+            <div><i style="box-shadow:0 24px 48px rgba(0,0,0,.2)"></i><span>modal</span></div>
+            <div><i style="box-shadow:0 0 0 2px #fff, 0 0 0 4px #0985ff"></i><span>focus</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Components -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">04 — المكونات</p>
+      <div class="cs__body">
+        <h2>كل مكوّن، كل حالة</h2>
+        <p>تولى كل مصمم مسؤولية مجموعة مكونات وصممها بالكامل: كل النسخ والأحجام والحالات والإصدارات، مع أمثلة حقيقية من منتجات KODE. للزر مثلًا 11 مظهرًا و4 أحجام، بقواعد واضحة: إجراء رئيسي واحد لكل لوحة، وأسلوب مختلف لإجراءات الحذف.</p>
+
+        <h3 class="cs__h3">المكونات التي توليتُها</h3>
+        <p>غطى جزئي من المكتبة المكونات التي يلمسها الناس أكثر كل يوم، من عناصر التحكم البسيطة إلى الأجزاء المعقدة مثل التقويم ومبدّل التطبيقات.</p>
+        <div lang="en" class="owned kds" aria-label="Live examples of the components I owned">
+          <div><h4>Buttons</h4><div class="k-row"><button class="k-btn k-btn--primary" tabindex="-1">Save</button><button class="k-btn k-btn--outline" tabindex="-1">Export</button><button class="k-btn k-btn--accent" tabindex="-1">Delete</button></div></div>
+          <div><h4>Accordion</h4><div class="k-acc"><div><span><strong>Root cause</strong><small>2 candidates</small></span><span class="k-count">2</span></div><div><span><strong>Actions</strong><small>Held until confirmed</small></span><span class="k-count">3</span></div></div></div>
+          <div><h4>Calendar</h4><div class="k-cal"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span><span>3</span><span>4</span><span class="sel">5</span><span class="rng">6</span><span class="rng">7</span><span class="rng">8</span><span class="sel">9</span></div></div>
+          <div><h4>App switcher</h4><div class="k-apps"><i style="background:#0985ff"></i><i style="background:#4ac99b"></i><i style="background:#fa6b2c"></i><i style="background:#7b439e"></i><i style="background:#fcbb14"></i><i style="background:#2fad96"></i></div></div>
+          <div><h4>Dropdown</h4><div class="k-dd"><div class="on">145 King St W</div><div>200 King St W</div><div>333 Bay St</div></div></div>
+          <div><h4>Cells</h4><div class="k-cells"><div><span>Occurrences</span>9</div><div><span>Avg duration</span>23 h</div><div><span>Total cost</span>$7,950</div></div></div>
+          <div><h4>Avatars</h4><span class="k-avatars"><b style="background:#3682db">MC</b><b style="background:#2fad96">DO</b><b style="background:#7b439e">JP</b><b style="background:#b0b0b0">+2</b></span></div>
+          <div><h4>Cards</h4><div class="k-card" style="box-shadow:0 4px 16px rgba(48,51,69,.14)"><strong style="font:700 22px Manrope">12</strong><div style="font:500 12px Manrope;color:#6b6d80">Active faults</div></div></div>
+          <div><h4>Carousels</h4><div class="k-carousel"></div><div class="k-dots"><i class="on"></i><i></i><i></i><i></i></div></div>
+        </div>
+
+        <div class="shot" style="aspect-ratio: 1600 / 1000; margin-top: 28px">
+          <img lang="en" src="/work/images/ds/variants.jpg" alt="Accordion variants page in the coded workspace: the variant axes and live previews of the default, island and blocks appearances in small, medium and large sizes.">
+        </div>
+        <p class="caption">لكل مكون مصفوفة نسخ كاملة: هنا مكوّن accordion بكل المظاهر والأحجام.</p>
+      </div>
+    </section>
+
+    <!-- Accessibility -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">05 — سهولة الوصول</p>
+      <div class="cs__body">
+        <h2>سهل الوصول من الأساس، لا كإضافة</h2>
+        <p>لم تكن سهولة الوصول فحصًا أخيرًا. كانت جزءًا من كل مكون منذ البداية، فكل منتج يُبنى بالنظام سهل الوصول دون عمل إضافي.</p>
+
+        <div class="spec kds">
+          <div class="spec__head"><h3 class="cs__h3" style="margin:0">كل حالة مصممة</h3><span class="label">جرّب Tab هنا</span></div>
+          <div class="states">
+            <div><button class="k-btn k-btn--primary">Default</button><span>default</span></div>
+            <div><button class="k-btn k-btn--primary" style="background:#50a7fc" tabindex="-1">Hover</button><span>hover</span></div>
+            <div><button class="k-btn k-btn--primary" style="background:#065db3" tabindex="-1">Active</button><span>active</span></div>
+            <div><button class="k-btn k-btn--primary" style="box-shadow:0 0 0 2px #fff,0 0 0 4px #0985ff" tabindex="-1">Focus</button><span>focus ring</span></div>
+            <div><button class="k-btn k-btn--primary" disabled>Disabled</button><span>disabled</span></div>
+          </div>
+
+          <div class="spec__head" style="margin-top:28px"><h3 class="cs__h3" style="margin:0">تباين يمكن قراءته</h3><span class="label">WCAG ratios</span></div>
+          <div class="contrast">
+            <div style="background:#fff;color:#303345;box-shadow:inset 0 0 0 1px #e0e0e0"><strong>12.5:1</strong><small>text-01 on white · AAA</small></div>
+            <div style="background:#fff;color:#6b6d80;box-shadow:inset 0 0 0 1px #e0e0e0"><strong>5.1:1</strong><small>text-02 on white · AA</small></div>
+            <div style="background:#065db3;color:#fff"><strong>6.5:1</strong><small>white on primary-active · AA</small></div>
+            <div style="background:#fdecee;color:#da1414"><strong>4.5:1</strong><small>error on error-soft · AA</small></div>
+          </div>
+        </div>
+
+        <ul class="cs__list" style="margin-top:28px">
+          <li><strong>الدور:</strong> ما هو كل مكون لقارئات الشاشة (زر، مفتاح، شريط تمرير، جدول…).</li>
+          <li><strong>لوحة المفاتيح:</strong> كل شيء يعمل دون فأرة، مثل Enter وSpace للأزرار، أو مفاتيح الأسهم داخل مجموعة خيارات.</li>
+          <li><strong>التسميات:</strong> لكل عنصر تحكم اسم. الأزرار ذات الأيقونة فقط يجب أن تحمل تسمية، وتُعلن أخطاء النماذج لقارئات الشاشة.</li>
+          <li><strong>اللون ليس وحده أبدًا:</strong> تأتي الحالة دائمًا مع نص أو أيقونة، لا مع لون فقط.</li>
+        </ul>
+        <div class="shot" style="aspect-ratio: 1600 / 1000">
+          <img lang="en" src="/work/images/ds/a11y.jpg" alt="Button documentation page with sections for usage, variants, props, behavior and accessibility (role button, Enter and Space keys, visible text or aria-label).">
+        </div>
+        <p class="caption">ينتهي توثيق كل مكون بقواعد سهولة الوصول الخاصة به.</p>
+      </div>
+    </section>
+
+    <!-- Code -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">06 — من Figma إلى الكود</p>
+      <div class="cs__body">
+        <h2>مبني باستخدام Cursor وClaude، ومطابق لـ Figma</h2>
+        <p>بعد اكتمال Figma، نفّذنا المكتبة كلها في الكود باستخدام Cursor وClaude. لكل مكون في Figma توأم في الكود بالاسم نفسه، وخريطة تبقيهما متزامنين.</p>
+        <div class="spec kds">
+          <div class="arch">
+            <div><b>Figma</b><code>ui-button-default</code></div><em aria-hidden="true">⇄</em>
+            <div><b>Registry</b><code>variants · states · a11y</code></div><em aria-hidden="true">⇄</em>
+            <div><b>الكود</b><code>&lt;Button /&gt;</code></div>
+          </div>
+          <p class="caption">عندما يغيّر مصمم شيئًا في Figma، يُحدَّث المكون وتوثيقه ومعاينته المباشرة معًا.</p>
+        </div>
+        <div class="shot" style="aspect-ratio: 1600 / 1000; margin-top: 28px">
+          <img lang="en" src="/work/images/ds/playground.jpg" alt="Alert variants page: the tones (neutral, info, success, warning, error), a live preview of a warning alert, and a props table with controls to change the tone, title and description.">
+        </div>
+        <p class="caption">مساحة العمل الحية: معاينة مباشرة، وعناصر تحكم، وكود للنسخ، وأحجام أجهزة، ورابط إلى Figma في كل صفحة.</p>
+      </div>
+    </section>
+
+    <!-- Impact -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">07 — الأثر</p>
+      <div class="cs__body">
+        <h2>منتجات جديدة من أجزاء نملكها</h2>
+        <p>أثبت النظام نفسه فورًا. بنيتُ منه نموذج <a href="kode-ai2fdd.html">KODE AI²FDD</a> كاملًا: قوائم المشكلات والجداول والمرشحات واللوحات والخطوط الزمنية والمخططات، كلها من المكونات والرموز نفسها. ولأن الأجزاء كانت موجودة في الكود، تحرك المطورون بسرعة، ويبدو المنتج الجديد ويعمل كبقية KODE OS.</p>
+        <ul class="cs__list">
+          <li><strong>أسرع:</strong> تُركّب الشاشات الجديدة من أجزاء موجودة، لا من الصفر.</li>
+          <li><strong>متسق:</strong> مصدر واحد للحقيقة في Figma والكود، فتتطابق التصاميم والمنتجات.</li>
+          <li><strong>آمن وسهل الوصول:</strong> كودنا الخاص، مع سهولة الوصول في كل مكون.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Learnings -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">08 — ما تعلمته</p>
+      <div class="cs__body">
+        <h2>نظام التصميم منتج، لا ملف</h2>
+        <p>كانت المراجعة أثمن خطوة. أظهرت لنا بالضبط أين تنكسر المكونات القديمة، وأعطتنا قائمة واضحة للإصلاح بدل الآراء. والانتقال المبكر إلى الكود أحدث فرقًا كبيرًا: لا يكتمل المكون حقًا حتى يعمل في المتصفح، مع لوحة المفاتيح وقارئ الشاشة.</p>
+      </div>
+    </section>
+
+    <!-- Next -->
+    <a class="cs__next" href="gig.html">
+      <span class="label">المشروع التالي</span>
+      <span class="cs__next-title">GiG ←</span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Natasha</span>
+    <span class="label">تصميم Natasha</span>
+  </footer>
+
+  <script src="/script.js?v=4"></script>
+</body>
+</html>

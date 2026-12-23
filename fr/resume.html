@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Natasha Paja — CV</title>
+  <meta name="description" content="Je conçois des produits qui rendent le quotidien un peu plus simple : SaaS B2B complexes, outils de données et d&#39;IA, et les design systems qui les portent.">
+  <link rel="canonical" href="https://www.natashapaja.com/fr/resume.html">
+  <link rel="alternate" hreflang="en" href="https://www.natashapaja.com/resume.html">
+  <link rel="alternate" hreflang="sq" href="https://www.natashapaja.com/sq/resume.html">
+  <link rel="alternate" hreflang="it" href="https://www.natashapaja.com/it/resume.html">
+  <link rel="alternate" hreflang="de" href="https://www.natashapaja.com/de/resume.html">
+  <link rel="alternate" hreflang="fr" href="https://www.natashapaja.com/fr/resume.html">
+  <link rel="alternate" hreflang="es" href="https://www.natashapaja.com/es/resume.html">
+  <link rel="alternate" hreflang="pt" href="https://www.natashapaja.com/pt/resume.html">
+  <link rel="alternate" hreflang="ar" href="https://www.natashapaja.com/ar/resume.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.natashapaja.com/resume.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Natasha Paja">
+  <meta property="og:title" content="Natasha Paja — CV">
+  <meta property="og:description" content="Je conçois des produits qui rendent le quotidien un peu plus simple : SaaS B2B complexes, outils de données et d&#39;IA, et les design systems qui les portent.">
+  <meta property="og:url" content="https://www.natashapaja.com/fr/resume.html">
+  <meta property="og:image" content="https://www.natashapaja.com/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root { --ink:#1c1b19; --text:#3d3a35; --muted:#8a857b; --rule:#cbc5b8; --paper:#EFEBE3; --desk:#9a948a; --accent:#4F46E5; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--desk); color: var(--ink); font: 400 13.5px/1.6 "Inter", system-ui, sans-serif; -webkit-font-smoothing: antialiased; font-feature-settings: "cv11", "ss01"; }
+    a { color: inherit; text-decoration: none; }
+    a:hover { color: var(--accent); }
+    ul { list-style: none; }
+
+    .bar { max-width: 900px; margin: 0 auto; padding: 22px 0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500; color: #fff; }
+    .bar button { font: 500 14px "Inter", sans-serif; background: transparent; color: #fff; border: 1.5px solid #fff; border-radius: 99px; padding: 9px 20px; cursor: pointer; transition: background .2s, color .2s; }
+    .bar button:hover { background: #fff; color: var(--ink); }
+    .bar__actions { display: flex; align-items: center; gap: 10px; }
+    .lang { position: relative; }
+    .lang summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 9px 8px; }
+    .lang summary::-webkit-details-marker { display: none; }
+    .lang summary svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
+    .lang[open] summary svg { transform: rotate(180deg); }
+    .lang__list { position: absolute; z-index: 5; top: calc(100% + 8px); inset-inline-end: 0; min-width: 160px; padding: 6px; background: #fff; border-radius: 12px; color: var(--ink); }
+    .lang__list a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--text); text-align: start; }
+    .lang__list a:hover, .lang__list a[aria-current] { background: var(--paper); color: var(--ink); }
+
+    /* Sheet */
+    .sheet { width: 900px; max-width: calc(100% - 32px); margin: 0 auto 72px; background: var(--paper); padding: 84px 96px 72px; }
+
+    /* Intro */
+    .intro { display: grid; grid-template-columns: 1fr 230px; gap: 28px; align-items: start; padding-bottom: 40px; border-bottom: 1px solid var(--ink); }
+    .intro__text { justify-self: end; max-width: 300px; text-align: end; }
+    .name { font-size: 64px; font-weight: 500; letter-spacing: -0.045em; line-height: .95; }
+    .bio { margin-top: 16px; font-size: 13px; line-height: 1.6; color: var(--text); text-align: justify; text-align-last: end; hyphens: auto; }
+    .portrait img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.04); }
+    .portrait figcaption { margin-top: 12px; font-size: 13px; font-weight: 500; }
+
+    /* Meta row */
+    .meta { display: grid; grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 24px; padding: 28px 0 8px; }
+    .meta dt { font-weight: 600; font-size: 13px; }
+    .meta dd { color: var(--text); font-size: 13px; }
+    .meta .wa { color: var(--muted); font-size: 11px; }
+
+    /* Sections */
+    h2 { font-size: 16px; font-weight: 600; letter-spacing: -0.01em; margin: 40px 0 18px; }
+    .row { display: grid; grid-template-columns: 120px 1fr; gap: 0 20px; }
+    .row + .row { margin-top: 18px; }
+    .row time { font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; }
+    .row h3 { font-size: 13.5px; font-weight: 600; }
+    .row h3 + p.org { font-size: 13px; color: var(--ink); margin-top: 2px; }
+    .row p.desc { margin-top: 6px; color: var(--text); text-align: justify; hyphens: auto; }
+
+    .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 0 44px; }
+    .cols .row { grid-template-columns: 100px 1fr; }
+    .ruled { margin-top: 32px; padding-top: 4px; border-top: 1px solid var(--rule); }
+    .trio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 44px; margin-top: 32px; padding-top: 4px; border-top: 1px solid var(--rule); }
+    .list li { color: var(--text); line-height: 1.95; }
+    .list li b { color: var(--ink); font-weight: 500; }
+    .list--split li { display: flex; justify-content: space-between; gap: 12px; }
+    .list--split span { color: var(--muted); }
+
+    @media (max-width: 760px) {
+      .sheet { padding: 40px 24px; max-width: 100%; }
+      .intro { grid-template-columns: 1fr; }
+      .intro__text { justify-self: start; text-align: start; max-width: none; }
+      .bio { text-align: start; text-align-last: start; }
+      .portrait { max-width: 240px; }
+      .name { font-size: 52px; }
+      .meta, .cols, .trio { grid-template-columns: 1fr; gap: 14px; }
+      .row, .cols .row { grid-template-columns: 1fr; gap: 2px; }
+      .row p.desc { text-align: start; }
+      .bar { padding: 18px 16px; }
+    }
+
+    @page { size: A4; margin: 0; }
+    @media print {
+      body { background: var(--paper); font-size: 8.7px; line-height: 1.5; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .bar { display: none; }
+      .sheet { width: 210mm; height: 297mm; max-width: none; margin: 0; padding: 17mm 19mm 14mm; overflow: hidden; }
+      .intro { grid-template-columns: 1fr 44mm; gap: 6mm; padding-bottom: 7mm; }
+      .intro__text { justify-self: end; text-align: end; max-width: 62mm; }
+      .bio { text-align: justify; text-align-last: end; font-size: 8.6px; margin-top: 10px; }
+      .portrait { max-width: none; }
+      .portrait figcaption { font-size: 8.7px; margin-top: 7px; }
+      .name { font-size: 40px; }
+      .meta { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 5mm; padding: 5mm 0 0; }
+      .meta dt, .meta dd { font-size: 8.7px; }
+      h2 { font-size: 11px; margin: 7mm 0 3.5mm; }
+      .row, .cols .row { grid-template-columns: 24mm 1fr; gap: 0 4mm; }
+      .cols { grid-template-columns: 1fr 1fr; gap: 0 9mm; }
+      .cols .row { grid-template-columns: 18mm 1fr; }
+      .row + .row { margin-top: 3.2mm; }
+      .row time, .row h3, .row h3 + p.org { font-size: 8.7px; }
+      .row p.desc { margin-top: 3px; text-align: justify; }
+      .list li { line-height: 1.75; }
+      .trio { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 9mm; margin-top: 6mm; }
+      .ruled { margin-top: 4mm; }
+      .sheet { padding: 13mm 19mm 10mm; }
+      .intro { grid-template-columns: 1fr 38mm; padding-bottom: 5mm; }
+      .name { font-size: 36px; }
+      h2 { margin: 4.5mm 0 2.5mm; }
+      .row + .row { margin-top: 2.4mm; }
+      .trio { margin-top: 4mm; }
+      .meta { padding-top: 4mm; }
+      .meta .wa { font-size: 7.5px; }
+      .list li { line-height: 1.65; }
+      a { color: inherit; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bar">
+    <a href="index.html">← Retour au portfolio</a>
+    <div class="bar__actions"><details class="lang"><summary aria-label="Langue"><span class="lang__code">FR</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="lang__list"><li><a href="/resume.html" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="/sq/resume.html" lang="sq" hreflang="sq" data-lang="sq">Shqip</a></li><li><a href="/it/resume.html" lang="it" hreflang="it" data-lang="it">Italiano</a></li><li><a href="/de/resume.html" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/resume.html" lang="fr" hreflang="fr" data-lang="fr" aria-current="true">Français</a></li><li><a href="/es/resume.html" lang="es" hreflang="es" data-lang="es">Español</a></li><li><a href="/pt/resume.html" lang="pt" hreflang="pt" data-lang="pt">Português</a></li><li><a href="/ar/resume.html" lang="ar" hreflang="ar" data-lang="ar">العربية</a></li></ul></details><button type="button" onclick="window.print()">Télécharger le PDF</button></div>
+  </div>
+
+  <main class="sheet">
+    <header class="intro">
+      <div class="intro__text">
+        <h1 class="name">Natasha<br>Paja</h1>
+        <p class="bio">Je conçois des produits qui rendent le quotidien un peu plus simple : SaaS B2B complexes, outils de données et d'IA, et les design systems qui les portent. Douze ans d'art, de branding et de produit m'ont appris que le meilleur travail part d'une personne et d'un vrai problème.</p>
+      </div>
+      <figure class="portrait">
+        <img src="/images/natasha.jpg" alt="Natasha Paja">
+        <figcaption>Senior Product Designer</figcaption>
+      </figure>
+    </header>
+
+    <dl class="meta">
+      <div><dt>Portfolio</dt><dd><a href="https://www.natashapaja.com" target="_blank" rel="noopener">Nat Portfolio</a></dd></div>
+      <div><dt>E-mail</dt><dd><a href="mailto:pajanatasha@gmail.com">pajanatasha@gmail.com</a></dd></div>
+      <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/natashap-paja/" target="_blank" rel="noopener">in/natashap-paja</a></dd></div>
+      <div><dt>Téléphone</dt><dd><a href="tel:+38349398021">+383 49 398 021</a><br><a href="https://wa.me/355697474166" target="_blank" rel="noopener">+355 69 747 4166</a> <span class="wa">WhatsApp</span></dd></div>
+    </dl>
+
+    <section class="ruled">
+      <h2>Expérience</h2>
+      <div class="row">
+        <time>2024 – Aujourd'hui</time>
+        <div>
+          <h3>Product Designer</h3>
+          <p class="org">KODE Labs</p>
+          <p class="desc">Product Designer dans une entreprise SaaS B2B, où je dirige le design de Diagnostics dans KODE OS, sa plateforme de bâtiments intelligents : détection de défauts, alarmes et analyses. Je travaille de bout en bout : de la recherche et de l'analyse de données aux parcours, à l'UI, aux prototypes et aux tests avec des ingénieurs et des clients. J'ai dirigé le design d'AI²FDD, le diagnostic assisté par l'IA, et contribué à reconstruire le design system de KODE OS pour la sécurité et l'accessibilité, de Figma au code.</p>
+        </div>
+      </div>
+      <div class="row">
+        <time>2023 – 2024</time>
+        <div>
+          <h3>UI/UX Designer</h3>
+          <p class="org">Tactica</p>
+          <p class="desc">J'ai dirigé les principaux projets UI/UX de l'agence : sites web et produits numériques pour de grands clients en Allemagne et aux États-Unis, de la recherche et de l'UX à l'UI pour ordinateur et mobile. J'ai refondu le site de Tactica : 25 pages issues d'un seul système réutilisable, avec des modèles pour les pages SEO locales et les articles.</p>
+        </div>
+      </div>
+      <div class="row">
+        <time>2021 – 2023</time>
+        <div>
+          <h3>UI/UX Designer</h3>
+          <p class="org">ATIS Software Factory</p>
+          <p class="desc">J'ai conçu de grands systèmes d'entreprise, des tableaux de bord et des applications web et mobiles pour de grands clients, surtout en Italie et en Espagne. Recherche, architecture de l'information, design d'interaction et visuel, prototypes et tests d'utilisabilité, en lien étroit avec les chefs de produit, les partenaires métier et les ingénieurs pour définir les besoins et la feuille de route.</p>
+        </div>
+      </div>
+      <div class="row">
+        <time>2019 – 2021</time>
+        <div>
+          <h3>Product Designer</h3>
+          <p class="org">Teuta Company</p>
+          <p class="desc">J'ai dirigé l'identité visuelle et l'expérience produit d'une marque grand public en croissance : concepts de marque, packaging, visuels de campagne et interfaces numériques de l'entreprise, avec des points de contact cohérents et faciles à utiliser.</p>
+        </div>
+      </div>
+      <div class="row">
+        <time>2014 – 2019</time>
+        <div>
+          <h3>Graphic Designer</h3>
+          <p class="org">Brander Co, Digicom Albania, Freelance</p>
+          <p class="desc">Identités de marque, motion graphics, campagnes et print, ainsi que les premiers projets web pour des clients de nombreux secteurs. La base du savoir-faire visuel et du récit que j'apporte aujourd'hui au design produit.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="ruled">
+      <h2>Formation</h2>
+      <div class="row">
+        <time>2012 – 2017</time>
+        <div>
+          <h3>MSc + BSc, Génie chimique</h3>
+          <p class="org">Université de Tirana</p>
+        </div>
+      </div>
+      <div class="row">
+        <time>2021</time>
+        <div>
+          <h3>Design de produits numériques · Motion design</h3>
+          <p class="org">Cours Udemy</p>
+        </div>
+      </div>
+      <div class="row">
+        <time>2015</time>
+        <div>
+          <h3>Certification en design graphique</h3>
+          <p class="org">Centre de formation professionnelle 1, Tirana (DRFPP)</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="trio">
+      <section>
+        <h2>Compétences</h2>
+        <ul class="list">
+          <li>Stratégie produit</li>
+          <li>Recherche et tests utilisateurs</li>
+          <li>Design d'interaction et UI</li>
+          <li>Design systems</li>
+          <li>Produits de données et d'IA</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Outils</h2>
+        <ul class="list">
+          <li>Figma · FigJam</li>
+          <li>Cursor · Claude</li>
+          <li>Adobe Creative Cloud</li>
+          <li>Jira · GitHub</li>
+          <li>Miro · Webflow</li>
+        </ul>
+      </section>
+      <section>
+        <h2>Langues</h2>
+        <ul class="list list--split">
+          <li><b>Albanais</b><span>Langue maternelle</span></li>
+          <li><b>Anglais</b><span>Courant</span></li>
+          <li><b>Italien</b><span>Intermédiaire</span></li>
+          <li><b>Français</b><span>Notions</span></li>
+          <li><b>Espagnol</b><span>Notions</span></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <script src="/script.js?v=4"></script>
+</body>
+</html>

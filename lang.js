@@ -1,4 +1,4 @@
-// First visit: open the homepage in the language of the visitor's country.
+// First visit: open the page in the language of the visitor's country.
 // The country comes from the device's time zone, so nothing is sent anywhere.
 // A language picked in the menu is remembered and always wins.
 (function () {
@@ -27,5 +27,5 @@
     if (/^Europe\/(Belgrade|Skopje|Podgorica|Pristina)$/.test(tz)) pick = first(['sq']) || 'en';
     if (/^America\/(Toronto|Montreal)$/.test(tz) && mine[0] === 'fr') pick = 'fr';
   }
-  if (pick && pick !== 'en') location.replace('/' + pick + '/' + location.search + location.hash);
+  if (pick && pick !== 'en') location.replace('/' + pick + location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
 })();

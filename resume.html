@@ -3,9 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script src="lang.js?v=2"></script>
   <title>Natasha Paja — Resume</title>
   <meta name="description" content="Resume of Natasha Paja, senior product designer: B2B SaaS, data and AI products, design systems.">
   <link rel="canonical" href="https://www.natashapaja.com/resume.html">
+  <link rel="alternate" hreflang="en" href="https://www.natashapaja.com/resume.html">
+  <link rel="alternate" hreflang="sq" href="https://www.natashapaja.com/sq/resume.html">
+  <link rel="alternate" hreflang="it" href="https://www.natashapaja.com/it/resume.html">
+  <link rel="alternate" hreflang="de" href="https://www.natashapaja.com/de/resume.html">
+  <link rel="alternate" hreflang="fr" href="https://www.natashapaja.com/fr/resume.html">
+  <link rel="alternate" hreflang="es" href="https://www.natashapaja.com/es/resume.html">
+  <link rel="alternate" hreflang="pt" href="https://www.natashapaja.com/pt/resume.html">
+  <link rel="alternate" hreflang="ar" href="https://www.natashapaja.com/ar/resume.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.natashapaja.com/resume.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Natasha Paja">
   <meta property="og:title" content="Natasha Paja — Resume">
@@ -27,15 +37,24 @@
     .bar { max-width: 900px; margin: 0 auto; padding: 22px 0; display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-weight: 500; color: #fff; }
     .bar button { font: 500 14px "Inter", sans-serif; background: transparent; color: #fff; border: 1.5px solid #fff; border-radius: 99px; padding: 9px 20px; cursor: pointer; transition: background .2s, color .2s; }
     .bar button:hover { background: #fff; color: var(--ink); }
+    .bar__actions { display: flex; align-items: center; gap: 10px; }
+    .lang { position: relative; }
+    .lang summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: 4px; padding: 9px 8px; }
+    .lang summary::-webkit-details-marker { display: none; }
+    .lang summary svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s; }
+    .lang[open] summary svg { transform: rotate(180deg); }
+    .lang__list { position: absolute; z-index: 5; top: calc(100% + 8px); inset-inline-end: 0; min-width: 160px; padding: 6px; background: #fff; border-radius: 12px; color: var(--ink); }
+    .lang__list a { display: block; padding: 9px 12px; border-radius: 8px; color: var(--text); text-align: start; }
+    .lang__list a:hover, .lang__list a[aria-current] { background: var(--paper); color: var(--ink); }
 
     /* Sheet */
     .sheet { width: 900px; max-width: calc(100% - 32px); margin: 0 auto 72px; background: var(--paper); padding: 84px 96px 72px; }
 
     /* Intro */
     .intro { display: grid; grid-template-columns: 1fr 230px; gap: 28px; align-items: start; padding-bottom: 40px; border-bottom: 1px solid var(--ink); }
-    .intro__text { justify-self: end; max-width: 300px; text-align: right; }
+    .intro__text { justify-self: end; max-width: 300px; text-align: end; }
     .name { font-size: 64px; font-weight: 500; letter-spacing: -0.045em; line-height: .95; }
-    .bio { margin-top: 16px; font-size: 13px; line-height: 1.6; color: var(--text); text-align: justify; text-align-last: right; hyphens: auto; }
+    .bio { margin-top: 16px; font-size: 13px; line-height: 1.6; color: var(--text); text-align: justify; text-align-last: end; hyphens: auto; }
     .portrait img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: 50% 30%; filter: grayscale(1) contrast(1.04); }
     .portrait figcaption { margin-top: 12px; font-size: 13px; font-weight: 500; }
 
@@ -66,13 +85,13 @@
     @media (max-width: 760px) {
       .sheet { padding: 40px 24px; max-width: 100%; }
       .intro { grid-template-columns: 1fr; }
-      .intro__text { justify-self: start; text-align: left; max-width: none; }
-      .bio { text-align: left; text-align-last: left; }
+      .intro__text { justify-self: start; text-align: start; max-width: none; }
+      .bio { text-align: start; text-align-last: start; }
       .portrait { max-width: 240px; }
       .name { font-size: 52px; }
       .meta, .cols, .trio { grid-template-columns: 1fr; gap: 14px; }
       .row, .cols .row { grid-template-columns: 1fr; gap: 2px; }
-      .row p.desc { text-align: left; }
+      .row p.desc { text-align: start; }
       .bar { padding: 18px 16px; }
     }
 
@@ -82,8 +101,8 @@
       .bar { display: none; }
       .sheet { width: 210mm; height: 297mm; max-width: none; margin: 0; padding: 17mm 19mm 14mm; overflow: hidden; }
       .intro { grid-template-columns: 1fr 44mm; gap: 6mm; padding-bottom: 7mm; }
-      .intro__text { justify-self: end; text-align: right; max-width: 62mm; }
-      .bio { text-align: justify; text-align-last: right; font-size: 8.6px; margin-top: 10px; }
+      .intro__text { justify-self: end; text-align: end; max-width: 62mm; }
+      .bio { text-align: justify; text-align-last: end; font-size: 8.6px; margin-top: 10px; }
       .portrait { max-width: none; }
       .portrait figcaption { font-size: 8.7px; margin-top: 7px; }
       .name { font-size: 40px; }
@@ -115,7 +134,7 @@
 <body>
   <div class="bar">
     <a href="index.html">← Back to portfolio</a>
-    <button type="button" onclick="window.print()">Download PDF</button>
+    <div class="bar__actions"><details class="lang"><summary aria-label="Language"><span class="lang__code">EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="lang__list"><li><a href="/resume.html" lang="en" hreflang="en" data-lang="en" aria-current="true">English</a></li><li><a href="/sq/resume.html" lang="sq" hreflang="sq" data-lang="sq">Shqip</a></li><li><a href="/it/resume.html" lang="it" hreflang="it" data-lang="it">Italiano</a></li><li><a href="/de/resume.html" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/resume.html" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="/es/resume.html" lang="es" hreflang="es" data-lang="es">Español</a></li><li><a href="/pt/resume.html" lang="pt" hreflang="pt" data-lang="pt">Português</a></li><li><a href="/ar/resume.html" lang="ar" hreflang="ar" data-lang="ar">العربية</a></li></ul></details><button type="button" onclick="window.print()">Download PDF</button></div>
   </div>
 
   <main class="sheet">
@@ -239,5 +258,6 @@
       </section>
     </div>
   </main>
+  <script src="script.js?v=4"></script>
 </body>
 </html>

@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GiG، سوق للتعلم الإلكتروني — Natasha Paja</title>
+  <meta name="description" content="منصة واحدة، وخمسة أنواع من المستخدمين. صممتُ GiG، وهي سوق للتعلم الإلكتروني يأخذ فيها المتعلمون الدورات، ويدرّس فيها المدربون وجهات التدريب ويكسبون، وتدرّب فيها الشركات فرقها.">
+  <link rel="canonical" href="https://www.natashapaja.com/ar/work/gig.html">
+  <link rel="alternate" hreflang="en" href="https://www.natashapaja.com/work/gig.html">
+  <link rel="alternate" hreflang="sq" href="https://www.natashapaja.com/sq/work/gig.html">
+  <link rel="alternate" hreflang="it" href="https://www.natashapaja.com/it/work/gig.html">
+  <link rel="alternate" hreflang="de" href="https://www.natashapaja.com/de/work/gig.html">
+  <link rel="alternate" hreflang="fr" href="https://www.natashapaja.com/fr/work/gig.html">
+  <link rel="alternate" hreflang="es" href="https://www.natashapaja.com/es/work/gig.html">
+  <link rel="alternate" hreflang="pt" href="https://www.natashapaja.com/pt/work/gig.html">
+  <link rel="alternate" hreflang="ar" href="https://www.natashapaja.com/ar/work/gig.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.natashapaja.com/work/gig.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Natasha Paja">
+  <meta property="og:title" content="GiG، سوق للتعلم الإلكتروني — Natasha Paja">
+  <meta property="og:description" content="منصة واحدة، وخمسة أنواع من المستخدمين. صممتُ GiG، وهي سوق للتعلم الإلكتروني يأخذ فيها المتعلمون الدورات، ويدرّس فيها المدربون وجهات التدريب ويكسبون، وتدرّب فيها الشركات فرقها.">
+  <meta property="og:url" content="https://www.natashapaja.com/ar/work/gig.html">
+  <meta property="og:image" content="https://www.natashapaja.com/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Schoolbell&family=Inter:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=4">
+  <style>
+    .roles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 20px; }
+    .roles div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .roles b { display: block; width: 10px; height: 10px; border-radius: 50%; margin-bottom: 10px; }
+    .roles strong { display: block; font-weight: 500; font-size: 15px; }
+    .roles span { color: var(--muted); font-size: 13px; }
+    .attempts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }
+    .attempts i { height: 36px; border-radius: 6px; background: var(--bg-soft); border: 1px dashed var(--line); display: grid; place-items: center; font: 500 12px var(--mono); color: var(--muted); font-style: normal; }
+    .attempts i.f { background: #f9e3e3; border-color: #efb9b9; color: #b23b3b; }
+    .attempts i.p { background: #e3f4ea; border-color: #b5ddc4; color: #2e7d50; }
+    .status-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+    .status-row span { font: 500 12px var(--mono); padding: 6px 10px; border-radius: 99px; background: #fff; border: 1px solid var(--line); }
+    .status-row em { font-style: normal; color: var(--muted); }
+    @media (max-width: 900px) { .roles { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Laptop + phone mockups */
+    .laptop { margin: 8px auto 0; max-width: 980px; }
+    .laptop__screen { background: #111; border-radius: 18px 18px 6px 6px; padding: 14px 14px 18px; aspect-ratio: 16 / 10; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); }
+    .laptop__screen img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    .laptop__base { height: 16px; margin: 0 -5%; background: linear-gradient(#d9d6cf, #b9b5ac); border-radius: 0 0 14px 14px; position: relative; }
+    .laptop__base::after { content: ""; position: absolute; left: 50%; top: 0; width: 120px; height: 6px; margin-left: -60px; background: #a8a49b; border-radius: 0 0 8px 8px; }
+    .phones { display: flex; justify-content: center; gap: clamp(16px, 5vw, 56px); margin-top: 8px; flex-wrap: wrap; }
+    .phone { width: 280px; background: #111; border-radius: 42px; padding: 12px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); position: relative; }
+    .phone::before { content: ""; position: absolute; top: 18px; left: 50%; width: 80px; height: 20px; margin-left: -40px; background: #111; border-radius: 12px; z-index: 2; }
+    .phone__screen { border-radius: 32px; overflow-y: auto; aspect-ratio: 9 / 19.5; background: #fff; overscroll-behavior: contain; scrollbar-width: none; }
+    .phone__screen::-webkit-scrollbar { display: none; }
+    .phone__screen img { display: block; width: 100%; height: auto; }
+    .laptop__screen:focus-visible, .phone__screen:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .cs__live { margin-top: 24px; }
+    .phone { width: 214px; padding: 10px; border-radius: 36px; }
+    .phones { gap: 18px; flex-wrap: nowrap; }
+    .phone::before { top: 15px; width: 64px; height: 16px; margin-left: -32px; }
+    .phone__screen { border-radius: 28px; }
+    @media (max-width: 760px) { .phones { flex-wrap: wrap; } .phone { width: 240px; } }
+    .hint { font: 500 12px var(--mono); color: var(--accent); margin-inline-end: 8px; }
+
+    /* GiG UI rebuilt, faithful to the Figma design */
+    .g-ui { --g-ink:#141414; --g-lime:#eef2a5; --g-lav:#dcdcfb; --g-violet:#7d55f5; --g-serif:"Raleway",sans-serif; --g-head:"Inter Tight",sans-serif; font-family: var(--g-serif); color:#1b1b1b; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#fff; margin-top:20px; }
+    .g-head { background:var(--g-ink); height:52px; display:flex; align-items:center; gap:22px; padding:0 22px; }
+    .g-head__logo { height:24px; width:auto; }
+    .g-head__menu { color:#fff; font:400 12px "Raleway",sans-serif; white-space:nowrap; }
+    .g-head__menu i { font-style:normal; font-size:11px; opacity:.8; }
+    .g-head__icons { margin-left:auto; display:flex; align-items:center; gap:16px; }
+    .g-head__icons svg { width:18px; height:18px; fill:none; stroke:#fff; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+    .g-head__avatar { width:22px; height:22px; border-radius:50%; background:#b9a5ff; display:block; }
+    .g-class__body { display:grid; grid-template-columns:238px 1fr; background:#f4f4f4; }
+    .g-lessons { padding:18px 16px; font-size:12px; background:#f4f4f4; }
+    .g-lessons__top { display:flex; justify-content:space-between; gap:8px; }
+    .g-lessons__top strong { font-family:var(--g-head); font-size:15px; font-weight:600; line-height:1.25; }
+    .g-progress { height:4px; background:#e2e2e2; border-radius:9px; overflow:hidden; margin-top:14px; }
+    .g-progress em { display:block; height:100%; background:var(--g-violet); }
+    .g-progress__scale { display:flex; justify-content:space-between; font:400 9px "Raleway",sans-serif; color:#888; margin-top:4px; }
+    .g-pill { display:inline-block; font:500 10px "Raleway",sans-serif; background:var(--g-lav); color:#4b3bb3; padding:4px 10px; border-radius:99px; margin:10px 0 8px; }
+    .g-lessons ul { list-style:none; margin:0; padding:0; border-top:1px solid #ddd; }
+    .g-lessons li { display:flex; gap:10px; align-items:flex-start; padding:9px 8px; border-bottom:1px solid #e3e3e3; font-weight:600; font-size:11.5px; }
+    .g-lessons li small { display:block; font:400 10px "Raleway",sans-serif; color:#777; margin-top:3px; }
+    .g-lessons li b { width:14px; height:14px; border-radius:50%; border:1.5px solid #9a9a9a; flex:none; margin-top:1px; position:relative; }
+    .g-lessons li.done { background:#eeeafd; }
+    .g-lessons li.done b { background:var(--g-ink); border-color:var(--g-ink); }
+    .g-lessons li.done b::after { content:""; position:absolute; left:3.5px; top:1.5px; width:3px; height:6px; border:solid #fff; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); }
+    .g-lessons li.now { background:var(--g-ink); color:#fff; }
+    .g-lessons li.now b { border-color:#fff; }
+    .g-lessons li.now small { color:#bbb; }
+    .g-cert { margin-top:14px; background:#c3b2ff; border-radius:14px; padding:14px; display:flex; align-items:center; gap:12px; font-weight:700; font-size:13px; }
+    .g-cert img { width:44px; height:auto; border-radius:4px; }
+    .g-cert small { display:block; font:400 10px "Raleway",sans-serif; color:#3a2d7a; }
+    .g-class__main { padding:18px; background:#fff; min-width:0; }
+    .g-video { position:relative; border-radius:6px; overflow:hidden; aspect-ratio:1258/688; }
+    .g-video img { width:100%; height:100%; object-fit:cover; display:block; }
+    .g-link { display:block; font:500 10px "Raleway",sans-serif; color:var(--g-violet); margin:10px 0; }
+    .g-coursetabs { display:flex; flex-wrap:wrap; gap:2px; background:var(--g-lav); padding:8px 10px; }
+    .g-coursetabs span { font:400 10.5px "Raleway",sans-serif; padding:5px 7px; white-space:nowrap; color:#333; }
+    .g-coursetabs span.on { font-weight:600; color:var(--g-ink); box-shadow:inset 0 -2px 0 var(--g-ink); }
+    .g-h4 { font-family:var(--g-head); font-size:15px; margin:16px 0 8px; font-weight:600; }
+    .g-meta { display:flex; gap:8px; }
+    .g-meta span { font:400 10px "Raleway",sans-serif; padding:4px 12px; border-radius:99px; background:#f1f1f1; }
+    .g-meta .lime { background:var(--g-lime); }
+    .g-meta .lav { background:var(--g-lav); }
+    .g-dash__body { display:grid; grid-template-columns:150px 1fr; }
+    .g-dash__side { background:var(--g-ink); padding:22px 16px; display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .g-dash__photo { width:84px; height:84px; border-radius:50%; object-fit:cover; }
+    .g-dash__side a { font:400 10px var(--g-serif); color:#b9a5ff; }
+    .g-btn { background:var(--g-violet); color:#fff; font:400 10.5px var(--g-serif); padding:7px 18px; border-radius:99px; white-space:nowrap; }
+    .g-dash__side nav { align-self:stretch; border-top:1px solid #333; margin-top:8px; padding-top:10px; display:grid; gap:2px; }
+    .g-dash__side nav span { display:flex; align-items:center; gap:10px; color:#fff; font:400 12px var(--g-serif); padding:9px 6px; }
+    .g-dash__side nav span.on { color:#b9a5ff; }
+    .g-dash__side nav svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linejoin:round; }
+    .g-dash__main { padding:20px 14px; min-width:0; }
+    .g-tabs { display:flex; flex-wrap:wrap; gap:6px; padding-bottom:12px; border-bottom:1px solid #ddd; }
+    .g-tabs span { font:400 11px "Raleway",sans-serif; padding:6px 12px; border-radius:99px; border:1px solid #1b1b1b; white-space:nowrap; }
+    .g-tabs span.on { background:var(--g-ink); color:#fff; }
+    .g-filters { display:flex; flex-wrap:wrap; gap:10px 14px; margin:14px 0; }
+    .g-filters label { font:400 10.5px "Raleway",sans-serif; display:flex; align-items:center; gap:6px; white-space:nowrap; }
+    .g-filters .sel { background:var(--g-lime); padding:6px 12px; border-radius:99px; display:inline-flex; gap:14px; align-items:center; }
+    .g-filters .sel.wide { min-width:110px; justify-content:space-between; }
+    .g-filters i { font-style:normal; }
+    .g-tablewrap { overflow-x:auto; }
+    .g-table { width:100%; border-collapse:collapse; font:400 10px "Raleway",sans-serif; }
+    .g-table th { background:var(--g-lav); text-align:left; font-weight:400; padding:9px 5px; white-space:nowrap; }
+    .g-table td { padding:11px 5px; border-bottom:1px solid #1b1b1b; white-space:nowrap; color:#555; }
+    .g-table td.c1 { color:var(--g-violet); }
+    .g-table td.c2 { color:#1f9d57; }
+    .g-table td.c3 { color:#d6337a; }
+    @media (max-width: 760px) {
+      .g-dash__body { grid-template-columns: 1fr; }
+      .g-dash__side { display: none; }
+      .g-class__body { grid-template-columns: 1fr; }
+      .g-head__menu { display: none; }
+      .phone { width: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">انتقل إلى المحتوى</a>
+
+  <header class="nav">
+    <a href="../index.html" class="nav__logo">natasha</a>
+    <nav class="nav__links" aria-label="القائمة">
+      <a href="../index.html#work">أعمالي</a>
+      <a href="../index.html#services">ماذا أفعل</a>
+      <a href="../index.html#about">نبذة عني</a>
+    </nav>
+    <div class="nav__actions"><details class="lang"><summary aria-label="اللغة"><span class="lang__code">AR</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="lang__list"><li><a href="/work/gig.html" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="/sq/work/gig.html" lang="sq" hreflang="sq" data-lang="sq">Shqip</a></li><li><a href="/it/work/gig.html" lang="it" hreflang="it" data-lang="it">Italiano</a></li><li><a href="/de/work/gig.html" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/work/gig.html" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="/es/work/gig.html" lang="es" hreflang="es" data-lang="es">Español</a></li><li><a href="/pt/work/gig.html" lang="pt" hreflang="pt" data-lang="pt">Português</a></li><li><a href="/ar/work/gig.html" lang="ar" hreflang="ar" data-lang="ar" aria-current="true">العربية</a></li></ul></details><a href="../index.html#contact" class="btn btn--small">تواصل معي <span aria-hidden="true">↗</span></a></div>
+  </header>
+
+  <main id="main" class="cs">
+
+    <!-- Intro -->
+    <section class="cs__intro">
+      <a class="label cs__back" href="../index.html#work">→ كل الأعمال</a>
+      <p class="label">دراسة حالة 04 · تعلّم إلكتروني · سوق إلكتروني</p>
+      <h1 class="cs__title">GiG</h1>
+      <p class="cs__lead">منصة واحدة، وخمسة أنواع من المستخدمين. صممتُ GiG، وهي سوق للتعلم الإلكتروني يأخذ فيها المتعلمون الدورات، ويدرّس فيها المدربون وجهات التدريب ويكسبون، وتدرّب فيها الشركات فرقها. من البحث وخريطة الموقع إلى أكثر من مئة شاشة لسطح المكتب والجوال.</p>
+
+      <dl class="cs__meta">
+        <div><dt class="label">دوري</dt><dd>مصممة UI/UX: البحث، وخريطة الموقع، ومسارات المستخدم، والمخططات، وتصميم الواجهة، والجوال، والمكونات</dd></div>
+        <div><dt class="label">الفريق</dt><dd>مالك المنتج، ومحلل أعمال، وفريق تطوير خارجي</dd></div>
+        <div><dt class="label">الجدول الزمني</dt><dd>2023 – 2024</dd></div>
+        <div><dt class="label">المرحلة</dt><dd>متاح الآن، ويستخدمه المتعلمون والمدربون</dd></div>
+      </dl>
+      <a class="btn cs__live" href="https://gig.education/" target="_blank" rel="noopener">زيارة gig.education <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <!-- Hero -->
+    <figure class="cs__hero">
+      <div class="laptop">
+        <div lang="en" class="laptop__screen" tabindex="0" aria-label="GiG home page design, scrollable">
+          <img lang="en" src="/work/images/gig/home.jpg" alt="GiG home page design: hero with an illustration and a call to action, live courses, why GiG, recommended courses, skill categories, trending courses, discounts, instructors, partners, testimonials, become a part of GiG, contact form, FAQ and footer.">
+        </div>
+        <div class="laptop__base"></div>
+      </div>
+      <figcaption class="caption"><span class="hint">↕ مرّر داخل الشاشة</span> الصفحة الرئيسية من التصميم النهائي، من الأعلى إلى الأسفل. الشاشات باللغة الألبانية.</figcaption>
+    </figure>
+
+    <!-- Numbers -->
+    <section class="cs__block">
+      <p class="label cs__kicker">نظرة سريعة</p>
+      <div class="kpis kpis--4">
+        <div class="kpi"><span class="kpi__num">5</span><span class="kpi__lab">أنواع مستخدمين، لكل منها مسار ولوحة تحكم</span></div>
+        <div class="kpi"><span class="kpi__num">20+</span><span class="kpi__lab">أقسام في خريطة الموقع</span></div>
+        <div class="kpi"><span class="kpi__num">100+</span><span class="kpi__lab">شاشات لسطح المكتب، مع نسخة كاملة للجوال</span></div>
+        <div class="kpi"><span class="kpi__num">3</span><span class="kpi__lab">أنواع أسئلة في الاختبار النهائي: اختيار من متعدد، صح/خطأ، مطابقة</span></div>
+      </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">01 — التحدي</p>
+      <div class="cs__body">
+        <h2>خمسة أشخاص، وخمس مهام مختلفة، ومنتج واحد</h2>
+        <p>تُصمم معظم منصات الدورات لشخص واحد: المتعلم. كان على GiG أن يخدم خمسة، ولكل منهم حاجة مختلفة من الدورات نفسها:</p>
+        <div class="roles">
+          <div><b style="background:#3b82f6"></b><strong>المتعلم</strong><span>يجد الدورات ويشتريها ويكملها</span></div>
+          <div><b style="background:#22a35a"></b><strong>المدرب</strong><span>ينشئ الدورات ويكسب</span></div>
+          <div><b style="background:#7c3aed"></b><strong>جهة التدريب</strong><span>تدير فريقًا من المدربين</span></div>
+          <div><b style="background:#e4572e"></b><strong>الشركة</strong><span>تدرّب الموظفين</span></div>
+          <div><b style="background:#334e7a"></b><strong>المشرف</strong><span>يوافق ويراقب</span></div>
+        </div>
+        <p style="margin-top:20px">الجزء الصعب كان جعل الحساب الواحد ينتقل بين الأدوار بوضوح. يستطيع المتعلم أن يتقدم ليصبح مدربًا، وبعد الموافقة يحتفظ بالدورين وينتقل بينهما دون حساب ثانٍ.</p>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">02 — العملية</p>
+      <div class="cs__body">
+        <h2>من البحث إلى نسخة أولى تعمل</h2>
+        <ol class="flow">
+          <li><span class="label">البحث</span><span>درستُ منصات الدورات الموجودة وما يمكن أن يضيفه الذكاء الاصطناعي: مقاطع تعريفية قصيرة للدورات، وإجابات مولّدة، وفحص أصالة الواجبات، وتصحيح بمساعدة الذكاء الاصطناعي.</span></li>
+          <li><span class="label">خريطة الموقع</span><span>أكثر من 20 قسمًا، من الصفحات العامة إلى لوحة كل دور، ليتفق الفريق على النطاق قبل أي تصميم.</span></li>
+          <li><span class="label">مسارات المستخدم</span><span>مسار لكل نوع مستخدم، خطوة بخطوة، في خريطة واحدة بلون لكل دور.</span></li>
+          <li><span class="label">المخططات الأولية</span><span>تخطيطات بسيطة للصفحات الأساسية: الرئيسية، ودوراتي، والمدربون، ومن نحن، والمدونة.</span></li>
+          <li><span class="label">الواجهة والجوال</span><span>التصميم البصري الكامل لسطح المكتب، ثم كل شاشة أساسية للجوال.</span></li>
+          <li><span class="label">التسليم</span><span>عملتُ عن قرب مع المطورين: تابعنا كل صفحة، وحددنا ما ينقص، وصممتُ الفجوات عند ظهورها.</span></li>
+        </ol>
+        <div class="shot" style="aspect-ratio: 3540 / 2040"><img lang="en" src="/work/images/gig/sitemap.jpg" alt="Low-fidelity site map: a home page node at the top branching into more than 20 sections, each listing its page blocks."></div>
+        <p class="caption">خريطة الموقع: كل أقسام المنصة في صفحة واحدة.</p>
+      </div>
+    </section>
+
+    <!-- Key decisions -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">03 — القرارات الرئيسية</p>
+      <div class="cs__body">
+        <h2>أربعة قرارات شكّلت المنتج</h2>
+
+        <article class="decision">
+          <span class="label">القرار 1</span>
+          <h3>كل ما يخص الدورة في مكان واحد</h3>
+          <p>عندما يبدأ المتعلم دورة، تصبح صفحتها فصله الدراسي، مع تبويبات لكل ما يحتاجه: <em>نظرة عامة</em>، و<em>المواد</em>، و<em>الجدول</em> (تذكيرات بالبريد للدراسة)، و<em>الملاحظات</em> المحفوظة عند الثانية الدقيقة من الفيديو، و<em>الرسائل</em> إلى المدرب، و<em>منتدى النقاش</em>، و<em>التقييمات</em>. كل درس مكتمل يحصل على علامة، فيبقى التقدم ظاهرًا دائمًا.</p>
+          <div lang="en" class="g-ui g-class" role="img" aria-label="The course material view in Albanian: lesson list with checkmarks and progress on the left, the lesson video on the right, and the course tabs below it.">
+            <div class="g-head"><img src="/work/images/gig/logo.png" alt="" class="g-head__logo"><span class="g-head__menu">Shiko kurset <i>⌄</i></span><span class="g-head__menu">Instruktorët</span><span class="g-head__menu">Më Shumë <i>⌄</i></span><span class="g-head__icons"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b class="g-head__avatar"></b></span></div>
+            <div class="g-class__body">
+              <aside class="g-lessons">
+                <div class="g-lessons__top"><strong>Masterclass në Dizajn Grafik</strong><span>×</span></div>
+                <div class="g-progress"><em style="width:40%"></em></div>
+                <div class="g-progress__scale"><span>0%</span><span>50%</span><span>100%</span></div>
+                <span class="g-pill">Përmbajtja</span>
+                <ul>
+                  <li class="done"><b></b><span>Moduli 1: Hyrje në Dizajn Grafik<small>◷ 12 min</small></span></li>
+                  <li class="done"><b></b><span>Moduli 2: Si krijohet një imazh?<small>◷ 18 min</small></span></li>
+                  <li class="now"><b></b><span>Moduli 3: Ngjyrat<small>◷ 24 min</small></span></li>
+                  <li><b></b><span>Bazat e teorisë së ngjyrave<small>◷ 9 min</small></span></li>
+                  <li><b></b><span>Kombinimet e ngjyrave dhe ndikimi i tyre<small>◷ 15 min</small></span></li>
+                </ul>
+                <div class="g-cert"><img src="/work/images/gig/cert.png" alt=""><span>Certifikata<small>pas testit përfundimtar</small></span></div>
+              </aside>
+              <div class="g-class__main">
+                <div class="g-video"><img src="/work/images/gig/video.jpg" alt=""></div>
+                <a class="g-link">Moduli 1: Përmbledhje ▷</a>
+                <div class="g-coursetabs"><span>Pasqyra e kursit</span><span class="on">Materialet</span><span>Transkripti</span><span>Orari</span><span>Shënimet</span><span>Mesazhet</span><span>Forumi</span><span>Kuizi</span><span>Vlerësimet</span></div>
+                <h4 class="g-h4">Materialet</h4>
+                <div class="g-meta"><span class="lime">24 min</span><span>4 leksione</span><span class="lav">Shqip</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="caption">عرض مواد الدورة من تصميم Figma، أُعيد بناؤه لتظهر الأجزاء التي تبدو مكسورة في الملف (أيقونات الوحدات وخطوط التبويبات ونصوص القائمة) كما أُريد لها.</p>
+          <p class="decision__trade"><span class="label">المقايضة</span> تبويبات كثيرة في صفحة واحدة. في المقابل، لا يغادر المتعلمون الدورة أبدًا للعثور على المساعدة أو الملاحظات أو المدرب.</p>
+        </article>
+
+        <article class="decision">
+          <span class="label">القرار 2</span>
+          <h3>شهادة لها معنى</h3>
+          <p>اختبارات قصيرة داخل الدروس تبقي المتعلمين على المسار: يجيبون قبل المتابعة. وللحصول على الشهادة، يجتازون اختبارًا نهائيًا محدد الوقت بثلاثة أنواع من الأسئلة. لديهم 5 محاولات. إذا فشلت كلها، تعود الدورة إلى الدرس الأول، فتعني الشهادة دائمًا أن المتعلم يعرف المادة حقًا.</p>
+          <figure class="cs__chart">
+            <figcaption class="label">الاختبار النهائي: 5 محاولات للنجاح</figcaption>
+            <div lang="en" class="attempts" role="img" aria-label="Five attempts: two failed, one passed, two unused.">
+              <i class="f">1 · لا</i><i class="f">2 · لا</i><i class="p">3 · نعم</i><i>4</i><i>5</i>
+            </div>
+            <p class="caption">لكل محاولة وقت محدد. ويحدد المدرب نقاط كل سؤال ودرجة النجاح.</p>
+          </figure>
+          
+          <p class="decision__trade"><span class="label">المقايضة</span> أكثر صرامة من معظم المنصات، وقد يزعج ذلك بعض المتعلمين. لكنه يجعل الشهادة جديرة بأن تُعرض على صاحب عمل.</p>
+        </article>
+
+        <article class="decision">
+          <span class="label">القرار 3</span>
+          <h3>الثقة: كل مدرب وكل دورة تُراجع</h3>
+          <p>يستطيع أي شخص أن يتعلم، لكن ليس أن يدرّس. يتقدم المدربون ويوافق عليهم مشرف. وتمر الدورات بمراجعة جودة قبل نشرها. صممتُ حالات واضحة للاثنين، ليعرف الجميع دائمًا أين هم:</p>
+          <div class="status-row"><span>قيد الانتظار</span><em>←</em><span>نشط</span><em>أو</em><span>مرفوض</span></div>
+          <div class="status-row"><span>مُرسل</span><em>←</em><span>قيد المراجعة</span><em>←</em><span>يحتاج إلى تعديل</span><em>أو</em><span>منشور</span></div>
+          <p class="decision__trade" style="margin-top:20px"><span class="label">المقايضة</span> النشر أبطأ على المدربين. والجودة أعلى للمتعلمين، وهذا ما يجعلهم يدفعون.</p>
+        </article>
+
+        <article class="decision">
+          <span class="label">القرار 4</span>
+          <h3>المدربون يديرون عملًا، فأعطهم البيانات</h3>
+          <p>في لوحة المدرب قسم <em>الأداء</em> بخمسة تبويبات: نظرة عامة، والطلاب، والتقييمات، والتفاعل مع الدورات، والزيارات والتحويل. يجيب عن الأسئلة التي يطرحها المدربون فعلًا: كم طالبًا يكمل الدورة؟ أي المحاضرات يعيدون مشاهدتها؟ من أين يأتي المشترون؟ كم كسبتُ هذا الشهر؟</p>
+          <div lang="en" class="g-ui g-dash" role="img" aria-label="Instructor dashboard in Albanian, Performance area, course engagement tab: black sidebar with profile photo and menu, tabs, filters and a table of three courses.">
+            <div class="g-head"><img src="/work/images/gig/logo.png" alt="" class="g-head__logo"><span class="g-head__menu">Shiko kurset <i>⌄</i></span><span class="g-head__menu">Instruktorët</span><span class="g-head__menu">Më Shumë <i>⌄</i></span><span class="g-head__icons"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b class="g-head__avatar"></b></span></div>
+            <div class="g-dash__body">
+              <aside class="g-dash__side">
+                <img src="/work/images/gig/avatar.jpg" alt="" class="g-dash__photo">
+                <a>Shiko profilin tënd publik</a>
+                <span class="g-btn">Kompleto profilin</span>
+                <nav>
+                  <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Kursi</> <span><svg viewBox="0 0 24 24"><path d="M4 5h16v10H8l-4 4z"/></svg>Komunikim</> <span class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 15l4-4 3 3 4-5"/></svg>Performanca</> <span><svg viewBox="0 0 24 24"><path d="M12 3l3 3-3 3-3-3zM6 9l3 3-3 3-3-3zM18 9l3 3-3 3-3-3zM12 15l3 3-3 3-3-3z"/></svg>Resurset</> <span><svg viewBox="0 0 24 24"><path d="M14 6l4 4-8 8H6v-4zM4 20h16"/></svg>Mjetet</>
+                </nav>
+              </aside>
+              <div class="g-dash__main">
+                <div class="g-tabs"><span>Pasqyra e kursit</span><span>Student</span><span>Vlerësimet</span><span class="on">Përfshirja në kurs</span><span>Trafiku dhe konvertimet</span><span>Testet</span></div>
+                <div class="g-filters">
+                  <label>Kursi <span class="sel wide">Të gjitha <i>⌄</i></span></label>
+                  <label>Renditur sipas <span class="sel">Më të fundit <i>⌄</i></span></label>
+                  <label>Statusi <span class="sel">Të gjitha <i>⌄</i></span></label>
+                  <label>Data <span class="sel">Zgjedh</span></label>
+                </div>
+                <div class="g-tablewrap">
+                  <table class="g-table">
+                    <thead><tr><th>Titulli i kursit</th><th>Kohëzgjatja</th><th>Certifikata</th><th>Fillimi</th><th>Kursi të përfunduara</th><th>Paraqitja</th><th>Linku i GIG</th><th>Promovo linkun</th></tr></thead>
+                    <tbody>
+                      <tr><td class="c1">Titulli i kursit 1</td><td>15 ditë</td><td>80</td><td>10%</td><td>20%</td><td>70%</td><td>5</td><td>10</td></tr>
+                      <tr><td class="c2">Titulli i kursit 2</td><td>12 ditë</td><td>82</td><td>10%</td><td>20%</td><td>70%</td><td>5</td><td>15</td></tr>
+                      <tr><td class="c3">Titulli i kursit 3</td><td>12 ditë</td><td>80</td><td>10%</td><td>20%</td><td>70%</td><td>5</td><td>12</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="caption">قسم الأداء للمدرب، تبويب التفاعل مع الدورات، من تصميم Figma، أُعيد بناؤه حتى لا تنكسر التسميات والمرشحات على سطرين.</p>
+          <p class="decision__trade"><span class="label">المقايضة</span> عمل أكثر للنسخة الأولى، لذلك بدأنا بأرقام إجمالية بسيطة وخططنا للمرشحات لاحقًا.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Mobile -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">04 — الجوال</p>
+      <div class="cs__body">
+        <h2>التعلم يحدث على الهاتف</h2>
+        <p>يدرس كثير من المتعلمين أثناء التنقل، لذلك صممتُ الشاشات الأساسية للجوال: تصفح الدورات، ومعاينة الدورة، وعرض التعلم مع الفيديو والدروس.</p>
+        <div class="phones">
+          <div class="phone"><div lang="en" class="phone__screen" tabindex="0" aria-label="Live mobile course page, scrollable"><img lang="en" src="/work/images/gig/mobile-live-course.jpg" alt="The live GiG course page on mobile: course title, rating, price, what the course offers, course content by section, reviews and the instructor."></div></div>
+          <div class="phone"><div lang="en" class="phone__screen" tabindex="0" aria-label="Live mobile instructors page, scrollable"><img lang="en" src="/work/images/gig/mobile-live-instructors.jpg" alt="The live GiG instructors page on mobile: a search field and instructor cards with black and white photos and colored name tags."></div></div>
+          <div class="phone"><div lang="en" class="phone__screen" tabindex="0" aria-label="Mobile quiz design, scrollable"><img lang="en" src="/work/images/gig/mobile-quiz.jpg" alt="Mobile design of a lesson quiz: video, course tabs, a Ready to practice card with an illustration, and a game section."></div></div>
+        </div>
+        <p class="caption"><span class="hint">↕ مرّر داخل الهواتف</span> الأول: صفحة دورة. الأوسط: المدربون. كلاهما من الموقع المباشر <a href="https://gig.education/" target="_blank" rel="noopener">gig.education</a>. الأخير: اختبار الدرس من تصميم الجوال.</p>
+      </div>
+    </section>
+
+    <!-- Handover -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">05 — العمل مع المطورين</p>
+      <div class="cs__body">
+        <h2>سد الفجوات، صفحة بعد صفحة</h2>
+        <p>مع فريق تطوير خارجي، لم يكن ممكنًا ترك شيء للتخمين. احتفظنا بقائمة مشتركة لكل صفحة وميزة: ما بُني، وما ينقص، وما يحتاج إلى قرار. صممتُ الصفحات والحالات الناقصة، وأجبتُ عن أسئلة المنطق، وحافظتُ على مجموعة عناصر قابلة لإعادة الاستخدام لتبقى الشاشات الجديدة متسقة.</p>
+        <ul class="cs__list">
+          <li><strong>صفحات ناقصة:</strong> الملفات الشخصية والإشعارات وقائمة الرغبات والشهادات والقسائم وغيرها، صُممت عندما وصل التطوير إليها.</li>
+          <li><strong>حالات خاصة:</strong> الحالات الفارغة، والنوافذ المنبثقة، وكل حالة للدورات والمدربين.</li>
+          <li><strong>الخطوة التالية:</strong> نظام تصميم كامل بكل المكونات، لتسهيل البناء على المطورين والحفاظ على اتساق المنصة.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Learnings -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">06 — ما تعلمته</p>
+      <div class="cs__body">
+        <h2>صمّم القواعد، لا الشاشات فقط</h2>
+        <p>في منصة بخمسة أدوار، كانت الشاشات هي الجزء السهل. العمل التصميمي الحقيقي كان القواعد خلفها: من يستطيع فعل ماذا، وماذا يحدث بعد خمس محاولات فاشلة، ومتى يمكن ترك تقييم، وماذا تعني كل حالة. كتابة ذلك مع الفريق وفّرت أسابيع من الأخذ والرد مع المطورين.</p>
+      </div>
+    </section>
+
+    <!-- Next -->
+    <a class="cs__next" href="rewyld.html">
+      <span class="label">المشروع التالي</span>
+      <span class="cs__next-title">Rewyld ←</span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Natasha</span>
+    <span class="label">تصميم Natasha</span>
+  </footer>
+
+  <script src="/script.js?v=4"></script>
+</body>
+</html>

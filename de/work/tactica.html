@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tactica, die Website einer Wachstumsagentur — Natasha Paja</title>
+  <meta name="description" content="Sichtbar wachsen. Ich habe die Website von Tactica neu gestaltet, einer Agentur für digitales Marketing mit Teams in den USA und im Kosovo.">
+  <link rel="canonical" href="https://www.natashapaja.com/de/work/tactica.html">
+  <link rel="alternate" hreflang="en" href="https://www.natashapaja.com/work/tactica.html">
+  <link rel="alternate" hreflang="sq" href="https://www.natashapaja.com/sq/work/tactica.html">
+  <link rel="alternate" hreflang="it" href="https://www.natashapaja.com/it/work/tactica.html">
+  <link rel="alternate" hreflang="de" href="https://www.natashapaja.com/de/work/tactica.html">
+  <link rel="alternate" hreflang="fr" href="https://www.natashapaja.com/fr/work/tactica.html">
+  <link rel="alternate" hreflang="es" href="https://www.natashapaja.com/es/work/tactica.html">
+  <link rel="alternate" hreflang="pt" href="https://www.natashapaja.com/pt/work/tactica.html">
+  <link rel="alternate" hreflang="ar" href="https://www.natashapaja.com/ar/work/tactica.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.natashapaja.com/work/tactica.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Natasha Paja">
+  <meta property="og:title" content="Tactica, die Website einer Wachstumsagentur — Natasha Paja">
+  <meta property="og:description" content="Sichtbar wachsen. Ich habe die Website von Tactica neu gestaltet, einer Agentur für digitales Marketing mit Teams in den USA und im Kosovo.">
+  <meta property="og:url" content="https://www.natashapaja.com/de/work/tactica.html">
+  <meta property="og:image" content="https://www.natashapaja.com/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=4">
+  <style>
+    :root { --tac: #FF4F00; }
+    /* Laptop with a scrollable screen */
+    .laptop { margin: 8px auto 0; max-width: 980px; }
+    .laptop__screen { background: #111; border-radius: 18px 18px 6px 6px; padding: 14px 14px 18px; aspect-ratio: 16 / 10; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); }
+    .laptop__screen img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    .laptop__base { height: 16px; margin: 0 -5%; background: linear-gradient(#d9d6cf, #b9b5ac); border-radius: 0 0 14px 14px; position: relative; }
+    .laptop__base::after { content: ""; position: absolute; left: 50%; top: 0; width: 120px; height: 6px; margin-left: -60px; background: #a8a49b; border-radius: 0 0 8px 8px; }
+    .hint { font: 500 12px var(--font); color: var(--tac); margin-inline-end: 8px; }
+    /* Browser window with a scrollable page */
+    .win { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 24px 50px -28px rgba(20,20,40,.35); margin-top: 20px; }
+    .win__bar { height: 30px; background: #f3f2ef; border-bottom: 1px solid #e9e6df; display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+    .win__bar i { width: 9px; height: 9px; border-radius: 50%; background: #dcd8cf; }
+    .win__bar span { margin-left: 10px; font: 400 12px var(--font); color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .win__body { height: 560px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+    .win__body img { display: block; width: 100%; height: auto; }
+    /* Before / after */
+    .ba { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 20px; }
+    .ba .win { margin-top: 0; }
+    .ba .win__body { height: 620px; }
+    .ba__tag { display: inline-block; font: 600 12px var(--font); padding: 4px 10px; border-radius: 99px; margin-bottom: 10px; }
+    .ba__tag--was { background: #efece6; color: var(--muted); }
+    .ba__tag--now { background: #ffe6d9; color: #b33a00; }
+    /* Phones */
+    .phones { display: flex; justify-content: center; gap: clamp(14px, 2.5vw, 32px); margin-top: 24px; flex-wrap: wrap; }
+    .phone { width: 210px; background: #111; border-radius: 42px; padding: 12px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); position: relative; }
+    .phone::before { content: ""; position: absolute; top: 18px; left: 50%; width: 80px; height: 20px; margin-left: -40px; background: #111; border-radius: 12px; z-index: 2; }
+    .phone__screen { border-radius: 32px; overflow-y: auto; aspect-ratio: 9 / 19.5; background: #fff; overscroll-behavior: contain; scrollbar-width: none; }
+    .phone__screen::-webkit-scrollbar { display: none; }
+    .phone__screen img { display: block; width: 100%; height: auto; }
+    .phones figcaption { text-align: center; margin-top: 12px; font-size: 13px; color: var(--muted); }
+    .laptop__screen:focus-visible, .phone__screen:focus-visible, .win__body:focus-visible { outline: 2px solid var(--tac); outline-offset: 3px; }
+    /* Building blocks */
+    .blocks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
+    .blocks div { border-radius: 16px; padding: 18px; min-height: 120px; display: flex; flex-direction: column; justify-content: space-between; font-size: 14px; }
+    .blocks b { font-weight: 600; font-size: 16px; letter-spacing: -0.01em; }
+    .blocks span { color: rgba(0,0,0,.6); }
+    .b1 { background: #FF4F00; color: #fff; } .b1 span { color: rgba(255,255,255,.8); }
+    .b2 { background: #8C97DE; } .b3 { background: #FFD95A; } .b4 { background: #B9F0F7; }
+    .b5 { background: #FFDCC2; } .b6 { background: #ECECEC; } .b7 { background: #FDEEE4; } .b8 { background: #fff; border: 1px solid #222; }
+    .live { display: inline-flex; align-items: center; gap: 8px; margin-top: 18px; }
+    @media (max-width: 760px) {
+      .ba { grid-template-columns: 1fr; }
+      .ba .win__body, .win__body { height: 460px; }
+      .blocks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .phone { width: 214px; padding: 10px; border-radius: 36px; }
+      .phones { gap: 18px; }
+      .phone::before { top: 15px; width: 64px; height: 16px; margin-left: -32px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Zum Inhalt springen</a>
+
+  <header class="nav">
+    <a href="../index.html" class="nav__logo">natasha</a>
+    <nav class="nav__links" aria-label="Menü">
+      <a href="../index.html#work">Projekte</a>
+      <a href="../index.html#services">Was ich mache</a>
+      <a href="../index.html#about">Über mich</a>
+    </nav>
+    <div class="nav__actions"><details class="lang"><summary aria-label="Sprache"><span class="lang__code">DE</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="lang__list"><li><a href="/work/tactica.html" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="/sq/work/tactica.html" lang="sq" hreflang="sq" data-lang="sq">Shqip</a></li><li><a href="/it/work/tactica.html" lang="it" hreflang="it" data-lang="it">Italiano</a></li><li><a href="/de/work/tactica.html" lang="de" hreflang="de" data-lang="de" aria-current="true">Deutsch</a></li><li><a href="/fr/work/tactica.html" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="/es/work/tactica.html" lang="es" hreflang="es" data-lang="es">Español</a></li><li><a href="/pt/work/tactica.html" lang="pt" hreflang="pt" data-lang="pt">Português</a></li><li><a href="/ar/work/tactica.html" lang="ar" hreflang="ar" data-lang="ar">العربية</a></li></ul></details><a href="../index.html#contact" class="btn btn--small">Kontakt <span aria-hidden="true">↗</span></a></div>
+  </header>
+
+  <main id="main" class="cs">
+
+    <section class="cs__intro">
+      <a class="label cs__back" href="../index.html#work">← Alle Arbeiten</a>
+      <p class="label">Fallstudie 06 · Agentur-Website · Desktop und Mobil</p>
+      <h1 class="cs__title">Tactica</h1>
+      <p class="cs__lead">Sichtbar wachsen. Ich habe die Website von Tactica neu gestaltet, einer Agentur für digitales Marketing mit Teams in den USA und im Kosovo. Die Seite einer Wachstumsagentur muss beweisen, was sie verkauft. Also habe ich ein mutiges, modulares Design gebaut, das auf Desktop und Mobil funktioniert, von der Startseite bis zu Leistungen, Projekten, Inhalten und Städteseiten.</p>
+      <dl class="cs__meta">
+        <div><dt class="label">Meine Rolle</dt><dd>UI/UX Designer: Struktur, UI für Desktop und Mobil, Design-Reviews der Umsetzung</dd></div>
+        <div><dt class="label">Team</dt><dd>Spezialisten für Marketing, SEO und Content, Webentwickler</dd></div>
+        <div><dt class="label">Zeitraum</dt><dd>2023 — 2024</dd></div>
+        <div><dt class="label">Plattform</dt><dd>Responsive Website</dd></div>
+      </dl>
+      <a class="btn btn--ghost live" href="https://seotactica.com" target="_blank" rel="noopener">seotactica.com besuchen <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <figure class="cs__hero">
+      <div class="laptop">
+        <div lang="en" class="laptop__screen" tabindex="0" aria-label="Tactica home page design, scrollable">
+          <img lang="en" src="/work/images/tactica/home.jpg" alt="Tactica home page: 'Grow visibly with Tactica' headline, featured work, 'Your growth starts here', a statement with small team photos, the 'Unlock the potential' call to action, colour-coded service tiles, success stories, client logos, testimonials, content hub and footer.">
+        </div>
+        <div class="laptop__base"></div>
+      </div>
+      <figcaption class="caption"><span class="hint">↕ Im Bildschirm scrollen</span> Die Startseite, Desktop-Design.</figcaption>
+    </figure>
+
+    <section class="cs__block">
+      <p class="label cs__kicker">Auf einen Blick</p>
+      <div class="kpis kpis--4">
+        <div class="kpi"><span class="kpi__num">25</span><span class="kpi__lab">Seitendesigns, von der Startseite bis zu Karriere</span></div>
+        <div class="kpi"><span class="kpi__num">8</span><span class="kpi__lab">Leistungen, jede mit eigener Farbe und Seite</span></div>
+        <div class="kpi"><span class="kpi__num">4</span><span class="kpi__lab">Städteseiten aus einer SEO-Vorlage</span></div>
+        <div class="kpi"><span class="kpi__num">2</span><span class="kpi__lab">Gestaltete und geprüfte Bildschirmgrößen: Desktop und Mobil</span></div>
+      </div>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">01 — Die Herausforderung</p>
+      <div class="cs__body">
+        <h2>Eine Agentur, die Wachstum verkauft, braucht eine Seite, die es zeigt</h2>
+        <p>Tactica hilft Unternehmen beim Wachsen mit SEO, Social Media, Webdesign, Content, Linkbuilding, Google Ads und Beratung. Die alte Website listete diese Leistungen auf, wirkte aber wie jede andere Agentur: graue Abschnitte, Standard-Icons und lange Textwände.</p>
+        <p>Die neue Seite hatte drei Aufgaben zugleich: Tactica in Sekunden einprägsam machen, jeden Besucher zur richtigen Leistung führen und die SEO-Arbeit selbst mit vielen Inhalts- und Städteseiten stützen, ohne dass sich jede wie eine Kopie anfühlt.</p>
+      </div>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">02 — Der Ansatz</p>
+      <div class="cs__body">
+        <h2>Eine mutige Marke aus wiederverwendbaren Blöcken</h2>
+        <p>Ich habe um das Orange von Tactica und große, selbstbewusste Schrift gestaltet. Jede Leistung bekam ihre eigene Farbe, damit Besucher SEO, Social Media oder Web Design überall erkennen. Dann wurde aus der Seite ein Baukasten, überall mit denselben Blöcken, damit das Team neue Seiten bauen kann, ohne jedes Mal einen Designer zu brauchen.</p>
+        <div lang="en" class="blocks" aria-label="The eight service colours">
+          <div class="b1"><b>SEO</b><span>Orange</span></div>
+          <div class="b2"><b>Social Media</b><span>Blauviolett</span></div>
+          <div class="b3"><b>Web Design</b><span>Sonnengelb</span></div>
+          <div class="b4"><b>Content Writing</b><span>Himmelblau</span></div>
+          <div class="b5"><b>Design &amp; Branding</b><span>Pfirsich</span></div>
+          <div class="b6"><b>Link Building</b><span>Hellgrau</span></div>
+          <div class="b7"><b>Growth Consulting</b><span>Creme</span></div>
+          <div class="b8"><b>Google Ads</b><span>Kontur</span></div>
+        </div>
+        <p class="caption">Zu den Blöcken gehören der Einstieg, der Call-to-Action „Unlock the potential“, Leistungskacheln, Erfolgsgeschichten, Kundenlogos, Stimmen, der Content Hub und eine Kontaktleiste mit echten Menschen aus dem Team.</p>
+      </div>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">03 — Wichtige Entscheidungen</p>
+      <div class="cs__body">
+        <h2>Fünf Entscheidungen, die die Seite geprägt haben</h2>
+
+        <article class="decision">
+          <span class="label">Entscheidung 1</span>
+          <h3>Eine Startseite, die mit Beweisen verkauft</h3>
+          <p>Die Startseite führt vom Versprechen zum Beweis: eine große Überschrift „Grow visibly“, sofort echte Arbeit, eine Aussage mit kleinen Teamfotos, die die Menschen dahinter zeigt, dann Leistungen, Erfolgsgeschichten, Kundenlogos und Stimmen. Jeder Abschnitt beantwortet eine Frage neuer Kunden, in der Reihenfolge, in der sie sie stellen.</p>
+        </article>
+
+        <article class="decision">
+          <span class="label">Entscheidung 2</span>
+          <h3>Ein Leistungs-Hub statt acht Sackgassen</h3>
+          <p>Die Leistungsseite listet alle acht links auf. Wählt man eine, erscheinen rechts ihr Versprechen und ihre Unterthemen, wie On-Page SEO, Keyword research oder Link Building, jedes mit Link zu einer tieferen Seite. Besucher vergleichen Leistungen, ohne die Seite zu verlassen.</p>
+          <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>Leistungen</span></div><div lang="en" class="win__body" tabindex="0" aria-label="Services page, scrollable"><img lang="en" src="/work/images/tactica/services.jpg" alt="Services page: 'Unlock your growth potential with Tactica' headline with service tags, an orange banner, a list of eight services with SEO selected and its description and topics, 'Why choose Tactica' with four numbered reasons, work, testimonials and footer."></div></div>
+          <p class="caption"><span class="hint">↕ Hier scrollen</span> Der Leistungs-Hub, Desktop-Design.</p>
+        </article>
+
+        <article class="decision">
+          <span class="label">Entscheidung 3</span>
+          <h3>Vorlagen für Seiten, die jede Woche wachsen</h3>
+          <p>Eine SEO-Agentur veröffentlicht ständig: neue Städteseiten für lokale Rankings und neue Artikel für den Learn-Hub. Für beide habe ich eine Vorlage gestaltet. Städteseiten beginnen mit einer starken lokalen Überschrift, lokalen Leistungen, einem Ablauf in acht Schritten, Beweisen und FAQs. Artikel haben ein klares Inhaltsverzeichnis, Boxen mit Vor- und Nachteilen, eine Seitenleiste mit passenden Leistungen und weitere Artikel am Ende, damit Leser bleiben und zu Leads werden.</p>
+          <div class="ba">
+            <div>
+              <span class="ba__tag ba__tag--now">SEO-Seite für Städte</span>
+              <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>New Jersey City SEO company</span></div><div lang="en" class="win__body" tabindex="0" aria-label="City SEO page design, scrollable"><img lang="en" src="/work/images/tactica/nj-after.jpg" alt="New Jersey SEO page: a bold '#New Jersey City SEO company' headline, work, a services list with a preview, a statement band, an eight-step process accordion, proof, testimonials, national services, FAQs and the contact bar."></div></div>
+            </div>
+            <div>
+              <span class="ba__tag ba__tag--now">Learn-Artikel</span>
+              <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>Learn · 6 best cold email software</span></div><div lang="en" class="win__body" tabindex="0" aria-label="Article page design, scrollable"><img lang="en" src="/work/images/tactica/article.jpg" alt="Learn article page: breadcrumb and big title, a hero photo, author, an orange table of contents, the article with pros and cons boxes for each tool, a sidebar with related services and the content hub, more SEO articles and the footer."></div></div>
+            </div>
+          </div>
+          <p class="caption"><span class="hint">↕ In beiden scrollen</span> Zwei Vorlagen, die das Team jede Woche nutzt.</p>
+        </article>
+
+        <article class="decision">
+          <span class="label">Entscheidung 4</span>
+          <h3>Arbeiten, die man filtern kann</h3>
+          <p>Fallstudien sind das beste Verkaufsargument der Agentur. Die Seite Our Work beginnt mit einer großen Geschichte, dann folgt ein klares Raster, filterbar nach Social Media, Branding, UI/UX Design, Video Production oder Motion Design. So findet jeder den Beweis für die Leistung, die ihn interessiert.</p>
+          <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>Our Work</span></div><div lang="en" class="win__body" tabindex="0" aria-label="Our Work page, scrollable"><img lang="en" src="/work/images/tactica/our-work.jpg" alt="Our Work page: title with filter chips, a featured case study, a three-column grid of projects, the contact bar with stats and the footer."></div></div>
+          <p class="caption"><span class="hint">↕ Hier scrollen</span> Our Work, Desktop-Design.</p>
+        </article>
+
+        <article class="decision">
+          <span class="label">Entscheidung 5</span>
+          <h3>Mobil als eigenes Design, dann auf echten Handys geprüft</h3>
+          <p>Die meisten Besucher kommen über die Suche auf dem Handy. Mobil bleiben die großen Aussagen kräftig, aber kürzer, die Leistungskacheln stehen in einer Spalte, und der Kontaktbutton ist immer einen Tipp entfernt. Während die Entwickler die Seite bauten, habe ich sie auf echten Handys geprüft, Seite für Seite, und Korrekturen für Abstände, Schrift und kaputte Layouts notiert, bis alles dem Design entsprach.</p>
+          <div class="phones">
+            <figure><div class="phone"><div lang="en" class="phone__screen" tabindex="0" aria-label="Content hub on mobile, scrollable"><img lang="en" src="/work/images/tactica/mobile-hub.jpg" alt="Content hub on a phone: a big 'Content hub' title, a category filter and article cards with orange illustrations."></div></div><figcaption>Content Hub</figcaption></figure>
+            <figure><div class="phone"><div lang="en" class="phone__screen" tabindex="0" aria-label="Contact on mobile, scrollable"><img lang="en" src="/work/images/tactica/mobile-contact.jpg" alt="Contact page on a phone: 'Let's talk', a contact form, office cards for Prishtina, New Jersey and Austin, and the contact bar."></div></div><figcaption>Kontakt</figcaption></figure>
+            <figure><div class="phone"><div lang="en" class="phone__screen" tabindex="0" aria-label="About on mobile, scrollable"><img lang="en" src="/work/images/tactica/mobile-about.jpg" alt="About page on a phone: the big statement, mission and philosophy cards, a team photo, social links and an orange 'We keep the focus on driving results' section."></div></div><figcaption>Über mich</figcaption></figure>
+          </div>
+          <p class="caption" style="text-align:center"><span class="hint">↕ In jedem Handy scrollen</span> Die mobile Live-Seite heute. Das Team hat sie seitdem weiterentwickelt.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">04 — Weitere Seiten</p>
+      <div class="cs__body">
+        <h2>Dasselbe System, überall</h2>
+        <p>Die Seite About nutzt dieselbe große Aussage mit Teamfotos, Karten zu Mission und Philosophie und eine Teamgalerie. Aus denselben Blöcken entstanden auch Careers, Contact, der Learn-Hub und einzelne Artikel. So fühlt sich jede Seite nach Tactica an.</p>
+        <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>Über uns</span></div><div lang="en" class="win__body" tabindex="0" aria-label="About page, scrollable"><img lang="en" src="/work/images/tactica/about.jpg" alt="About page design: the big statement with small photos, mission and philosophy, team photos, values and the footer." loading="lazy"></div></div>
+        <p class="caption"><span class="hint">↕ Hier scrollen</span> About, Desktop-Design.</p>
+      </div>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">05 — Was ich gelernt habe</p>
+      <div class="cs__body">
+        <h2>Eine Website ist ein System, keine Sammlung von Seiten</h2>
+        <p>Der größte Erfolg war nicht eine schöne Seite. Es war ein Baukasten aus Blöcken und Farben, mit dem ein vielbeschäftigtes Marketingteam schnell Städteseiten, Fallstudien und Artikel veröffentlicht und trotzdem wie eine Marke wirkt. Die Prüfung auf echten Handys hat mir gezeigt: Design ist erst fertig, wenn es in der Hand von jemandem funktioniert.</p>
+      </div>
+    </section>
+
+    <a class="cs__next" href="lamborghini.html">
+      <span class="label">Nächstes Projekt</span>
+      <span class="cs__next-title">Lamborghini →</span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Natasha Paja</span>
+    <span class="label">Von einem Menschen gestaltet, mit etwas Hilfe von KI</span>
+  </footer>
+
+  <script src="/script.js?v=4"></script>
+</body>
+</html>
