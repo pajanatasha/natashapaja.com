@@ -33,6 +33,7 @@ document.querySelectorAll('.hero__title--doodle .w, .hero__title--doodle .dd, .h
 // Texts the script writes itself; translated pages bring their own in #ui-text
 const ui = Object.assign({
   sending: 'Sending…',
+  slow: 'Still sending, this can take up to a minute. If you prefer, use:',
   ok: 'Thank you! Your message is on its way. I’ll get back to you soon.',
   fail: 'The message could not be sent from here. What you wrote is ready in your email:',
   hint: 'Your email app should open now. If it doesn’t, use:',
@@ -74,16 +75,17 @@ if (dlg && typeof dlg.showModal === 'function') {
     e.preventDefault();
     send.disabled = true; show('', ui.sending);
     const stop = new AbortController();
-    const timer = setTimeout(() => stop.abort(), 12000);
+    const timer = setTimeout(() => stop.abort(), 60000);
+    const slow = setTimeout(() => show('', ui.slow, true), 8000);
     try {
       const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: stop.signal });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'status ' + res.status);
-      form.reset(); show('ok', ui.ok);
+      clearTimeout(slow); form.reset(); show('ok', ui.ok);
     } catch (err) {
       console.warn('Contact form:', err.message);
-      show('err', ui.fail, true);
-    } finally { clearTimeout(timer); send.disabled = false; }
+      clearTimeout(slow); show('err', ui.fail, true);
+    } finally { clearTimeout(timer); clearTimeout(slow); send.disabled = false; }
   });
 
   // "Send a direct email": open the visitor's email app, pre-filled, with Gmail as a second way
