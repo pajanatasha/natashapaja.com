@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="../lang.js?v=4"></script>
-  <title>KODE AI²FDD, from alarms to root causes — Natasha Paja</title>
+  <title>KODE AI²FDD, from alarms to root causes · UX case study — Natasha Paja</title>
   <meta name="description" content="Case study: designing AI-supported fault detection and diagnostics for building engineers in KODE OS. The system finds the root cause first, and the engineer confirms and acts.">
   <link rel="canonical" href="https://www.natashapaja.com/work/kode-ai2fdd.html">
   <link rel="alternate" hreflang="en" href="https://www.natashapaja.com/work/kode-ai2fdd.html">
@@ -18,15 +18,16 @@
   <link rel="alternate" hreflang="x-default" href="https://www.natashapaja.com/work/kode-ai2fdd.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Natasha Paja">
-  <meta property="og:title" content="KODE AI²FDD, from alarms to root causes — Natasha Paja">
+  <meta property="og:title" content="KODE AI²FDD, from alarms to root causes · UX case study — Natasha Paja">
   <meta property="og:description" content="Case study: designing AI-supported fault detection and diagnostics for building engineers in KODE OS. The system finds the root cause first, and the engineer confirms and acts.">
   <meta property="og:url" content="https://www.natashapaja.com/work/kode-ai2fdd.html">
   <meta property="og:image" content="https://www.natashapaja.com/images/share.png">
   <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://www.natashapaja.com/work/kode-ai2fdd.html#article","headline":"KODE AI²FDD, from alarms to root causes · UX case study","description":"Case study: designing AI-supported fault detection and diagnostics for building engineers in KODE OS. The system finds the root cause first, and the engineer confirms and acts.","inLanguage":"en","mainEntityOfPage":"https://www.natashapaja.com/work/kode-ai2fdd.html","image":"https://www.natashapaja.com/work/images/kode/list.jpg","author":{"@type":"Person","@id":"https://www.natashapaja.com/#person","name":"Natasha Paja","url":"https://www.natashapaja.com/"},"isPartOf":{"@id":"https://www.natashapaja.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Natasha Paja","item":"https://www.natashapaja.com/"},{"@type":"ListItem","position":2,"name":"KODE AI²FDD, from alarms to root causes","item":"https://www.natashapaja.com/work/kode-ai2fdd.html"}]}]}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../styles.css?v=4">
+  <link rel="stylesheet" href="../styles.css?v=5">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -61,7 +62,7 @@
     <!-- Hero image -->
     <figure class="cs__hero">
       <div class="shot" style="aspect-ratio: 1600 / 1000">
-        <img src="images/kode/list.jpg" alt="Issues page: an alert about 7 high-priority findings with no issue yet, a resolution momentum bar, a KAI card listing the decisions waiting in order, counters for open, closed, urgent and starred issues, and a table with priority score, SLA, status, lifecycle stage, next action and impacts.">
+        <img src="images/kode/list.jpg" alt="Issues page: an alert about 7 high-priority findings with no issue yet, a resolution momentum bar, a KAI card listing the decisions waiting in order, counters for open, closed, urgent and starred issues, and a table with priority score, SLA, status, lifecycle stage, next action and impacts." width="1600" height="1000">
       </div>
       <figcaption class="caption">The Issues page. KAI lists the few decisions waiting on a person, in order; everything else moves on its own. All data in the screens is fictional prototype data.</figcaption>
     </figure>
@@ -90,7 +91,7 @@
           <li><strong>Read one vague status:</strong> "in progress" could mean the data, the diagnosis or the work order.</li>
         </ul>
         <div class="shot" style="aspect-ratio: 1600 / 1000">
-          <img src="images/kode/before.jpg" alt="The current Faults page: an AI priority brief, five number cards (active faults, avoidable cost, energy waste, weighted severity, work orders open), then lists of faults by status, by cost and work orders.">
+          <img src="images/kode/before.jpg" alt="The current Faults page: an AI priority brief, five number cards (active faults, avoidable cost, energy waste, weighted severity, work orders open), then lists of faults by status, by cost and work orders." width="1600" height="1000" loading="lazy">
         </div>
         <p class="caption">The current FDD. Lots of useful numbers, but the engineer still has to work out what to fix first, and why.</p>
       </div>
@@ -147,7 +148,7 @@
           <p>Faults and events became <em>findings</em>: true or false evidence that runs in the background. Related findings join into one <em>issue</em>, which has a root cause, a priority, an owner and actions. The list is built for fast triage: priority score, SLA, status, lifecycle stage and next action in one row.</p>
           <p>Findings still have their own page, built around a timeline, so engineers can check the evidence and spot findings the engine could not explain yet.</p>
           <div class="shot" style="aspect-ratio: 1600 / 1000">
-            <img src="images/kode/findings.jpg" alt="Findings page: filters as a row of pills, and a timeline with one row per finding showing when it was true, with tags for source, system and urgency.">
+            <img src="images/kode/findings.jpg" alt="Findings page: filters as a row of pills, and a timeline with one row per finding showing when it was true, with tags for source, system and urgency." width="1600" height="1000" loading="lazy">
           </div>
           <p class="decision__trade"><span class="label">Trade-off</span> Engineers know faults and events well, and losing them feels risky. Keeping findings visible, but not as a to-do list, made the change easier to accept.</p>
         </article>
@@ -171,7 +172,7 @@
             </svg>
           </figure>
           <div class="shot" style="aspect-ratio: 1600 / 1000">
-            <img src="images/kode/confirm.jpg" alt="Issue page for flame scanner fouling: a merged urgent issue card, lifecycle progress with a resolution score, the root cause at 71% with a Confirm root cause button, and the priority score of 71 out of 100 with its contributors.">
+            <img src="images/kode/confirm.jpg" alt="Issue page for flame scanner fouling: a merged urgent issue card, lifecycle progress with a resolution score, the root cause at 71% with a Confirm root cause button, and the priority score of 71 out of 100 with its contributors." width="1600" height="1000" loading="lazy">
           </div>
           <p class="decision__trade"><span class="label">Trade-off</span> One extra human step before action. But showing the doubt (71%, not "the answer") is what makes engineers trust the system.</p>
         </article>
@@ -181,7 +182,7 @@
           <h3>AI is a teammate in the room, not a separate page</h3>
           <p>KAI, the KODE AI assistant, opens as a panel over the issue, so the evidence stays in view. When the engine cannot settle a root cause, the team opens a <em>review session</em> with KAI. Engineers leave notes, like what they saw on site last year. KAI reads them, connects them to the data and asks the right person a precise question. It doesn't decide: the work stays held until a person confirms.</p>
           <div class="shot" style="aspect-ratio: 1600 / 1000">
-            <img src="images/kode/kai.jpg" alt="Ask KAI panel in a review session: KAI explains two candidates, two engineers add notes about the lockouts and a gas-pressure dip, and KAI asks one engineer to confirm the times so it can rank the candidates.">
+            <img src="images/kode/kai.jpg" alt="Ask KAI panel in a review session: KAI explains two candidates, two engineers add notes about the lockouts and a gas-pressure dip, and KAI asks one engineer to confirm the times so it can rank the candidates." width="1600" height="1000" loading="lazy">
           </div>
           <p class="caption">Notes from people are marked clearly, and KAI labels messages it sends without being asked. The footer says it plainly: "KAI can make mistakes — verify before you act."</p>
           <p class="decision__trade"><span class="label">Trade-off</span> No separate "AI page" to show off. AI that sits next to the work, and works with the team, gets used more than AI in its own corner.</p>
@@ -212,7 +213,7 @@
             </svg>
           </figure>
           <div class="shot" style="aspect-ratio: 1600 / 1000">
-            <img src="images/kode/priority.jpg" alt="Issue page for condenser tube fouling: the priority panel shows a provisional score of about 52 out of 100, its contributors, and the impact split into energy, maintenance, comfort, asset life and reliability. Held actions wait until the root cause is confirmed.">
+            <img src="images/kode/priority.jpg" alt="Issue page for condenser tube fouling: the priority panel shows a provisional score of about 52 out of 100, its contributors, and the impact split into energy, maintenance, comfort, asset life and reliability. Held actions wait until the root cause is confirmed." width="1600" height="1000" loading="lazy">
           </div>
           <p class="decision__trade"><span class="label">Trade-off</span> More numbers on the page. In return, nobody mistakes a guess for a fact, and anyone can question the ranking.</p>
         </article>
@@ -238,7 +239,7 @@
           </figure>
           <p>The biggest rewards come at the end, for finishing the work and closing the issue, not just starting it. On the Issues page, <em>resolution momentum</em> adds it all up: points earned, points lost to waiting, a trend over time, a ranking of buildings, and which milestones the team reaches most. The message is simple: "Recover points: 18 issues are waiting on your action."</p>
           <div class="shot" style="aspect-ratio: 1600 / 1100">
-            <img src="images/kode/momentum.jpg" alt="Resolution momentum panel: net total +190 points, earned +370, idle penalty -180, open issues 23, waiting on you 18; a resolution score trend chart over 8 weeks; a site ranking by average score per issue; and a milestone breakdown showing points from diagnosis, corrective actions, validation and closing.">
+            <img src="images/kode/momentum.jpg" alt="Resolution momentum panel: net total +190 points, earned +370, idle penalty -180, open issues 23, waiting on you 18; a resolution score trend chart over 8 weeks; a site ranking by average score per issue; and a milestone breakdown showing points from diagnosis, corrective actions, validation and closing." width="1600" height="1100" loading="lazy">
           </div>
           <p class="decision__trade"><span class="label">Trade-off</span> A score can feel like pressure. I kept it about the issue and the building, not the person, and always linked it to one clear next step.</p>
         </article>
@@ -265,14 +266,14 @@
         </ul>
         <div class="shot-pair">
           <div class="shot" style="aspect-ratio: 1600 / 1000">
-            <img src="images/kode/alarms.jpg" alt="Alarm Console: live feed with filters for urgent issues and issues with an SLA, and issue cards in unacknowledged, acknowledged and cleared lanes.">
+            <img src="images/kode/alarms.jpg" alt="Alarm Console: live feed with filters for urgent issues and issues with an SLA, and issue cards in unacknowledged, acknowledged and cleared lanes." width="1600" height="1000" loading="lazy">
           </div>
           <div class="shot" style="aspect-ratio: 1600 / 1000">
-            <img src="images/kode/reports.jpg" alt="Reports page: an issue backlog and flow line chart, counts for open, created, closed, average resolution, blocked and re-opened issues, and key insights.">
+            <img src="images/kode/reports.jpg" alt="Reports page: an issue backlog and flow line chart, counts for open, created, closed, average resolution, blocked and re-opened issues, and key insights." width="1600" height="1000" loading="lazy">
           </div>
         </div>
         <div class="shot" style="aspect-ratio: 1600 / 1000; margin-top: 16px">
-          <img src="images/kode/rules.jpg" alt="Rules library: counts for rules that apply, fully covered, not applicable and ready entity slots, and a table of rules with category, target, impacts, severity, urgency and how many buildings each applies to.">
+          <img src="images/kode/rules.jpg" alt="Rules library: counts for rules that apply, fully covered, not applicable and ready entity slots, and a table of rules with category, target, impacts, severity, urgency and how many buildings each applies to." width="1600" height="1000" loading="lazy">
         </div>
       </div>
     </section>
@@ -297,7 +298,7 @@
         <h3 class="cs__h3">Later: from fixing issues to running the portfolio</h3>
         <p>In the long-term version, <em>Overall Performance</em> turns thousands of rule checks into scores for each part of the business: asset life, sustainability, occupant experience and digital health, each pointing to its weakest area.</p>
         <div class="shot" style="aspect-ratio: 1600 / 1000">
-          <img src="images/kode/later-performance.jpg" alt="Overall Performance page: a portfolio health score of 88 with a trend line, and four process areas (asset life cycle, sustainability, occupant experience, portfolio digitalization) each with a score, status, number of checks passing and its weakest framework.">
+          <img src="images/kode/later-performance.jpg" alt="Overall Performance page: a portfolio health score of 88 with a trend line, and four process areas (asset life cycle, sustainability, occupant experience, portfolio digitalization) each with a score, status, number of checks passing and its weakest framework." width="1600" height="1000" loading="lazy">
         </div>
         <p class="caption">Overall Performance: one number for the portfolio, then four areas, each pointing to what to check first.</p>
       </div>
