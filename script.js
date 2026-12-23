@@ -95,7 +95,6 @@ if (dlg && typeof dlg.showModal === 'function') {
 // Language menu: remember the choice, close on outside click or Escape
 const lang = document.querySelector('.lang');
 if (lang) {
-  lang.querySelectorAll('[data-lang]').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.lang); } catch (e) {} }));
   document.addEventListener('click', e => { if (!lang.contains(e.target)) lang.open = false; });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && lang.open) { lang.open = false; lang.querySelector('summary').focus(); } });
 }
