@@ -1,6 +1,7 @@
 // First visit: open the page in the language of the visitor's country.
 // The country comes from the device's time zone, so nothing is sent anywhere.
 // A language picked in the menu is remembered and always wins.
+// Albanian never opens by itself: visitors from Albania and Kosovo get English and can pick Shqip in the menu.
 (function () {
   if (/^\/(sq|it|de|fr|es|pt|ar)(\/|$)/.test(location.pathname)) return; // already on a translated page
   var known = ['en', 'sq', 'it', 'de', 'fr', 'es', 'pt', 'ar'], pick = null;
@@ -8,7 +9,6 @@
   if (known.indexOf(pick) < 0) pick = null;
   if (!pick) {
     var zones = {
-      sq: 'Europe/Tirane',
       it: 'Europe/Rome Europe/San_Marino Europe/Vatican',
       de: 'Europe/Berlin Europe/Busingen Europe/Vienna Europe/Vaduz',
       fr: 'Europe/Paris Europe/Monaco Africa/Dakar Africa/Abidjan Africa/Bamako Africa/Ouagadougou Africa/Niamey Africa/Lome Africa/Porto-Novo Africa/Libreville Africa/Brazzaville Africa/Kinshasa Africa/Lubumbashi Africa/Douala Africa/Bangui Indian/Reunion Indian/Mayotte Indian/Antananarivo America/Martinique America/Guadeloupe America/Cayenne Pacific/Tahiti Pacific/Noumea',
@@ -25,7 +25,6 @@
     // Countries that share a zone or speak several languages: let the browser's languages decide
     if (tz === 'Europe/Zurich') pick = first(['de', 'fr', 'it']) || 'de';
     if (tz === 'Europe/Brussels' || tz === 'Europe/Luxembourg') pick = first(['fr', 'de']) || 'fr';
-    if (/^Europe\/(Belgrade|Skopje|Podgorica|Pristina)$/.test(tz)) pick = first(['sq']) || 'en';
     if (/^America\/(Toronto|Montreal)$/.test(tz) && mine[0] === 'fr') pick = 'fr';
   }
   if (pick && pick !== 'en') location.replace('/' + pick + location.pathname.replace(/index\.html$/, '') + location.search + location.hash);
