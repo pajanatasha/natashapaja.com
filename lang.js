@@ -2,6 +2,7 @@
 // The country comes from the device's time zone, so nothing is sent anywhere.
 // A language picked in the menu is remembered and always wins.
 (function () {
+  if (/^\/(sq|it|de|fr|es|pt|ar)(\/|$)/.test(location.pathname)) return; // already on a translated page
   var known = ['en', 'sq', 'it', 'de', 'fr', 'es', 'pt', 'ar'], pick = null;
   try { pick = localStorage.getItem('lang'); } catch (e) {}
   if (known.indexOf(pick) < 0) pick = null;
