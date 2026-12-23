@@ -697,3 +697,5 @@ html:not([lang="en"]) .hero__title--doodle { font-size: clamp(30px, 4.9vw, 88px)
 [dir="rtl"] .kds .cs__h3, [dir="rtl"] .kds .label, [dir="rtl"] .kds .caption, [dir="rtl"] .kds figcaption, [dir="rtl"] .arch b, [dir="rtl"] .days b, [dir="rtl"] .cs .quote { font-family: var(--font); }
 
 .cs { overflow-x: clip; }
+.home .hero__tag { margin-left: 0; margin-right: 0; text-wrap: balance; }
+.home .dd-row { margin-inline-end: 8px; }
