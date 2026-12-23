@@ -30,7 +30,16 @@ targets.forEach(el => io.observe(el));
 // Stagger the hero title's words and doodles
 document.querySelectorAll('.hero__title--doodle .w, .hero__title--doodle .dd, .hero__tag').forEach((el, i) => el.style.setProperty('--i', i));
 
-// Contact form: open in a dialog, send through FormSubmit, show the result
+// Texts the script writes itself; translated pages bring their own in #ui-text
+const ui = Object.assign({
+  sending: 'Sending…',
+  ok: 'Thank you! Your message is on its way. I’ll get back to you soon.',
+  fail: 'The message could not be sent from here. What you wrote is ready in your email:',
+  hint: 'Your email app should open now. If it doesn’t, use:',
+  app: 'Email app', gmail: 'Gmail', subject: 'Hello from your portfolio'
+}, JSON.parse((document.getElementById('ui-text') || {}).textContent || '{}'));
+
+// Contact form: open in a dialog, send through FormSubmit; if that fails, hand the message to the visitor's email
 const dlg = document.getElementById('contact-form');
 if (dlg && typeof dlg.showModal === 'function') {
   document.querySelectorAll('[data-contact]').forEach(btn => btn.addEventListener('click', e => { e.preventDefault(); dlg.showModal(); }));
@@ -38,46 +47,69 @@ if (dlg && typeof dlg.showModal === 'function') {
   dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
   const form = dlg.querySelector('form');
   const status = dlg.querySelector('.cform__status');
-  const send = dlg.querySelector('.cform__send');
+  const send = dlg.querySelector('button[type="submit"]');
+  const mailBtn = dlg.querySelector('[data-mailto]');
+  const address = mailBtn.getAttribute('href').replace('mailto:', '');
+
+  const links = () => {
+    const name = form.elements['name'].value.trim(), msg = form.elements['message'].value.trim();
+    const body = (msg ? msg + '\n\n' : '') + (name ? '— ' + name : '');
+    const q = (s, b) => s + '=' + encodeURIComponent(ui.subject) + (body ? '&body=' + encodeURIComponent(body) : '');
+    return { app: 'mailto:' + address + '?' + q('subject'), gmail: 'https://mail.google.com/mail/?view=cm&fs=1&to=' + encodeURIComponent(address) + '&' + q('su') };
+  };
+  const show = (cls, text, withLinks) => {
+    status.className = 'cform__status' + (cls ? ' ' + cls : '');
+    status.textContent = text;
+    if (!withLinks) return;
+    const url = links();
+    ['app', 'gmail'].forEach(k => {
+      const a = document.createElement('a');
+      a.href = url[k]; a.textContent = ui[k];
+      if (k === 'gmail') { a.target = '_blank'; a.rel = 'noopener'; }
+      status.append(' ', a);
+    });
+  };
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
-    send.disabled = true; status.className = 'cform__status'; status.textContent = 'Sending…';
+    send.disabled = true; show('', ui.sending);
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), 12000);
     try {
-      const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+      const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: stop.signal });
       const data = await res.json().catch(() => ({}));
-      const ok = res.ok && String(data.success) === 'true';
-      if (!ok) { console.warn('Form service response:', res.status, data); throw new Error(data.message || 'failed'); }
-      form.reset(); status.classList.add('ok'); status.textContent = 'Thank you! Your message is on its way. I’ll get back to you soon.';
+      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'status ' + res.status);
+      form.reset(); show('ok', ui.ok);
     } catch (err) {
-      status.classList.add('err');
-      status.textContent = /activat/i.test(err.message)
-        ? 'The form is being switched on. For now, please use “Send a direct email”.'
-        : 'Your message could not be sent. Please use “Send a direct email” instead.';
-    } finally { send.disabled = false; }
+      console.warn('Contact form:', err.message);
+      show('err', ui.fail, true);
+    } finally { clearTimeout(timer); send.disabled = false; }
   });
+
+  // "Send a direct email": open the visitor's email app, pre-filled, with Gmail as a second way
+  mailBtn.addEventListener('click', () => { mailBtn.href = links().app; show('', ui.hint, true); });
 }
 
-// "Send a direct email": open the visitor's email app, pre-filled with what they typed
-const mailBtn = document.querySelector('[data-mailto]');
-if (mailBtn) mailBtn.addEventListener('click', e => {
-  const f = mailBtn.closest('form');
-  const el = f.elements, name = el['name'].value.trim(), msg = el['message'].value.trim();
-  const subject = 'Hello from your portfolio';
-  const body = (msg ? msg + '\n\n' : '') + (name ? '— ' + name : '');
-  mailBtn.href = 'mailto:pajanatasha@gmail.com?subject=' + encodeURIComponent(subject) + (body ? '&body=' + encodeURIComponent(body) : '');
-});
+// Language menu: remember the choice, close on outside click or Escape
+const lang = document.querySelector('.lang');
+if (lang) {
+  lang.querySelectorAll('[data-lang]').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('lang', a.dataset.lang); } catch (e) {} }));
+  document.addEventListener('click', e => { if (!lang.contains(e.target)) lang.open = false; });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && lang.open) { lang.open = false; lang.querySelector('summary').focus(); } });
+}
 
 // What I do carousel: dots, click to jump, drag to scroll
 document.querySelectorAll('[data-dots-for]').forEach(dots => {
   const list = document.getElementById(dots.dataset.dotsFor + '-list');
   if (!list) return;
+  const dir = getComputedStyle(list).direction === 'rtl' ? -1 : 1;
   const build = () => {
     const n = list.scrollWidth - list.clientWidth < 4 ? 0 : Math.ceil(list.scrollWidth / list.clientWidth - 0.05);
     dots.innerHTML = '';
     for (let i = 0; i < n; i++) {
       const b = document.createElement('button');
       b.type = 'button'; b.setAttribute('aria-label', 'Page ' + (i + 1));
-      b.addEventListener('click', () => list.scrollTo({ left: Math.min(i * list.clientWidth, list.scrollWidth - list.clientWidth) }));
+      b.addEventListener('click', () => list.scrollTo({ left: dir * Math.min(i * list.clientWidth, list.scrollWidth - list.clientWidth) }));
       dots.appendChild(b);
     }
     update();
@@ -85,7 +117,8 @@ document.querySelectorAll('[data-dots-for]').forEach(dots => {
   const update = () => {
     const btns = dots.children; if (!btns.length) return;
     const max = list.scrollWidth - list.clientWidth;
-    const i = list.scrollLeft >= max - 4 ? btns.length - 1 : Math.round(list.scrollLeft / list.clientWidth);
+    const pos = Math.abs(list.scrollLeft);
+    const i = pos >= max - 4 ? btns.length - 1 : Math.round(pos / list.clientWidth);
     [...btns].forEach((b, k) => b.classList.toggle('on', k === i));
   };
   list.addEventListener('scroll', update, { passive: true });
