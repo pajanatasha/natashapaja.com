@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analytics dashboard redesign — Natasha</title>
+  <meta name="description" content="Case study: redesigning a SaaS analytics dashboard so teams read their key metrics at a glance.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a href="../index.html" class="nav__logo">natasha</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#services">What I do</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a href="../index.html#contact" class="btn btn--small">Get in touch <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main" class="cs">
+
+    <!-- Intro -->
+    <section class="cs__intro">
+      <a class="label cs__back" href="../index.html#work">← All work</a>
+      <p class="label">Case study 01 · SaaS · [Company name or "B2B analytics platform"]</p>
+      <h1 class="cs__title">Analytics dashboard redesign</h1>
+      <p class="cs__lead">Helping teams read their key metrics at a glance, and act on them. [Replace with your one-line outcome, e.g. "Cut time to insight from minutes to seconds."]</p>
+
+      <dl class="cs__meta">
+        <div><dt class="label">Role</dt><dd>Lead product designer</dd></div>
+        <div><dt class="label">Team</dt><dd>[1 PM, 4 engineers, 1 data analyst]</dd></div>
+        <div><dt class="label">Timeline</dt><dd>[6 months · 2025]</dd></div>
+        <div><dt class="label">Tools</dt><dd>Figma, [Claude, Maze, Amplitude]</dd></div>
+      </dl>
+    </section>
+
+    <!-- Hero image -->
+    <figure class="cs__hero">
+      <div class="cs__img cs__img--hero"><span class="label">Final dashboard, full screen</span></div>
+    </figure>
+
+    <!-- Results up front -->
+    <section class="cs__block">
+      <p class="label cs__kicker">Results</p>
+      <div class="kpis">
+        <div class="kpi"><span class="kpi__num">−42%</span><span class="kpi__lab">Time to find a key metric</span></div>
+        <div class="kpi"><span class="kpi__num">+28%</span><span class="kpi__lab">Weekly active dashboard users</span></div>
+        <div class="kpi"><span class="kpi__num">−35%</span><span class="kpi__lab">"How do I read this?" support tickets</span></div>
+      </div>
+      <p class="cs__note">[Placeholder numbers. Use your real ones. If they're under NDA, use percentages or ranges and say so.]</p>
+    </section>
+
+    <!-- Problem -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">01 — The problem</p>
+      <div class="cs__body">
+        <h2>Lots of data, very little insight</h2>
+        <p>The dashboard showed everything at the same volume: 24 widgets, 9 colours, no hierarchy. Users told us they exported to spreadsheets just to answer simple questions like "Are we up or down this week?"</p>
+        <p>[Add 1–2 sentences on the business impact: churn risk, sales feedback, support load.]</p>
+      </div>
+    </section>
+
+    <!-- Key decisions -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">02 — Key decisions</p>
+      <div class="cs__body">
+        <h2>Three decisions that shaped the design</h2>
+
+        <article class="decision">
+          <span class="label">Decision 1</span>
+          <h3>Answer first, details second</h3>
+          <p>Every view opens on the 3 numbers that matter most, with trend and context. Detailed charts sit one click below.</p>
+          <p class="decision__trade"><span class="label">Trade-off</span> Power users lost their dense "see everything" view, so we kept it as an optional layout.</p>
+          <div class="cs__img"><span class="label">Before / after: dashboard hierarchy</span></div>
+        </article>
+
+        <article class="decision">
+          <span class="label">Decision 2</span>
+          <h3>A chart grammar, not chart decoration</h3>
+          <p>I defined when to use each chart type, one colour scale with meaning, and rules for axes, labels and empty states. This is where my math background helped most.</p>
+          <p class="decision__trade"><span class="label">Trade-off</span> Fewer chart types for marketing screenshots, but far fewer misread charts.</p>
+          <figure class="cs__chart">
+            <figcaption class="label">Time to answer "Are we up or down this week?" (seconds)</figcaption>
+            <svg viewBox="0 0 560 120" role="img" aria-label="Before: 48 seconds. After: 9 seconds.">
+              <text x="0" y="34" class="ch-lab">Before</text>
+              <rect x="80" y="20" width="440" height="22" rx="4" class="ch-bar ch-bar--muted"/>
+              <text x="528" y="36" class="ch-num">48</text>
+              <text x="0" y="84" class="ch-lab">After</text>
+              <rect x="80" y="70" width="82" height="22" rx="4" class="ch-bar"/>
+              <text x="170" y="86" class="ch-num">9</text>
+            </svg>
+          </figure>
+        </article>
+
+        <article class="decision">
+          <span class="label">Decision 3</span>
+          <h3>AI summaries that show their work</h3>
+          <p>We added a short AI summary on top of each dashboard ("Revenue is up 12%, driven by…"). Each sentence links to the chart it comes from, so users can check it.</p>
+          <p class="decision__trade"><span class="label">Trade-off</span> Slower to build than a plain text summary, but trust in the feature was much higher in testing.</p>
+          <div class="cs__img"><span class="label">AI summary with linked sources</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- AI in process -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">03 — How I used AI</p>
+      <div class="cs__body">
+        <h2>Faster research, human judgment</h2>
+        <ul class="cs__list">
+          <li><strong>Used AI for:</strong> clustering 200+ support tickets and interview notes into themes, and generating realistic test data for prototypes.</li>
+          <li><strong>Checked by hand:</strong> every theme against the raw quotes, since AI merged two different problems into one.</li>
+          <li><strong>Kept AI out of:</strong> the chart rules and final visual decisions.</li>
+        </ul>
+        <p class="cs__note">[Edit to match what you really did.]</p>
+      </div>
+    </section>
+
+    <!-- Learnings -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">04 — What I learned</p>
+      <div class="cs__body">
+        <h2>What I'd do differently</h2>
+        <p>I'd involve the data team earlier. Two metrics we designed around were calculated differently in the backend, which cost us a sprint. [Replace with your honest reflection.]</p>
+      </div>
+    </section>
+
+    <!-- Next -->
+    <a class="cs__next" href="hoop.html">
+      <span class="label">Next project</span>
+      <span class="cs__next-title">HooP →</span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Natasha</span>
+    <span class="label">Designed by Natasha</span>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

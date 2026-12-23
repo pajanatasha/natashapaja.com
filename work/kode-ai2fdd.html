@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KODE AI²FDD, from alarms to root causes — Natasha</title>
+  <meta name="description" content="Case study: designing AI-supported fault detection and diagnostics for building engineers in KODE OS. The system finds the root cause first, and the engineer confirms and acts.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a href="../index.html" class="nav__logo">natasha</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#services">What I do</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a href="../index.html#contact" class="btn btn--small">Get in touch <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main" class="cs">
+
+    <!-- Intro -->
+    <section class="cs__intro">
+      <a class="label cs__back" href="../index.html#work">← All work</a>
+      <p class="label">Case study 01 · B2B SaaS · AI product</p>
+      <h1 class="cs__title">KODE AI²FDD</h1>
+      <p class="cs__lead">From thousands of alarms to one clear next step. I designed the next generation of fault detection in KODE OS, a platform for running large buildings. Now the system finds the root cause first and ranks what matters most. The engineer checks the evidence, confirms the cause, and acts.</p>
+
+      <dl class="cs__meta">
+        <div><dt class="label">My role</dt><dd>Lead product designer: UX strategy, interaction model, UI and the coded prototype</dd></div>
+        <div><dt class="label">Worked with</dt><dd>Product manager (product logic and PRDs), engineering, KODE design system</dd></div>
+        <div><dt class="label">Stage</dt><dd>First version launching with 2 beta clients, 2026</dd></div>
+        <div><dt class="label">Tools</dt><dd>Figma, Cursor, KODE OS design system</dd></div>
+      </dl>
+    </section>
+
+    <!-- Hero image -->
+    <figure class="cs__hero">
+      <div class="shot" style="aspect-ratio: 1600 / 1000">
+        <img src="images/kode/list.jpg" alt="Issues page: an alert about 7 high-priority findings with no issue yet, a resolution momentum bar, a KAI card listing the decisions waiting in order, counters for open, closed, urgent and starred issues, and a table with priority score, SLA, status, lifecycle stage, next action and impacts.">
+      </div>
+      <figcaption class="caption">The Issues page. KAI lists the few decisions waiting on a person, in order; everything else moves on its own. All data in the screens is fictional prototype data.</figcaption>
+    </figure>
+
+    <!-- Scope numbers -->
+    <section class="cs__block">
+      <p class="label cs__kicker">At a glance</p>
+      <div class="kpis kpis--4">
+        <div class="kpi"><span class="kpi__num">1</span><span class="kpi__lab">Work queue, where before there were two (faults and events)</span></div>
+        <div class="kpi"><span class="kpi__num">19</span><span class="kpi__lab">User journeys mapped for the MVP</span></div>
+        <div class="kpi"><span class="kpi__num">12</span><span class="kpi__lab">UX laws that every screen follows</span></div>
+        <div class="kpi"><span class="kpi__num">2</span><span class="kpi__lab">Beta clients in the first launch, before the next versions</span></div>
+      </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">01 — The problem</p>
+      <div class="cs__body">
+        <h2>Engineers were managing symptoms, not problems</h2>
+        <p>A big building portfolio sends thousands of signals every day. In the old fault detection (FDD), each signal became a fault or an event, and each one waited for a person. Building engineers had to:</p>
+        <ul class="cs__list">
+          <li><strong>Work two queues:</strong> faults and events sat in parallel lists, often for the same problem.</li>
+          <li><strong>Investigate from zero:</strong> the engineer had to find the root cause before anything could happen.</li>
+          <li><strong>Prioritise by hand:</strong> severity and cost alone did not say what to fix first.</li>
+          <li><strong>Read one vague status:</strong> "in progress" could mean the data, the diagnosis or the work order.</li>
+        </ul>
+        <div class="shot" style="aspect-ratio: 1600 / 1000">
+          <img src="images/kode/before.jpg" alt="The current Faults page: an AI priority brief, five number cards (active faults, avoidable cost, energy waste, weighted severity, work orders open), then lists of faults by status, by cost and work orders.">
+        </div>
+        <p class="caption">The current FDD. Lots of useful numbers, but the engineer still has to work out what to fix first, and why.</p>
+      </div>
+    </section>
+
+    <!-- Shift -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">02 — The idea</p>
+      <div class="cs__body">
+        <h2>Let the system diagnose, and the human decide</h2>
+        <p>AI²FDD stands for Automated, Intelligent, AI-supported Fault Detection and Diagnostics. The goal is for maintenance to follow the real condition of each machine, not a fixed calendar. To get there, the product had to change its core object.</p>
+        <table class="compare">
+          <thead><tr><th scope="col">Before (FDD)</th><th scope="col">After (AI²FDD)</th></tr></thead>
+          <tbody>
+            <tr><td>Faults and events are the work</td><td>Findings are evidence; the issue is the work</td></tr>
+            <tr><td>The engineer investigates first</td><td>The system proposes a cause; the engineer confirms</td></tr>
+            <tr><td>The user ranks by hand</td><td>The system scores priority, and shows why</td></tr>
+            <tr><td>A work order is the only action</td><td>A work order is one of many actions</td></tr>
+            <tr><td>Monitoring first</td><td>Decision first</td></tr>
+          </tbody>
+        </table>
+        <p class="quote">Findings tell the system what is true. Issues tell the engineer what to manage. Actions tell the team what to do.</p>
+        <p>I used this line in every review. It is the mental model behind the whole product.</p>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">03 — Process</p>
+      <div class="cs__body">
+        <h2>Foundations before pixels</h2>
+        <p>The product manager owned the product logic. My job was to turn that logic into a product engineers could use every day, inside the KODE OS design system. I built the design in layers, and each layer answered one question:</p>
+        <ol class="flow">
+          <li><span class="label">Blueprint</span>What is the product, and what is it not?</li>
+          <li><span class="label">Object model</span>What do finding, issue, action and rule mean, and how do they connect?</li>
+          <li><span class="label">UX laws</span>Twelve rules every screen must follow, such as "one page = one decision" and "AI never hides evidence".</li>
+          <li><span class="label">Journeys</span>Personas and journeys, checked against every stage: triage, investigate, act, close, scan alarms, read reports.</li>
+          <li><span class="label">Design system</span>The early concepts moved onto the KODE OS design system: the same shell, tokens, tables, filters and drawers as the rest of the platform.</li>
+          <li><span class="label">Prototype</span>One working prototype, built with Cursor, that shows the product at every release stage.</li>
+        </ol>
+        <p>I also simplified a lot along the way. I removed the "human actions required" widget, extra banners and sub-titles, and a separate "AI suggestions" panel that repeated what the root-cause card already said. I turned the filter panel into a simple row of pills, and turned the grouped actions into one sorted list. Every removal made the next step easier to see.</p>
+      </div>
+    </section>
+
+    <!-- Key decisions -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">04 — Key decisions</p>
+      <div class="cs__body">
+        <h2>Six decisions that shaped the product</h2>
+
+        <article class="decision">
+          <span class="label">Decision 1</span>
+          <h3>One queue: the issue is the only thing you manage</h3>
+          <p>Faults and events became <em>findings</em>: true or false evidence that runs in the background. Related findings join into one <em>issue</em>, which has a root cause, a priority, an owner and actions. The list is built for fast triage: priority score, SLA, status, lifecycle stage and next action in one row.</p>
+          <p>Findings still have their own page, built around a timeline, so engineers can check the evidence and spot findings the engine could not explain yet.</p>
+          <div class="shot" style="aspect-ratio: 1600 / 1000">
+            <img src="images/kode/findings.jpg" alt="Findings page: filters as a row of pills, and a timeline with one row per finding showing when it was true, with tags for source, system and urgency.">
+          </div>
+          <p class="decision__trade"><span class="label">Trade-off</span> Engineers know faults and events well, and losing them feels risky. Keeping findings visible, but not as a to-do list, made the change easier to accept.</p>
+        </article>
+
+        <article class="decision">
+          <span class="label">Decision 2</span>
+          <h3>The system diagnoses first. A person confirms.</h3>
+          <p>Each issue shows the proposed root cause with its likelihood, and the other candidates the engine checked. The engineer can confirm it or choose a different cause, and that feedback trains the engine. Until someone confirms, the matching actions are <em>held</em>, so no crew goes out to fix the wrong thing. Only urgent safety actions skip the wait: an urgent symptom raises its own issue at once, then merges into the root-cause issue when the diagnosis arrives.</p>
+          <figure class="cs__chart">
+            <figcaption class="label">Root-cause candidates for one issue (likelihood)</figcaption>
+            <svg viewBox="0 0 560 150" role="img" aria-label="Flame scanner fouling 71 percent, gas regulator drift 21 percent, ignition transformer weakness 5 percent.">
+              <text x="0" y="30" class="ch-lab">Scanner fouling</text>
+              <rect x="150" y="16" width="270" height="22" rx="4" class="ch-bar"/>
+              <text x="430" y="32" class="ch-num">71%</text>
+              <text x="0" y="80" class="ch-lab">Gas regulator</text>
+              <rect x="150" y="66" width="80" height="22" rx="4" class="ch-bar ch-bar--mid"/>
+              <text x="240" y="82" class="ch-num">21%</text>
+              <text x="0" y="130" class="ch-lab">Ignition</text>
+              <rect x="150" y="116" width="19" height="22" rx="4" class="ch-bar ch-bar--muted"/>
+              <text x="179" y="132" class="ch-num">5%</text>
+            </svg>
+          </figure>
+          <div class="shot" style="aspect-ratio: 1600 / 1000">
+            <img src="images/kode/confirm.jpg" alt="Issue page for flame scanner fouling: a merged urgent issue card, lifecycle progress with a resolution score, the root cause at 71% with a Confirm root cause button, and the priority score of 71 out of 100 with its contributors.">
+          </div>
+          <p class="decision__trade"><span class="label">Trade-off</span> One extra human step before action. But showing the doubt (71%, not "the answer") is what makes engineers trust the system.</p>
+        </article>
+
+        <article class="decision">
+          <span class="label">Decision 3</span>
+          <h3>AI is a teammate in the room, not a separate page</h3>
+          <p>KAI, the KODE AI assistant, opens as a panel over the issue, so the evidence stays in view. When the engine cannot settle a root cause, the team opens a <em>review session</em> with KAI. Engineers leave notes, like what they saw on site last year. KAI reads them, connects them to the data and asks the right person a precise question. It doesn't decide: the work stays held until a person confirms.</p>
+          <div class="shot" style="aspect-ratio: 1600 / 1000">
+            <img src="images/kode/kai.jpg" alt="Ask KAI panel in a review session: KAI explains two candidates, two engineers add notes about the lockouts and a gas-pressure dip, and KAI asks one engineer to confirm the times so it can rank the candidates.">
+          </div>
+          <p class="caption">Notes from people are marked clearly, and KAI labels messages it sends without being asked. The footer says it plainly: "KAI can make mistakes — verify before you act."</p>
+          <p class="decision__trade"><span class="label">Trade-off</span> No separate "AI page" to show off. AI that sits next to the work, and works with the team, gets used more than AI in its own corner.</p>
+        </article>
+
+        <article class="decision">
+          <span class="label">Decision 4</span>
+          <h3>Honest priority, and you can see why</h3>
+          <p>Every issue gets a priority score out of 100, built from four parts: urgency, how critical the equipment is, how far the problem spreads, and its impact. Impact splits into energy, maintenance, comfort, asset life and reliability, each with a plain reason. Until the root cause is confirmed, the score shows a <span class="mono-inline">~</span> (for example <span class="mono-inline">~52</span>) and is labelled <em>provisional</em>.</p>
+          <figure class="cs__chart">
+            <figcaption class="label">Where one issue's impact comes from (share of impact points)</figcaption>
+            <svg viewBox="0 0 560 210" role="img" aria-label="Energy 42 percent, maintenance 18 percent, comfort 18 percent, asset life 13 percent, reliability 9 percent.">
+              <text x="0" y="24" class="ch-lab">Energy</text>
+              <rect x="120" y="10" width="320" height="20" rx="4" class="ch-bar"/>
+              <text x="450" y="25" class="ch-num">42%</text>
+              <text x="0" y="66" class="ch-lab">Maintenance</text>
+              <rect x="120" y="52" width="137" height="20" rx="4" class="ch-bar ch-bar--mid"/>
+              <text x="267" y="67" class="ch-num">18%</text>
+              <text x="0" y="108" class="ch-lab">Comfort</text>
+              <rect x="120" y="94" width="137" height="20" rx="4" class="ch-bar ch-bar--mid"/>
+              <text x="267" y="109" class="ch-num">18%</text>
+              <text x="0" y="150" class="ch-lab">Asset life</text>
+              <rect x="120" y="136" width="99" height="20" rx="4" class="ch-bar ch-bar--muted"/>
+              <text x="229" y="151" class="ch-num">13%</text>
+              <text x="0" y="192" class="ch-lab">Reliability</text>
+              <rect x="120" y="178" width="69" height="20" rx="4" class="ch-bar ch-bar--muted"/>
+              <text x="199" y="193" class="ch-num">9%</text>
+            </svg>
+          </figure>
+          <div class="shot" style="aspect-ratio: 1600 / 1000">
+            <img src="images/kode/priority.jpg" alt="Issue page for condenser tube fouling: the priority panel shows a provisional score of about 52 out of 100, its contributors, and the impact split into energy, maintenance, comfort, asset life and reliability. Held actions wait until the root cause is confirmed.">
+          </div>
+          <p class="decision__trade"><span class="label">Trade-off</span> More numbers on the page. In return, nobody mistakes a guess for a fact, and anyone can question the ranking.</p>
+        </article>
+
+        <article class="decision">
+          <span class="label">Decision 5</span>
+          <h3>Gamification: a reason to finish the whole lifecycle</h3>
+          <p>The slowest part of fixing a building is often not the repair. It's the waiting: for a decision, an approval or a work order. And many issues stop halfway, once the work order is sent. So I turned the lifecycle into a game everyone can read. Each issue is worth 100 points, earned step by step, and it loses points for every idle day spent waiting on a person.</p>
+          <figure class="cs__chart" style="margin-bottom: 28px">
+            <figcaption class="label">How one issue earns its 100 points</figcaption>
+            <svg viewBox="0 0 560 96" role="img" aria-label="Diagnosis complete 20 points, action created 10, all actions complete 30, validation passed 10, issue closed 30. Total 100 points.">
+              <rect x="0" y="10" width="110" height="26" rx="4" class="ch-bar ch-bar--muted"/>
+              <rect x="112" y="10" width="54" height="26" rx="4" class="ch-bar ch-bar--mid"/>
+              <rect x="168" y="10" width="166" height="26" rx="4" class="ch-bar"/>
+              <rect x="336" y="10" width="54" height="26" rx="4" class="ch-bar ch-bar--mid"/>
+              <rect x="392" y="10" width="166" height="26" rx="4" class="ch-bar"/>
+              <text x="0" y="58" class="ch-num">+20</text><text x="0" y="78" class="ch-sub">diagnosis</text>
+              <text x="112" y="58" class="ch-num">+10</text><text x="112" y="78" class="ch-sub">action</text>
+              <text x="168" y="58" class="ch-num">+30</text><text x="168" y="78" class="ch-sub">all actions done</text>
+              <text x="336" y="58" class="ch-num">+10</text><text x="336" y="78" class="ch-sub">check</text>
+              <text x="392" y="58" class="ch-num">+30</text><text x="392" y="78" class="ch-sub">closed</text>
+            </svg>
+          </figure>
+          <p>The biggest rewards come at the end, for finishing the work and closing the issue, not just starting it. On the Issues page, <em>resolution momentum</em> adds it all up: points earned, points lost to waiting, a trend over time, a ranking of buildings, and which milestones the team reaches most. The message is simple: "Recover points: 18 issues are waiting on your action."</p>
+          <div class="shot" style="aspect-ratio: 1600 / 1100">
+            <img src="images/kode/momentum.jpg" alt="Resolution momentum panel: net total +190 points, earned +370, idle penalty -180, open issues 23, waiting on you 18; a resolution score trend chart over 8 weeks; a site ranking by average score per issue; and a milestone breakdown showing points from diagnosis, corrective actions, validation and closing.">
+          </div>
+          <p class="decision__trade"><span class="label">Trade-off</span> A score can feel like pressure. I kept it about the issue and the building, not the person, and always linked it to one clear next step.</p>
+        </article>
+
+        <article class="decision">
+          <span class="label">Decision 6</span>
+          <h3>One page, one decision, one main button</h3>
+          <p>The early concepts had up to five equal buttons in the issue header. I set a rule: each stage has one main action, and the page changes shape with the stage, putting the card you need first. The evidence keeps the wide left column. The record (details, priority, impact, actions, activity, comments) lives in a right rail with one panel open at a time.</p>
+          <p class="decision__trade"><span class="label">Trade-off</span> Power users need one more click for secondary actions, but new users always know what to do next.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Surfaces -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">05 — Same issues, other views</p>
+      <div class="cs__body">
+        <h2>Alarm Console, Reports and Rules</h2>
+        <p>Shift teams, managers and implementers don't need another product. They need a different view of the same issues. Every card and row opens the same issue page.</p>
+        <ul class="cs__list">
+          <li><strong>Alarm Console:</strong> a live control-room view in three lanes: unacknowledged, in progress, cleared.</li>
+          <li><strong>Reports:</strong> backlog and flow over time, resolution time, blocked work and key insights for leaders.</li>
+          <li><strong>Rules:</strong> the library behind the findings: which rules apply to which buildings, how ready the data is, and what each rule affects.</li>
+        </ul>
+        <div class="shot-pair">
+          <div class="shot" style="aspect-ratio: 1600 / 1000">
+            <img src="images/kode/alarms.jpg" alt="Alarm Console: live feed with filters for urgent issues and issues with an SLA, and issue cards in unacknowledged, acknowledged and cleared lanes.">
+          </div>
+          <div class="shot" style="aspect-ratio: 1600 / 1000">
+            <img src="images/kode/reports.jpg" alt="Reports page: an issue backlog and flow line chart, counts for open, created, closed, average resolution, blocked and re-opened issues, and key insights.">
+          </div>
+        </div>
+        <div class="shot" style="aspect-ratio: 1600 / 1000; margin-top: 16px">
+          <img src="images/kode/rules.jpg" alt="Rules library: counts for rules that apply, fully covered, not applicable and ready entity slots, and a table of rules with category, target, impacts, severity, urgency and how many buildings each applies to.">
+        </div>
+      </div>
+    </section>
+
+    <!-- Future version -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">06 — The future version</p>
+      <div class="cs__body">
+        <h2>One app, every release stage</h2>
+        <p>A product this big ships in steps. Instead of keeping separate files for each step, I built one prototype with a view switch in the header. Same pages, same engines, same data. Each view simply shows less or more of the product, and says so where something is missing:</p>
+        <ol class="flow">
+          <li><span class="label">Now</span><span>The first version: detection, diagnosis and priority. It is launching now with 2 clients, who are our beta testers. Two more views run the same screens on real building data.</span></li>
+          <li><span class="label">Next</span><span>The next cycle adds the lifecycle, actions, the rule library, reports and settings.</span></li>
+          <li><span class="label">Future</span><span>The whole product as designed: validation and closing, urgent issues and the Alarm Console, findings from external systems, and KAI review sessions.</span></li>
+          <li><span class="label">Later</span><span>The long-term product: a daily briefing, frameworks that score the whole portfolio, and views for different roles.</span></li>
+        </ol>
+        <p>This made planning real. The team could click through exactly what each release would feel like, and the product manager could map development stages straight onto the views. After the beta, we will build the next versions one by one.</p>
+
+        <h3 class="cs__h3">Real data, not only demo data</h3>
+        <p>Demo data always looks perfect. So I also connected the prototype to real data from client buildings: thousands of real findings grouped into a few hundred root-cause issues. It showed us where the design broke with messy, real numbers (long names, missing values, very busy assets) and helped us prepare the beta.</p>
+
+        <h3 class="cs__h3">Later: from fixing issues to running the portfolio</h3>
+        <p>In the long-term version, <em>Overall Performance</em> turns thousands of rule checks into scores for each part of the business: asset life, sustainability, occupant experience and digital health, each pointing to its weakest area.</p>
+        <div class="shot" style="aspect-ratio: 1600 / 1000">
+          <img src="images/kode/later-performance.jpg" alt="Overall Performance page: a portfolio health score of 88 with a trend line, and four process areas (asset life cycle, sustainability, occupant experience, portfolio digitalization) each with a score, status, number of checks passing and its weakest framework.">
+        </div>
+        <p class="caption">Overall Performance: one number for the portfolio, then four areas, each pointing to what to check first.</p>
+      </div>
+    </section>
+
+    <!-- AI in process -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">07 — How I worked with AI</p>
+      <div class="cs__body">
+        <h2>Designing in code, with rules for the AI</h2>
+        <p>The launch date was close, so one goal guided everything: <strong>reuse as many existing components as possible</strong>. I implemented the full KODE design system library in code (tokens, tables, filters, drawers, cards and charts) and built every screen from it. Developers get screens made from parts they already have, so building them is fast and the product stays consistent with the rest of KODE OS.</p>
+        <p>For a product this complex, static screens could not show how it really behaves. So I designed directly in code with Cursor: real filters, timelines, scores, drawers, held actions and a working view switch. For the more complex screens I designed in Figma first, then moved them into the prototype. Simpler screens went straight into code. I shared the result as a single file anyone could open in a browser.</p>
+        <ul class="cs__list">
+          <li><strong>I wrote the rules, the AI followed them:</strong> project rules told the AI where the product logic lives (the PRDs and the PM's reference), to keep one source of truth for every object, to reuse KODE components and never invent a new visual style, and to never deploy without asking.</li>
+          <li><strong>AI for speed:</strong> building screens, wiring realistic data, and keeping every page consistent across all views.</li>
+          <li><strong>Human judgment for decisions:</strong> the object model, the 12 UX laws, what to cut from each release, and every trade-off on this page.</li>
+        </ul>
+        <p>The prototype also documents itself: every design choice is written down next to the code, so engineers know what to build and why.</p>
+      </div>
+    </section>
+
+    <!-- Learnings -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">08 — What I learned</p>
+      <div class="cs__body">
+        <h2>Trust is the real feature</h2>
+        <p>The most important design work was not adding AI. It was showing when the AI is unsure: likelihoods instead of answers, provisional scores, held actions and evidence one click away. Engineers will accept automation they can check.</p>
+        <p>Designing the future version at the same time helped the first release too. Every early decision had to still make sense in the future view, so nothing we build now will need to be thrown away later.</p>
+        <p>Now the first version is launching with 2 beta clients. With them we will measure what matters: time from alarm to confirmed root cause, how often engineers change the proposed cause, and how many days issues spend waiting on a person. What we learn will shape the next versions.</p>
+      </div>
+    </section>
+
+    <!-- Next -->
+    <a class="cs__next" href="hoop.html">
+      <span class="label">Next project</span>
+      <span class="cs__next-title">HooP →</span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Natasha</span>
+    <span class="label">Designed by Natasha</span>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

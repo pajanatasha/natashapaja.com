@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rewyld, nature-based experiences — Natasha</title>
+  <meta name="description" content="Case study: designing Rewyld, a platform where seekers find nature-based experiences led by guides and schools, a calm, story-led web platform.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    /* Laptop with a scrollable screen */
+    .laptop { margin: 8px auto 0; max-width: 980px; }
+    .laptop__screen { background: #111; border-radius: 18px 18px 6px 6px; padding: 14px 14px 18px; aspect-ratio: 16 / 10; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); }
+    .laptop__screen img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    .laptop__base { height: 16px; margin: 0 -5%; background: linear-gradient(#d9d6cf, #b9b5ac); border-radius: 0 0 14px 14px; position: relative; }
+    .laptop__base::after { content: ""; position: absolute; left: 50%; top: 0; width: 120px; height: 6px; margin-left: -60px; background: #a8a49b; border-radius: 0 0 8px 8px; }
+    .hint { font: 500 12px var(--mono); color: var(--accent); margin-right: 8px; }
+    /* Browser window with a scrollable page */
+    .win { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 24px 50px -28px rgba(20,20,40,.35); margin-top: 20px; }
+    .win__bar { height: 30px; background: #f3f2ef; border-bottom: 1px solid #e9e6df; display: flex; align-items: center; gap: 6px; padding: 0 12px; }
+    .win__bar i { width: 9px; height: 9px; border-radius: 50%; background: #dcd8cf; }
+    .win__bar span { margin-left: 10px; font: 400 11px var(--mono); color: var(--muted); }
+    .win__body { height: 560px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+    .win__body img { display: block; width: 100%; height: auto; }
+    .win:focus-within { outline: 2px solid var(--accent); outline-offset: 3px; }
+    /* Evolution */
+    .evo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+    .evo figure { margin: 0; }
+    .evo .frame { aspect-ratio: 3 / 4; border-radius: 10px; overflow: hidden; border: 1px solid var(--line); background: #fff; }
+    .evo .frame img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+    .evo figcaption { margin-top: 10px; font-size: 14px; }
+    .evo figcaption b { display: block; font-weight: 500; }
+    .evo figcaption span { color: var(--muted); font-size: 13px; }
+    .palette { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 18px; }
+    .palette div { text-align: center; font-size: 12px; color: var(--muted); width: 84px; }
+    .palette i { display: block; width: 56px; height: 56px; border-radius: 50%; margin: 0 auto 8px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.06); }
+    /* Critique */
+    .critique { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+    .critique > div { border-radius: 14px; padding: 20px; }
+    .critique .was { background: #f6ece8; }
+    .critique .now { background: #eaf0e3; }
+    .critique h4 { margin: 0 0 12px; font: 600 13px var(--font); }
+    .critique .was h4 { color: #a5452f; } .critique .now h4 { color: #3e6b39; }
+    .critique ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+    .critique li { font-size: 15px; line-height: 1.5; }
+    .critique li b { font-weight: 500; display: block; }
+    /* Invitations */
+    .invites { display: grid; gap: 10px; margin-top: 20px; }
+    .invites div { display: grid; grid-template-columns: 1fr auto 1.4fr; align-items: center; gap: 14px; padding: 14px 18px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+    .invites s { color: var(--muted); font-size: 15px; text-decoration-color: #c9c3b6; }
+    .invites em { font-style: normal; color: var(--accent); }
+    .invites strong { font: 400 22px/1.2 "Fraunces", Georgia, serif; color: #7a3a2a; }
+    .quote--serif { font-family: "Fraunces", Georgia, serif; font-weight: 400; }
+    @media (max-width: 760px) {
+      .evo { grid-template-columns: 1fr; }
+      .critique { grid-template-columns: 1fr; }
+      .invites div { grid-template-columns: 1fr; gap: 4px; }
+      .invites em { display: none; }
+      .win__body { height: 460px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a href="../index.html" class="nav__logo">natasha</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#services">What I do</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a href="../index.html#contact" class="btn btn--small">Get in touch <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main" class="cs">
+
+    <section class="cs__intro">
+      <a class="label cs__back" href="../index.html#work">← All work</a>
+      <p class="label">Case study 05 · Marketplace · Web platform</p>
+      <h1 class="cs__title">Rewyld</h1>
+      <p class="cs__lead">Where the wild earth meets the quiet soul. I designed Rewyld, a platform where seekers find nature-based experiences, like grief rituals, forest bathing and vision quests, led by guides and schools. I shaped it into a calm, story-led home for this work.</p>
+      <dl class="cs__meta">
+        <div><dt class="label">My role</dt><dd>Product designer: concept, UX and UI for the web platform</dd></div>
+        <div><dt class="label">Team</dt><dd>Founder and a small product team</dd></div>
+        <div><dt class="label">Timeline</dt><dd>2025</dd></div>
+        <div><dt class="label">Platform</dt><dd>Web</dd></div>
+      </dl>
+    </section>
+
+    <figure class="cs__hero">
+      <div class="laptop">
+        <div class="laptop__screen" tabindex="0" aria-label="Rewyld home page design, scrollable">
+          <img src="images/rewyld/home.jpg" alt="Rewyld home page: a hero photo with 'Where the wild earth meets the quiet soul', ways to rewyld, a terracotta section about the ancient relationship between humans and land, guides and schools, an illustrated invitation, featured experiences and the footer.">
+        </div>
+        <div class="laptop__base"></div>
+      </div>
+      <figcaption class="caption"><span class="hint">↕ Scroll inside the screen</span> The home page from the final design.</figcaption>
+    </figure>
+
+    <section class="cs__block">
+      <p class="label cs__kicker">At a glance</p>
+      <div class="kpis kpis--4">
+        <div class="kpi"><span class="kpi__num">5</span><span class="kpi__lab">Problems found in my design review, each turned into a direction</span></div>
+        <div class="kpi"><span class="kpi__num">3</span><span class="kpi__lab">Sides of the platform: seekers, guides and schools</span></div>
+        <div class="kpi"><span class="kpi__num">9</span><span class="kpi__lab">Page types in the final web design</span></div>
+        <div class="kpi"><span class="kpi__num">3</span><span class="kpi__lab">Calls to action rewritten as invitations</span></div>
+      </div>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">01 — The challenge</p>
+      <div class="cs__body">
+        <h2>Deep experiences, sold like a booking site</h2>
+        <p>Rewyld connects three groups: <em>seekers</em> looking for meaningful time in nature, <em>guides</em> who lead rituals and retreats, and <em>schools</em> that train and certify them. Their work is personal and slow: grief rituals by a river, a new moon vision quest, forest bathing.</p>
+        <p>The challenge was to make it easy to find, trust and book these experiences, without turning them into a generic marketplace of cards, ratings and "Book now" buttons.</p>
+      </div>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">02 — The critique</p>
+      <div class="cs__body">
+        <h2>What wasn't working, and the way forward</h2>
+        <p>Midway through, I reviewed the design honestly against what Rewyld should feel like: a threshold crossing, not a startup pitch. My notes became the brief for the final version.</p>
+        <div class="critique">
+          <div class="was"><h4>What wasn't working</h4><ul>
+            <li><b>Over-corporate layouts</b>Testimonial grids and numbered "How it works" blocks made a sacred topic feel like generic tech.</li>
+            <li><b>Visual clutter</b>Too many card styles competing on the guide and school pages.</li>
+            <li><b>Profiles like LinkedIn</b>Certificates and badges first. Sterile, and it broke the mythic tone.</li>
+            <li><b>Two voices</b>A soulful home page, but corporate language on the inner pages.</li>
+            <li><b>Transactional calls to action</b>"Apply" and "Explore more", and a heavy red footer.</li>
+          </ul></div>
+          <div class="now"><h4>The way forward</h4><ul>
+            <li><b>Simplify the structure</b>Fewer block types: hero → story → invitation → offerings. Let white space breathe.</li>
+            <li><b>Profiles as narratives</b>Open with story and a presence photo. Credentials still there, but second.</li>
+            <li><b>Organic visual language</b>Fewer SaaS cards and grids; softer dividers that fit the "living web" idea.</li>
+            <li><b>Calls to action as invitations</b>Words that invite instead of sell.</li>
+            <li><b>Show the connections</b>Guides, schools, seekers and the earth as one web, not separate silos.</li>
+          </ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">03 — Key decisions</p>
+      <div class="cs__body">
+        <h2>Four decisions in the final design</h2>
+
+        <article class="decision">
+          <span class="label">Decision 1</span>
+          <h3>Find your moment, not a product</h3>
+          <p>The Experiences page reads like an invitation: "Find your moment." Seekers filter by what the experience is (workshop, ceremony, retreat, community call) and by what matters to them: format, duration, location, atmosphere and language. Each card leads with a photo and one honest line about the experience.</p>
+          <div class="shot" style="aspect-ratio: 1200 / 1380"><img src="images/rewyld/experiences.jpg" alt="Experiences page: 'Find your moment' heading, search, category list and filters on the left, a grid of experience cards with photos, and a New section."></div>
+        </article>
+
+        <article class="decision">
+          <span class="label">Decision 2</span>
+          <h3>Everything you need to say yes</h3>
+          <p>A multi-day retreat is a big decision. The single experience page answers every question in order: what it is, where it happens (with a map), where you sleep, what you eat, the day-by-day schedule, who leads it, photos, testimonials and an FAQ. Booking stays visible in a side card the whole time.</p>
+          <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>Roots of Stillness: a 4-day spiritual retreat</span></div><div class="win__body" tabindex="0" aria-label="Single experience page, scrollable"><img src="images/rewyld/experience.jpg" alt="Single experience page for a 4-day spiritual retreat: photos, title, booking card, details, location map, accommodation, meals, a day-by-day schedule, host, media, testimonials and FAQ."></div></div>
+          <p class="caption"><span class="hint">↕ Scroll inside</span> The full page for one retreat.</p>
+        </article>
+
+        <article class="decision">
+          <span class="label">Decision 3</span>
+          <h3>Profiles that tell a story</h3>
+          <p>A guide's page opens with who they are, not with what they've collected. Presence photo, name and a short line, then their experiences, a personal "About" story, and only after that their training and certifications, in softer formatting. Testimonials and media let seekers feel the person before they book.</p>
+          <p class="quote quote--serif">"Meet Sara: firekeeper, grief-tender, listener of rivers."</p>
+          <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>Guide profile · Sarah Moon Feather</span></div><div class="win__body" tabindex="0" aria-label="Guide profile page, scrollable"><img src="images/rewyld/guide.jpg" alt="Guide profile: forest header photo, portrait, name and short description, featured experiences, About Sara with story and training, testimonials, a 'Quick connect and learn' section, media and more experiences."></div></div>
+          <p class="caption"><span class="hint">↕ Scroll inside</span> A guide profile: story first, credentials second.</p>
+        </article>
+
+        <article class="decision">
+          <span class="label">Decision 4</span>
+          <h3>Calls to action as invitations</h3>
+          <p>Words carry the tone as much as images do. In my review I proposed new calls to action that invite instead of sell:</p>
+          <div class="invites">
+            <div><s>Apply</s><em>→</em><strong>Step into the circle</strong></div>
+            <div><s>Explore more</s><em>→</em><strong>Walk further</strong></div>
+            <div><s>Explore more</s><em>→</em><strong>Continue the path</strong></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">04 — What I learned</p>
+      <div class="cs__body">
+        <h2>Tone is a design decision</h2>
+        <p>The biggest changes after my review were not new features. They were about tone: fewer card styles, more white space, story before credentials, and words that invite. For a product about meaning, the way it feels is the product.</p>
+      </div>
+    </section>
+
+    <a class="cs__next" href="tactica.html">
+      <span class="label">Next project</span>
+      <span class="cs__next-title">Tactica →</span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Natasha</span>
+    <span class="label">Designed by Natasha</span>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lamborghini 60th Anniversary Giro — Natasha</title>
+  <meta name="description" content="Case study: designing the web experience for the Lamborghini 60th Anniversary Giro, a multi-day journey through Italy for owners, on desktop, tablet and mobile.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Oswald:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    :root { --lambo: #D9B44A; }
+    .full { margin: 8px 0 0; }
+    .full img, .pic img { display: block; width: 100%; height: auto; border-radius: 14px; }
+    .pic { margin-top: 20px; }
+    .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+    .pair img { display: block; width: 100%; height: auto; border-radius: 12px; }
+    .days { display: grid; gap: 10px; margin-top: 20px; }
+    .days div { display: grid; grid-template-columns: 74px 1fr auto; gap: 16px; align-items: baseline; padding: 14px 18px; background: #141414; color: #f2efe8; border-radius: 12px; }
+    .days b { font: 600 13px "Oswald", sans-serif; letter-spacing: .08em; color: var(--lambo); }
+    .days strong { font: 600 20px/1.1 "Oswald", sans-serif; letter-spacing: .01em; text-transform: uppercase; }
+    .days span { font-size: 13px; color: #b9b4aa; text-align: right; }
+    .quote--lambo { font-family: "Oswald", sans-serif; font-weight: 500; text-transform: uppercase; letter-spacing: .01em; }
+    @media (max-width: 760px) {
+      .pair { grid-template-columns: 1fr; }
+      .days div { grid-template-columns: 1fr; gap: 2px; }
+      .days span { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a href="../index.html" class="nav__logo">natasha</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#services">What I do</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a href="../index.html#contact" class="btn btn--small">Get in touch <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main" class="cs">
+
+    <section class="cs__intro">
+      <a class="label cs__back" href="../index.html#work">← All work</a>
+      <p class="label">Case study 07 · Event experience · Desktop, tablet and mobile</p>
+      <h1 class="cs__title">Lamborghini 60th Anniversary</h1>
+      <p class="cs__lead">An Italian story, a symbol of design and power. For the 60th anniversary of Automobili Lamborghini, 150 selected owners drove together through the heart of Italy. I designed the web experience that welcomed them, guided them day by day and followed the journey live, on desktop, tablet and mobile.</p>
+      <dl class="cs__meta">
+        <div><dt class="label">My role</dt><dd>UI/UX designer: concept, UX and UI for desktop, tablet and mobile</dd></div>
+        <div><dt class="label">Team</dt><dd>With ATIS Software House, for Automobili Lamborghini</dd></div>
+        <div><dt class="label">Year</dt><dd>2023</dd></div>
+        <div><dt class="label">Platform</dt><dd>Responsive web</dd></div>
+      </dl>
+    </section>
+
+    <figure class="cs__hero full">
+      <img src="images/lamborghini/hero.jpg" alt="The 60 Anniversary Giro home page on a laptop: a golden condensed headline over an aerial photo of Florence, with a blue Lamborghini inset.">
+    </figure>
+
+    <section class="cs__block">
+      <p class="label cs__kicker">At a glance</p>
+      <div class="kpis kpis--4">
+        <div class="kpi"><span class="kpi__num">60</span><span class="kpi__lab">Years of Lamborghini, celebrated on the road</span></div>
+        <div class="kpi"><span class="kpi__num">150</span><span class="kpi__lab">Lamborghinis selected for the Giro</span></div>
+        <div class="kpi"><span class="kpi__num">5</span><span class="kpi__lab">Themed rides, from Rome to Bologna</span></div>
+        <div class="kpi"><span class="kpi__num">3</span><span class="kpi__lab">Screen sizes: desktop, tablet and mobile</span></div>
+      </div>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">01 — The brief</p>
+      <div class="cs__body">
+        <h2>A journey, not a booking form</h2>
+        <p>The Giro was a celebration for the people who made Lamborghini what it is: its owners and drivers. Days of driving through Italian heritage, astonishing routes and historical sites, ending with an elegance contest in Bologna.</p>
+        <p>The site had to feel as bold as the cars, but stay practical for guests on the move: who is invited, what happens each day, where to go next and where the group is right now.</p>
+      </div>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">02 — The concept</p>
+      <div class="cs__body">
+        <h2>Every day is a story with a title</h2>
+        <p>I turned the itinerary into chapters. Each day got a name, a mood and its own photography: Roman marble, Tuscan sunsets, Florentine domes, the Motor Valley. Tall condensed headlines in gold and outline type give the speed and confidence of the brand, while a calm layout keeps the details easy to read.</p>
+        <div class="days" aria-label="The five rides">
+          <div><b>DAY 1</b><strong>Gladiator, power and strength</strong><span>Dinner inside the Colosseum, Rome</span></div>
+          <div><b>DAY 2</b><strong>Explorer</strong><span>Rome to Punta Ala</span></div>
+          <div><b>DAY 3</b><strong>Renaissance Dreamer</strong><span>Punta Ala to Florence</span></div>
+          <div><b>DAY 4</b><strong>Motor Valley Hero</strong><span>Florence to Bologna, Passo della Futa</span></div>
+          <div><b>DAY 5</b><strong>Magister Elegantiarum</strong><span>Elegance contest, Piazza Maggiore</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">03 — Key decisions</p>
+      <div class="cs__body">
+        <h2>Four decisions that shaped the experience</h2>
+
+        <article class="decision">
+          <span class="label">Decision 1</span>
+          <h3>An invitation for the selected few</h3>
+          <p>The Giro was by invitation, so the site opens like one: "Welcome to the 60th anniversary of Automobili Lamborghini," with a simple sign-in for owners. Once selected, guests see a confident "Congrats, selected" moment that leads straight to the next step.</p>
+          <div class="pic"><img src="images/lamborghini/welcome.jpg" alt="Welcome page on a laptop: a large yellow 'Welcome' headline over a red Lamborghini, with a sign-in panel." loading="lazy"></div>
+        </article>
+
+        <article class="decision">
+          <span class="label">Decision 2</span>
+          <h3>Day cards that feel like movie posters</h3>
+          <p>Each ride opens with a full-bleed photo of the cars, a framed image of the place and a short line that sets the mood, like "You will feel the desire of exploration and the magnificence of the sea." The plan for the day and a "View map" button sit right below.</p>
+          <div class="pair">
+            <img src="images/lamborghini/days-a.jpg" alt="Day cards for Explorer, with a yellow Lamborghini and a sunset coast, and Gladiator, with Roman statues." loading="lazy">
+            <img src="images/lamborghini/days-b.jpg" alt="Day card for Gladiator power and strength, and the 'Congrats, selected' screen inside a Lamborghini cockpit." loading="lazy">
+          </div>
+          <div class="pic"><img src="images/lamborghini/tablet-day.jpg" alt="Motor Valley Hero day card on a tablet: an orange Lamborghini on a bridge, a framed photo of Venice and the day's plan." loading="lazy"></div>
+        </article>
+
+        <article class="decision">
+          <span class="label">Decision 3</span>
+          <h3>Plan the trip, then follow it live</h3>
+          <p>"Rides and themes" lists every day with photos, addresses and opening hours, so guests can plan ahead. On the road, "Trip status" shows a vertical timeline next to a map of Italy: "You are here," what comes next and a button to follow the trip.</p>
+          <div class="pic"><img src="images/lamborghini/rides-trip.jpg" alt="Rides and themes list on a tablet, and the Trip status screen with a numbered timeline and a route map of Italy." loading="lazy"></div>
+        </article>
+
+        <article class="decision">
+          <span class="label">Decision 4</span>
+          <h3>Designed for the phone in the passenger seat</h3>
+          <p>During the Giro, guests use their phones between stops. On mobile the day cards stack the photo, title and plan in one scroll, the trip status becomes a clear timeline, and a gallery lets guests download their photos from each day.</p>
+          <div class="pic"><img src="images/lamborghini/mobile-trip.jpg" alt="Two phones over an aerial view of Rome: Destinations with the day list, and Trip status with a numbered timeline." loading="lazy"></div>
+          <div class="pair">
+            <img src="images/lamborghini/mobile-day.jpg" alt="Magister Elegantiarum day card on a phone, with a red Lamborghini and an aerial view of Bologna." loading="lazy">
+            <img src="images/lamborghini/mobile-set.jpg" alt="Four mobile screens: Explorer, Motor Valley Hero, a photo gallery with download, and sign in." loading="lazy">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">04 — System and campaign</p>
+      <div class="cs__body">
+        <h2>Bold on the surface, strict underneath</h2>
+        <p>Every screen sits on a 12-column grid, so big type and overlapping photos still line up across desktop, tablet and mobile. The same visual language carried into the campaign, from the site to posters for the 60 Anniversary Giro.</p>
+        <div class="pair">
+          <img src="images/lamborghini/grid.jpg" alt="The Rides and themes page shown over its 12-column layout grid." loading="lazy">
+          <img src="images/lamborghini/poster.jpg" alt="A '60 Anniversary Giro' poster with a green Lamborghini in a bus-stop billboard." loading="lazy">
+        </div>
+      </div>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">05 — What I learned</p>
+      <div class="cs__body">
+        <h2>Luxury is clarity, with emotion on top</h2>
+        <p>For a brand like Lamborghini it is tempting to make everything loud. The experience worked because the drama lived in the photos and headlines, while the information stayed calm and easy to scan. Owners on the road need to know where to go next in one glance.</p>
+      </div>
+    </section>
+
+    <a class="cs__next" href="kode-ai2fdd.html">
+      <span class="label">Next project</span>
+      <span class="cs__next-title">KODE AI²FDD →</span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Natasha Paja</span>
+    <span class="label">Designed by a human, with a little help from AI</span>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>

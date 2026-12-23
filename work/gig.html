@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GiG, an e-learning marketplace — Natasha</title>
+  <meta name="description" content="Case study: designing GiG, an e-learning platform for learners, instructors, training providers and businesses, from research and site map to a full design and mobile.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&family=Inter+Tight:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../styles.css">
+  <style>
+    .roles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin-top: 20px; }
+    .roles div { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px; }
+    .roles b { display: block; width: 10px; height: 10px; border-radius: 50%; margin-bottom: 10px; }
+    .roles strong { display: block; font-weight: 500; font-size: 15px; }
+    .roles span { color: var(--muted); font-size: 13px; }
+    .attempts { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 8px; }
+    .attempts i { height: 36px; border-radius: 6px; background: var(--bg-soft); border: 1px dashed var(--line); display: grid; place-items: center; font: 500 12px var(--mono); color: var(--muted); font-style: normal; }
+    .attempts i.f { background: #f9e3e3; border-color: #efb9b9; color: #b23b3b; }
+    .attempts i.p { background: #e3f4ea; border-color: #b5ddc4; color: #2e7d50; }
+    .status-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 8px; }
+    .status-row span { font: 500 12px var(--mono); padding: 6px 10px; border-radius: 99px; background: #fff; border: 1px solid var(--line); }
+    .status-row em { font-style: normal; color: var(--muted); }
+    @media (max-width: 900px) { .roles { grid-template-columns: repeat(2, 1fr); } }
+
+    /* Laptop + phone mockups */
+    .laptop { margin: 8px auto 0; max-width: 980px; }
+    .laptop__screen { background: #111; border-radius: 18px 18px 6px 6px; padding: 14px 14px 18px; aspect-ratio: 16 / 10; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); }
+    .laptop__screen img { display: block; width: 100%; height: auto; border-radius: 4px; }
+    .laptop__base { height: 16px; margin: 0 -5%; background: linear-gradient(#d9d6cf, #b9b5ac); border-radius: 0 0 14px 14px; position: relative; }
+    .laptop__base::after { content: ""; position: absolute; left: 50%; top: 0; width: 120px; height: 6px; margin-left: -60px; background: #a8a49b; border-radius: 0 0 8px 8px; }
+    .phones { display: flex; justify-content: center; gap: clamp(16px, 5vw, 56px); margin-top: 8px; flex-wrap: wrap; }
+    .phone { width: 280px; background: #111; border-radius: 42px; padding: 12px; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); position: relative; }
+    .phone::before { content: ""; position: absolute; top: 18px; left: 50%; width: 80px; height: 20px; margin-left: -40px; background: #111; border-radius: 12px; z-index: 2; }
+    .phone__screen { border-radius: 32px; overflow-y: auto; aspect-ratio: 9 / 19.5; background: #fff; overscroll-behavior: contain; scrollbar-width: none; }
+    .phone__screen::-webkit-scrollbar { display: none; }
+    .phone__screen img { display: block; width: 100%; height: auto; }
+    .laptop__screen:focus-visible, .phone__screen:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .cs__live { margin-top: 24px; }
+    .phone { width: 214px; padding: 10px; border-radius: 36px; }
+    .phones { gap: 18px; flex-wrap: nowrap; }
+    .phone::before { top: 15px; width: 64px; height: 16px; margin-left: -32px; }
+    .phone__screen { border-radius: 28px; }
+    @media (max-width: 760px) { .phones { flex-wrap: wrap; } .phone { width: 240px; } }
+    .hint { font: 500 12px var(--mono); color: var(--accent); margin-right: 8px; }
+
+    /* GiG UI rebuilt, faithful to the Figma design */
+    .g-ui { --g-ink:#141414; --g-lime:#eef2a5; --g-lav:#dcdcfb; --g-violet:#7d55f5; --g-serif:"Raleway",sans-serif; --g-head:"Inter Tight",sans-serif; font-family: var(--g-serif); color:#1b1b1b; border-radius:14px; overflow:hidden; border:1px solid var(--line); background:#fff; margin-top:20px; }
+    .g-head { background:var(--g-ink); height:52px; display:flex; align-items:center; gap:22px; padding:0 22px; }
+    .g-head__logo { height:24px; width:auto; }
+    .g-head__menu { color:#fff; font:400 12px "Raleway",sans-serif; white-space:nowrap; }
+    .g-head__menu i { font-style:normal; font-size:11px; opacity:.8; }
+    .g-head__icons { margin-left:auto; display:flex; align-items:center; gap:16px; }
+    .g-head__icons svg { width:18px; height:18px; fill:none; stroke:#fff; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+    .g-head__avatar { width:22px; height:22px; border-radius:50%; background:#b9a5ff; display:block; }
+    .g-class__body { display:grid; grid-template-columns:238px 1fr; background:#f4f4f4; }
+    .g-lessons { padding:18px 16px; font-size:12px; background:#f4f4f4; }
+    .g-lessons__top { display:flex; justify-content:space-between; gap:8px; }
+    .g-lessons__top strong { font-family:var(--g-head); font-size:15px; font-weight:600; line-height:1.25; }
+    .g-progress { height:4px; background:#e2e2e2; border-radius:9px; overflow:hidden; margin-top:14px; }
+    .g-progress em { display:block; height:100%; background:var(--g-violet); }
+    .g-progress__scale { display:flex; justify-content:space-between; font:400 9px "Raleway",sans-serif; color:#888; margin-top:4px; }
+    .g-pill { display:inline-block; font:500 10px "Raleway",sans-serif; background:var(--g-lav); color:#4b3bb3; padding:4px 10px; border-radius:99px; margin:10px 0 8px; }
+    .g-lessons ul { list-style:none; margin:0; padding:0; border-top:1px solid #ddd; }
+    .g-lessons li { display:flex; gap:10px; align-items:flex-start; padding:9px 8px; border-bottom:1px solid #e3e3e3; font-weight:600; font-size:11.5px; }
+    .g-lessons li small { display:block; font:400 10px "Raleway",sans-serif; color:#777; margin-top:3px; }
+    .g-lessons li b { width:14px; height:14px; border-radius:50%; border:1.5px solid #9a9a9a; flex:none; margin-top:1px; position:relative; }
+    .g-lessons li.done { background:#eeeafd; }
+    .g-lessons li.done b { background:var(--g-ink); border-color:var(--g-ink); }
+    .g-lessons li.done b::after { content:""; position:absolute; left:3.5px; top:1.5px; width:3px; height:6px; border:solid #fff; border-width:0 1.5px 1.5px 0; transform:rotate(45deg); }
+    .g-lessons li.now { background:var(--g-ink); color:#fff; }
+    .g-lessons li.now b { border-color:#fff; }
+    .g-lessons li.now small { color:#bbb; }
+    .g-cert { margin-top:14px; background:#c3b2ff; border-radius:14px; padding:14px; display:flex; align-items:center; gap:12px; font-weight:700; font-size:13px; }
+    .g-cert img { width:44px; height:auto; border-radius:4px; }
+    .g-cert small { display:block; font:400 10px "Raleway",sans-serif; color:#3a2d7a; }
+    .g-class__main { padding:18px; background:#fff; min-width:0; }
+    .g-video { position:relative; border-radius:6px; overflow:hidden; aspect-ratio:1258/688; }
+    .g-video img { width:100%; height:100%; object-fit:cover; display:block; }
+    .g-link { display:block; font:500 10px "Raleway",sans-serif; color:var(--g-violet); margin:10px 0; }
+    .g-coursetabs { display:flex; flex-wrap:wrap; gap:2px; background:var(--g-lav); padding:8px 10px; }
+    .g-coursetabs span { font:400 10.5px "Raleway",sans-serif; padding:5px 7px; white-space:nowrap; color:#333; }
+    .g-coursetabs span.on { font-weight:600; color:var(--g-ink); box-shadow:inset 0 -2px 0 var(--g-ink); }
+    .g-h4 { font-family:var(--g-head); font-size:15px; margin:16px 0 8px; font-weight:600; }
+    .g-meta { display:flex; gap:8px; }
+    .g-meta span { font:400 10px "Raleway",sans-serif; padding:4px 12px; border-radius:99px; background:#f1f1f1; }
+    .g-meta .lime { background:var(--g-lime); }
+    .g-meta .lav { background:var(--g-lav); }
+    .g-dash__body { display:grid; grid-template-columns:150px 1fr; }
+    .g-dash__side { background:var(--g-ink); padding:22px 16px; display:flex; flex-direction:column; align-items:center; gap:12px; }
+    .g-dash__photo { width:84px; height:84px; border-radius:50%; object-fit:cover; }
+    .g-dash__side a { font:400 10px var(--g-serif); color:#b9a5ff; }
+    .g-btn { background:var(--g-violet); color:#fff; font:400 10.5px var(--g-serif); padding:7px 18px; border-radius:99px; white-space:nowrap; }
+    .g-dash__side nav { align-self:stretch; border-top:1px solid #333; margin-top:8px; padding-top:10px; display:grid; gap:2px; }
+    .g-dash__side nav span { display:flex; align-items:center; gap:10px; color:#fff; font:400 12px var(--g-serif); padding:9px 6px; }
+    .g-dash__side nav span.on { color:#b9a5ff; }
+    .g-dash__side nav svg { width:16px; height:16px; fill:none; stroke:currentColor; stroke-width:1.5; stroke-linejoin:round; }
+    .g-dash__main { padding:20px 14px; min-width:0; }
+    .g-tabs { display:flex; flex-wrap:wrap; gap:6px; padding-bottom:12px; border-bottom:1px solid #ddd; }
+    .g-tabs span { font:400 11px "Raleway",sans-serif; padding:6px 12px; border-radius:99px; border:1px solid #1b1b1b; white-space:nowrap; }
+    .g-tabs span.on { background:var(--g-ink); color:#fff; }
+    .g-filters { display:flex; flex-wrap:wrap; gap:10px 14px; margin:14px 0; }
+    .g-filters label { font:400 10.5px "Raleway",sans-serif; display:flex; align-items:center; gap:6px; white-space:nowrap; }
+    .g-filters .sel { background:var(--g-lime); padding:6px 12px; border-radius:99px; display:inline-flex; gap:14px; align-items:center; }
+    .g-filters .sel.wide { min-width:110px; justify-content:space-between; }
+    .g-filters i { font-style:normal; }
+    .g-tablewrap { overflow-x:auto; }
+    .g-table { width:100%; border-collapse:collapse; font:400 10px "Raleway",sans-serif; }
+    .g-table th { background:var(--g-lav); text-align:left; font-weight:400; padding:9px 5px; white-space:nowrap; }
+    .g-table td { padding:11px 5px; border-bottom:1px solid #1b1b1b; white-space:nowrap; color:#555; }
+    .g-table td.c1 { color:var(--g-violet); }
+    .g-table td.c2 { color:#1f9d57; }
+    .g-table td.c3 { color:#d6337a; }
+    @media (max-width: 760px) {
+      .g-dash__body { grid-template-columns: 1fr; }
+      .g-dash__side { display: none; }
+      .g-class__body { grid-template-columns: 1fr; }
+      .g-head__menu { display: none; }
+      .phone { width: 240px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="nav">
+    <a href="../index.html" class="nav__logo">natasha</a>
+    <nav class="nav__links" aria-label="Main">
+      <a href="../index.html#work">Work</a>
+      <a href="../index.html#services">What I do</a>
+      <a href="../index.html#about">About</a>
+    </nav>
+    <a href="../index.html#contact" class="btn btn--small">Get in touch <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main id="main" class="cs">
+
+    <!-- Intro -->
+    <section class="cs__intro">
+      <a class="label cs__back" href="../index.html#work">← All work</a>
+      <p class="label">Case study 04 · E-learning · Marketplace</p>
+      <h1 class="cs__title">GiG</h1>
+      <p class="cs__lead">One platform, five kinds of users. I designed GiG, an e-learning marketplace where learners take courses, instructors and training providers teach and earn, and businesses train their teams. From research and site map to more than a hundred desktop and mobile screens.</p>
+
+      <dl class="cs__meta">
+        <div><dt class="label">My role</dt><dd>UI/UX designer: research, site map, user flows, wireframes, UI design, mobile and components</dd></div>
+        <div><dt class="label">Team</dt><dd>Product owner, business analyst and an external development team</dd></div>
+        <div><dt class="label">Timeline</dt><dd>2023 – 2024</dd></div>
+        <div><dt class="label">Stage</dt><dd>Live, used by learners and instructors</dd></div>
+      </dl>
+      <a class="btn cs__live" href="https://gig.education/" target="_blank" rel="noopener">Visit gig.education <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <!-- Hero -->
+    <figure class="cs__hero">
+      <div class="laptop">
+        <div class="laptop__screen" tabindex="0" aria-label="GiG home page design, scrollable">
+          <img src="images/gig/home.jpg" alt="GiG home page design: hero with an illustration and a call to action, live courses, why GiG, recommended courses, skill categories, trending courses, discounts, instructors, partners, testimonials, become a part of GiG, contact form, FAQ and footer.">
+        </div>
+        <div class="laptop__base"></div>
+      </div>
+      <figcaption class="caption"><span class="hint">↕ Scroll inside the screen</span> The home page from the final design, top to bottom. Screens are in Albanian.</figcaption>
+    </figure>
+
+    <!-- Numbers -->
+    <section class="cs__block">
+      <p class="label cs__kicker">At a glance</p>
+      <div class="kpis kpis--4">
+        <div class="kpi"><span class="kpi__num">5</span><span class="kpi__lab">User types, each with its own flow and dashboard</span></div>
+        <div class="kpi"><span class="kpi__num">20+</span><span class="kpi__lab">Sections in the site map</span></div>
+        <div class="kpi"><span class="kpi__num">100+</span><span class="kpi__lab">Desktop screens, plus a full mobile version</span></div>
+        <div class="kpi"><span class="kpi__num">3</span><span class="kpi__lab">Question types in the final test: multiple choice, true/false, matching</span></div>
+      </div>
+    </section>
+
+    <!-- Problem -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">01 — The challenge</p>
+      <div class="cs__body">
+        <h2>Five people, five different jobs, one product</h2>
+        <p>Most course platforms design for one person: the learner. GiG had to work for five, and each one needed something different from the same courses:</p>
+        <div class="roles">
+          <div><b style="background:#3b82f6"></b><strong>Learner</strong><span>find, buy and finish courses</span></div>
+          <div><b style="background:#22a35a"></b><strong>Instructor</strong><span>create courses and earn</span></div>
+          <div><b style="background:#7c3aed"></b><strong>Training provider</strong><span>manage a team of instructors</span></div>
+          <div><b style="background:#e4572e"></b><strong>Business</strong><span>train employees</span></div>
+          <div><b style="background:#334e7a"></b><strong>Admin</strong><span>approve and moderate</span></div>
+        </div>
+        <p style="margin-top:20px">The hard part was making one account switch cleanly between roles. A learner can apply to become an instructor, and once approved they keep both roles and switch between them without a second account.</p>
+      </div>
+    </section>
+
+    <!-- Process -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">02 — Process</p>
+      <div class="cs__body">
+        <h2>From research to a working MVP</h2>
+        <ol class="flow">
+          <li><span class="label">Research</span><span>I studied existing course platforms and looked at what AI could add: short course trailers, AI-generated answers, originality checks for assignments and AI-assisted grading.</span></li>
+          <li><span class="label">Site map</span><span>Over 20 sections, from public pages to each role's dashboard, so the team could agree on scope before any design.</span></li>
+          <li><span class="label">User flows</span><span>One flow per user type, step by step, in one map with a color per role.</span></li>
+          <li><span class="label">Wireframes</span><span>Low-fidelity layouts for the key pages: home, my courses, instructors, about and blog.</span></li>
+          <li><span class="label">UI and mobile</span><span>The full visual design for desktop, then every key screen for mobile.</span></li>
+          <li><span class="label">Handover</span><span>I worked closely with developers: we tracked every page, flagged what was missing, and I designed the gaps as they came up.</span></li>
+        </ol>
+        <div class="shot" style="aspect-ratio: 3540 / 2040"><img src="images/gig/sitemap.jpg" alt="Low-fidelity site map: a home page node at the top branching into more than 20 sections, each listing its page blocks."></div>
+        <p class="caption">The site map: every section of the platform on one page.</p>
+      </div>
+    </section>
+
+    <!-- Key decisions -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">03 — Key decisions</p>
+      <div class="cs__body">
+        <h2>Four decisions that shaped the product</h2>
+
+        <article class="decision">
+          <span class="label">Decision 1</span>
+          <h3>Everything about a course, in one place</h3>
+          <p>Once a learner starts a course, the course page becomes their classroom, with tabs for everything they need: <em>Overview</em>, <em>Course material</em>, <em>Schedule</em> (email reminders to study), <em>Notes</em> saved at the exact second of the video, <em>Messages</em> to the instructor, a <em>Discussion forum</em> and <em>Reviews</em>. Each finished lesson gets a checkmark, so progress is always visible.</p>
+          <div class="g-ui g-class" role="img" aria-label="The course material view in Albanian: lesson list with checkmarks and progress on the left, the lesson video on the right, and the course tabs below it.">
+            <div class="g-head"><img src="images/gig/logo.png" alt="" class="g-head__logo"><span class="g-head__menu">Shiko kurset <i>⌄</i></span><span class="g-head__menu">Instruktorët</span><span class="g-head__menu">Më Shumë <i>⌄</i></span><span class="g-head__icons"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b class="g-head__avatar"></b></span></div>
+            <div class="g-class__body">
+              <aside class="g-lessons">
+                <div class="g-lessons__top"><strong>Masterclass në Dizajn Grafik</strong><span>×</span></div>
+                <div class="g-progress"><em style="width:40%"></em></div>
+                <div class="g-progress__scale"><span>0%</span><span>50%</span><span>100%</span></div>
+                <span class="g-pill">Përmbajtja</span>
+                <ul>
+                  <li class="done"><b></b><span>Moduli 1: Hyrje në Dizajn Grafik<small>◷ 12 min</small></span></li>
+                  <li class="done"><b></b><span>Moduli 2: Si krijohet një imazh?<small>◷ 18 min</small></span></li>
+                  <li class="now"><b></b><span>Moduli 3: Ngjyrat<small>◷ 24 min</small></span></li>
+                  <li><b></b><span>Bazat e teorisë së ngjyrave<small>◷ 9 min</small></span></li>
+                  <li><b></b><span>Kombinimet e ngjyrave dhe ndikimi i tyre<small>◷ 15 min</small></span></li>
+                </ul>
+                <div class="g-cert"><img src="images/gig/cert.png" alt=""><span>Certifikata<small>pas testit përfundimtar</small></span></div>
+              </aside>
+              <div class="g-class__main">
+                <div class="g-video"><img src="images/gig/video.jpg" alt=""></div>
+                <a class="g-link">Moduli 1: Përmbledhje ▷</a>
+                <div class="g-coursetabs"><span>Pasqyra e kursit</span><span class="on">Materialet</span><span>Transkripti</span><span>Orari</span><span>Shënimet</span><span>Mesazhet</span><span>Forumi</span><span>Kuizi</span><span>Vlerësimet</span></div>
+                <h4 class="g-h4">Materialet</h4>
+                <div class="g-meta"><span class="lime">24 min</span><span>4 leksione</span><span class="lav">Shqip</span></div>
+              </div>
+            </div>
+          </div>
+          <p class="caption">The course material view from the Figma design, rebuilt so the parts that render broken in the file (module icons, tab bar lines, missing menu text) show as intended.</p>
+          <p class="decision__trade"><span class="label">Trade-off</span> Many tabs on one page. In return, learners never leave the course to find help, notes or the instructor.</p>
+        </article>
+
+        <article class="decision">
+          <span class="label">Decision 2</span>
+          <h3>A certificate that means something</h3>
+          <p>Short quizzes inside lessons keep learners on track: they answer before moving on. To earn the certificate, they pass a timed final test with three question types. They get 5 attempts. If all 5 fail, the course resets to the first lesson, so a certificate always means the learner really knows the material.</p>
+          <figure class="cs__chart">
+            <figcaption class="label">Final test: 5 attempts to pass</figcaption>
+            <div class="attempts" role="img" aria-label="Five attempts: two failed, one passed, two unused.">
+              <i class="f">1 · fail</i><i class="f">2 · fail</i><i class="p">3 · pass</i><i>4</i><i>5</i>
+            </div>
+            <p class="caption">Each attempt is timed. The instructor sets the points per question and the pass mark.</p>
+          </figure>
+          
+          <p class="decision__trade"><span class="label">Trade-off</span> Stricter than most platforms, which can frustrate some learners. But it makes the certificate worth showing to an employer.</p>
+        </article>
+
+        <article class="decision">
+          <span class="label">Decision 3</span>
+          <h3>Trust: every instructor and course is reviewed</h3>
+          <p>Anyone can learn, but not anyone can teach. Instructors apply, and an admin approves them. Courses go through a quality review before going live. I designed clear statuses for both, so everyone always knows where they stand:</p>
+          <div class="status-row"><span>Pending</span><em>→</em><span>Active</span><em>or</em><span>Denied</span></div>
+          <div class="status-row"><span>Submitted</span><em>→</em><span>In review</span><em>→</em><span>Needs fixes</span><em>or</em><span>Live</span></div>
+          <p class="decision__trade" style="margin-top:20px"><span class="label">Trade-off</span> Slower for instructors to publish. Higher quality for learners, which is what makes them pay.</p>
+        </article>
+
+        <article class="decision">
+          <span class="label">Decision 4</span>
+          <h3>Instructors run a business, so give them data</h3>
+          <p>The instructor dashboard has a <em>Performance</em> area with five tabs: overview, students, reviews, course engagement, and traffic and conversion. It answers the questions instructors really ask: how many students finish? Which lectures do they replay? Where do my buyers come from? How much did I earn this month?</p>
+          <div class="g-ui g-dash" role="img" aria-label="Instructor dashboard in Albanian, Performance area, course engagement tab: black sidebar with profile photo and menu, tabs, filters and a table of three courses.">
+            <div class="g-head"><img src="images/gig/logo.png" alt="" class="g-head__logo"><span class="g-head__menu">Shiko kurset <i>⌄</i></span><span class="g-head__menu">Instruktorët</span><span class="g-head__menu">Më Shumë <i>⌄</i></span><span class="g-head__icons"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/></svg><svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.4"/><circle cx="17" cy="19" r="1.4"/></svg><svg viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><b class="g-head__avatar"></b></span></div>
+            <div class="g-dash__body">
+              <aside class="g-dash__side">
+                <img src="images/gig/avatar.jpg" alt="" class="g-dash__photo">
+                <a>Shiko profilin tënd publik</a>
+                <span class="g-btn">Kompleto profilin</span>
+                <nav>
+                  <span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg>Kursi</span>
+                  <span><svg viewBox="0 0 24 24"><path d="M4 5h16v10H8l-4 4z"/></svg>Komunikim</span>
+                  <span class="on"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 15l4-4 3 3 4-5"/></svg>Performanca</span>
+                  <span><svg viewBox="0 0 24 24"><path d="M12 3l3 3-3 3-3-3zM6 9l3 3-3 3-3-3zM18 9l3 3-3 3-3-3zM12 15l3 3-3 3-3-3z"/></svg>Resurset</span>
+                  <span><svg viewBox="0 0 24 24"><path d="M14 6l4 4-8 8H6v-4zM4 20h16"/></svg>Mjetet</span>
+                </nav>
+              </aside>
+              <div class="g-dash__main">
+                <div class="g-tabs"><span>Pasqyra e kursit</span><span>Student</span><span>Vlerësimet</span><span class="on">Përfshirja në kurs</span><span>Trafiku dhe konvertimet</span><span>Testet</span></div>
+                <div class="g-filters">
+                  <label>Kursi <span class="sel wide">Të gjitha <i>⌄</i></span></label>
+                  <label>Renditur sipas <span class="sel">Më të fundit <i>⌄</i></span></label>
+                  <label>Statusi <span class="sel">Të gjitha <i>⌄</i></span></label>
+                  <label>Data <span class="sel">Zgjedh</span></label>
+                </div>
+                <div class="g-tablewrap">
+                  <table class="g-table">
+                    <thead><tr><th>Titulli i kursit</th><th>Kohëzgjatja</th><th>Certifikata</th><th>Fillimi</th><th>Kursi të përfunduara</th><th>Paraqitja</th><th>Linku i GIG</th><th>Promovo linkun</th></tr></thead>
+                    <tbody>
+                      <tr><td class="c1">Titulli i kursit 1</td><td>15 ditë</td><td>80</td><td>10%</td><td>20%</td><td>70%</td><td>5</td><td>10</td></tr>
+                      <tr><td class="c2">Titulli i kursit 2</td><td>12 ditë</td><td>82</td><td>10%</td><td>20%</td><td>70%</td><td>5</td><td>15</td></tr>
+                      <tr><td class="c3">Titulli i kursit 3</td><td>12 ditë</td><td>80</td><td>10%</td><td>20%</td><td>70%</td><td>5</td><td>12</td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p class="caption">The instructor's Performance area, course engagement tab, from the Figma design, rebuilt so labels and filters no longer break onto two lines.</p>
+          <p class="decision__trade"><span class="label">Trade-off</span> More to build for the MVP, so we started with simple all-time numbers and planned filters for later.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Mobile -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">04 — Mobile</p>
+      <div class="cs__body">
+        <h2>Learning happens on the phone</h2>
+        <p>Many learners study on the go, so I designed the key screens for mobile: browsing courses, the course preview, and the learning view with video and lessons.</p>
+        <div class="phones">
+          <div class="phone"><div class="phone__screen" tabindex="0" aria-label="Live mobile course page, scrollable"><img src="images/gig/mobile-live-course.jpg" alt="The live GiG course page on mobile: course title, rating, price, what the course offers, course content by section, reviews and the instructor."></div></div>
+          <div class="phone"><div class="phone__screen" tabindex="0" aria-label="Live mobile instructors page, scrollable"><img src="images/gig/mobile-live-instructors.jpg" alt="The live GiG instructors page on mobile: a search field and instructor cards with black and white photos and colored name tags."></div></div>
+          <div class="phone"><div class="phone__screen" tabindex="0" aria-label="Mobile quiz design, scrollable"><img src="images/gig/mobile-quiz.jpg" alt="Mobile design of a lesson quiz: video, course tabs, a Ready to practice card with an illustration, and a game section."></div></div>
+        </div>
+        <p class="caption"><span class="hint">↕ Scroll inside the phones</span> Left: a course page. Middle: the instructors. Both from the live site, <a href="https://gig.education/" target="_blank" rel="noopener">gig.education</a>. Right: the lesson quiz from the mobile design.</p>
+      </div>
+    </section>
+
+    <!-- Handover -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">05 — Working with developers</p>
+      <div class="cs__body">
+        <h2>Closing the gaps, page by page</h2>
+        <p>With an external development team, nothing could be left to guessing. We kept a shared list of every page and feature: what was built, what was missing, and what needed a decision. I designed the missing pages and states, answered questions on logic, and kept a set of reusable elements so new screens stayed consistent.</p>
+        <ul class="cs__list">
+          <li><strong>Missing pages:</strong> profiles, notifications, wishlist, certificates, coupons and more, designed as development reached them.</li>
+          <li><strong>Edge cases:</strong> empty states, pop-ups, and every course and instructor status.</li>
+          <li><strong>Next step:</strong> a full design system with all components, to make building easier for developers and keep the platform consistent.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Learnings -->
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">06 — What I learned</p>
+      <div class="cs__body">
+        <h2>Design the rules, not just the screens</h2>
+        <p>In a platform with five roles, the screens were the easy part. The real design work was the rules behind them: who can do what, what happens after five failed attempts, when a review can be left, what each status means. Writing those down with the team saved weeks of back-and-forth with developers.</p>
+      </div>
+    </section>
+
+    <!-- Next -->
+    <a class="cs__next" href="rewyld.html">
+      <span class="label">Next project</span>
+      <span class="cs__next-title">Rewyld →</span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Natasha</span>
+    <span class="label">Designed by Natasha</span>
+  </footer>
+
+  <script src="../script.js"></script>
+</body>
+</html>
