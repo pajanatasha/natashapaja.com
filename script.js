@@ -168,3 +168,74 @@ document.querySelectorAll('[data-dots-for]').forEach(dots => {
   map.forEach((_, sec) => io.observe(sec));
   window.addEventListener('scroll', () => { if (window.scrollY < 200) setActive(null); }, { passive: true });
 })();
+
+// Homepage projects: View more / View less. Remembered for this visit, so "back" returns to the open list.
+const workToggle = document.querySelector('.work__toggle button');
+if (workToggle) {
+  const list = document.getElementById('work-list');
+  const setOpen = open => {
+    list.classList.toggle('is-short', !open);
+    workToggle.setAttribute('aria-expanded', open);
+    try { sessionStorage.setItem('work-open', open ? '1' : ''); } catch (e) {}
+  };
+  try { if (sessionStorage.getItem('work-open')) setOpen(true); } catch (e) {}
+  workToggle.addEventListener('click', () => {
+    const open = list.classList.contains('is-short');
+    const before = workToggle.getBoundingClientRect().top;
+    setOpen(open);
+    // closing: the button stays under the pointer instead of jumping away
+    if (!open) window.scrollBy({ top: workToggle.getBoundingClientRect().top - before, behavior: 'instant' });
+  });
+}
+
+// Moving project covers: long pages scroll slowly inside their window, videos play, the rest is CSS (.is-live).
+// Extra pictures and videos load only near the screen, move only while visible, and never when the visitor asks for less motion or data.
+(() => {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  if (calm.matches || (navigator.connection || {}).saveData || !('IntersectionObserver' in window)) return;
+  const load = src => { const i = new Image(); i.src = src; return i.decode().then(() => i); };
+
+  const scroll = (img, cover) => {
+    let anim;
+    return {
+      ready: load(img.dataset.scroll).then(() => {
+        img.src = img.dataset.scroll;
+        img.classList.add('is-long');
+        return img.decode().catch(() => {});
+      }).then(() => {
+        const win = img.parentElement.getBoundingClientRect(), bar = img.closest('.cover__phone') ? 0 : 22;
+        const seen = cover.getBoundingClientRect().bottom - win.top - bar;
+        const travel = img.offsetHeight - seen;
+        if (travel < 40) return;
+        const end = `translateY(${-100 * travel / img.offsetHeight}%)`;
+        anim = img.animate([{ transform: 'none', offset: 0 }, { transform: 'none', offset: .06, easing: 'ease-in-out' }, { transform: end, offset: .94 }, { transform: end, offset: 1 }],
+          { duration: Math.max(16000, travel * 42), iterations: Infinity, direction: 'alternate' });
+        anim.pause();
+      }),
+      play() { if (anim) anim.play(); }, pause() { if (anim) anim.pause(); }
+    };
+  };
+
+  const film = box => {
+    const v = document.createElement('video');
+    v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; v.className = 'cover__slide'; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
+    v.addEventListener('playing', () => v.classList.add('on'), { once: true });
+    v.src = box.dataset.video; box.append(v);
+    return { ready: Promise.resolve(), play() { v.play().catch(() => {}); }, pause() { v.pause(); } };
+  };
+
+  const near = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    near.unobserve(e.target);
+    const c = e.target, parts = [...c.querySelectorAll('[data-scroll]')].map(i => scroll(i, c));
+    if (c.dataset.video) parts.push(film(c));
+    let visible = false;
+    new IntersectionObserver(([x]) => {
+      visible = x.isIntersecting;
+      c.classList.toggle('is-live', visible);
+      parts.forEach(p => visible ? p.play() : p.pause());
+    }, { threshold: .35 }).observe(c);
+    parts.forEach(p => p.ready.then(() => { if (visible) p.play(); }).catch(() => {}));
+  }), { rootMargin: '300px 0px' });
+  document.querySelectorAll('.work .cover').forEach(c => near.observe(c));
+})();

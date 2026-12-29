@@ -284,9 +284,9 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
 /* Homepage: real project thumbnails, odd last card spans full width */
 .work__img--photo { background: #fff; border: 1px solid var(--line); }
 .work__img--photo img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-.work__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
-.work__item:last-child:nth-child(odd) .work__img { aspect-ratio: 21 / 8; }
-@media (max-width: 640px) { .work__item:last-child:nth-child(odd) .work__img { aspect-ratio: 4 / 3; } }
+.work__item--wide { grid-column: 1 / -1; }
+.work__item--wide .work__img { aspect-ratio: 21 / 8; }
+@media (max-width: 640px) { .work__item--wide .work__img { aspect-ratio: 4 / 3; } }
 
 /* Before / after pair */
 .before-after { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 28px; align-items: start; }
@@ -338,8 +338,8 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
 .cover--soon { background: repeating-linear-gradient(135deg, var(--bg-soft) 0 14px, #ece8de 14px 28px); display: grid; place-items: center; }
 .cover--soon span { font: 500 12px var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); background: var(--bg); padding: 8px 14px; border-radius: 99px; }
 @media (prefers-reduced-motion: reduce) { .cover__win, .cover__phone { transition: none; } }
-.work__item:last-child:nth-child(odd) .cover { aspect-ratio: 21 / 8; }
-@media (max-width: 640px) { .work__item:last-child:nth-child(odd) .cover { aspect-ratio: 4 / 3; } .ds-card { padding: 20px 22px; gap: 10px; } }
+.work__item--wide .cover { aspect-ratio: 21 / 8; }
+@media (max-width: 640px) { .work__item--wide .cover { aspect-ratio: 4 / 3; } .ds-card { padding: 20px 22px; gap: 10px; } }
 .cover--rewyld { background: linear-gradient(135deg, #f1e7d8, #e3d2bb); }
 
 /* Homepage v2: title, about story, where I've worked, flamingo */
@@ -706,3 +706,73 @@ html:not([lang="en"]) .hero__title--doodle { font-size: clamp(30px, 4.9vw, 88px)
 .footer__art:hover b { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 900px) { .home .footer { flex-wrap: wrap; gap: 14px 20px; } .footer__art { order: -1; flex-basis: 100%; } }
 @media (max-width: 640px) { .home .footer { flex-direction: column; gap: 10px; text-align: center; } .footer__art { flex-basis: auto; } }
+
+/* Homepage projects: the last ones open with "View more" */
+.work.is-short .work__item--more { display: none; }
+.work__toggle { display: flex; justify-content: center; margin-top: 32px; }
+.work__more { display: inline-flex; align-items: center; gap: 6px; padding: 12px 8px; border: 0; background: none; color: var(--muted); font: 500 15px var(--font); cursor: pointer; transition: color .2s; }
+.work__more:hover { color: var(--ink); }
+.work__more:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+#work { padding-bottom: 0; }
+#work + .section { padding-top: 72px; }
+@media (max-width: 640px) { .work__toggle { margin-top: 24px; } #work + .section { padding-top: 56px; } }
+.work__toggle svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s; }
+.work__toggle [aria-expanded="true"] svg { transform: rotate(180deg); }
+.work__toggle [aria-expanded="false"] .when-open, .work__toggle [aria-expanded="true"] .when-short { display: none; }
+@media (scripting: none) { .work.is-short .work__item--more { display: block; } .work__toggle { display: none; } }
+
+/* Moving project covers (script.js starts them only while they are on screen) */
+.cover__slide { opacity: 0; transition: opacity .9s ease; }
+.cover__slide.on { opacity: 1; }
+.cover__win { isolation: isolate; }
+.cover__win::before { position: relative; z-index: 3; }
+.cover--photo > video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover--tactica .cover__phone { padding: 5px; border-radius: 20px; }
+.cover__screen { position: relative; height: 100%; border-radius: 15px; overflow: hidden; background: #fff; isolation: isolate; }
+.cover__phone .cover__screen img { border-radius: 0; }
+.cover__phone img.is-long { height: auto; }
+/* the site header stays in place while the page moves under it */
+.cover__screen .cover__head { position: absolute; inset: 0; clip-path: inset(0 0 89.5% 0); }
+.demo { position: absolute; left: 0; top: 22px; width: 100%; aspect-ratio: 1200 / 750; pointer-events: none; opacity: 0; }
+.demo__hit { position: absolute; left: 65.2%; top: 88.2%; width: 8.8%; height: 2.9%; border-radius: 6px; background: rgba(9,133,255,.22); box-shadow: 0 0 0 1.5px #0985ff; opacity: 0; }
+.demo__hit::after { content: ""; position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; margin: -17px; border-radius: 50%; background: rgba(9,133,255,.35); transform: scale(0); }
+.demo__cur { position: absolute; left: 69.5%; top: 89.2%; width: 20px; height: 20px; fill: #16161a; stroke: #fff; stroke-width: 1.4; stroke-linejoin: round; }
+.leaves svg { position: absolute; top: -30px; width: 18px; height: 18px; fill: #a3503c; stroke: rgba(255,255,255,.45); stroke-width: .8; opacity: 0; }
+.leaves svg:nth-child(1) { left: 6%; }
+.leaves svg:nth-child(2) { left: 30%; width: 13px; fill: #8b8a55; }
+.leaves svg:nth-child(3) { left: 55%; width: 21px; fill: #c4964a; }
+.leaves svg:nth-child(4) { left: 74%; width: 14px; }
+.leaves svg:nth-child(5) { left: 90%; width: 17px; fill: #8b8a55; }
+@media (prefers-reduced-motion: no-preference) {
+  .is-live .demo { opacity: 1; }
+  .is-live .demo__cur { animation: demo-cur 6s cubic-bezier(.4,0,.2,1) infinite; }
+  .is-live .demo__hit { animation: demo-hit 6s ease infinite; }
+  .is-live .demo__hit::after { animation: demo-tap 6s ease-out infinite; }
+  .leaves svg { animation: leaf 15s linear infinite paused; }
+  .is-live .leaves svg { animation-play-state: running; }
+  .leaves svg:nth-child(2) { animation-duration: 19s; animation-delay: -6s; }
+  .leaves svg:nth-child(3) { animation-duration: 17s; animation-delay: -11s; }
+  .leaves svg:nth-child(4) { animation-duration: 21s; animation-delay: -3s; }
+  .leaves svg:nth-child(5) { animation-duration: 18s; animation-delay: -14s; }
+  .cover--zoom > img { animation: slow-zoom 16s ease-in-out infinite alternate paused; }
+  .cover--zoom.is-live > img { animation-play-state: running; }
+.cover__phone { overflow: hidden; }
+.cover__phone img.is-long { height: auto; }
+: ds-dot 2.8s ease-in-out infinite; }
+  .cover--ds.is-live .ds-card__dots i:nth-child(2) { animation-delay: .14s; }
+  .cover--ds.is-live .ds-card__dots i:nth-child(3) { animation-delay: .28s; }
+  .cover--ds.is-live .ds-card__dots i:nth-child(4) { animation-delay: .42s; }
+  .cover--ds.is-live .ds-card__dots i:nth-child(5) { animation-delay: .56s; }
+  .cover--ds.is-live .sw { animation: ds-sw 5.6s ease-in-out infinite; }
+  .cover--ds.is-live .sw::after { animation: ds-knob 5.6s ease-in-out infinite; }
+  .cover--ds.is-live .ds-card__row b { animation: ds-btn 5.6s ease-in-out infinite; }
+}
+@keyframes demo-cur { 0%, 8% { transform: translate(90px, -110px); } 42%, 88% { transform: none; } 48% { transform: scale(.82); } 54% { transform: none; } 100% { transform: translate(90px, -110px); } }
+@keyframes demo-hit { 0%, 47% { opacity: 0; } 50%, 86% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@keyframes demo-tap { 0%, 48% { transform: scale(0); opacity: 1; } 62%, 100% { transform: scale(1.3); opacity: 0; } }
+@keyframes leaf { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 8% { opacity: .9; } 25% { transform: translate(26px, 110px) rotate(80deg); } 50% { transform: translate(-8px, 220px) rotate(150deg); } 75% { transform: translate(24px, 330px) rotate(250deg); opacity: .9; } 100% { transform: translate(-4px, 460px) rotate(340deg); opacity: 0; } }
+@keyframes slow-zoom { from { transform: none; } to { transform: scale(1.09); } }
+  .cover--ds.is-live .ds-card__dots i { animation { 0%, 40%, 100% { transform: none; } 18% { transform: translateY(-7px); } }
+@keyframes ds-sw { 0%, 42%, 96%, 100% { background: #0985ff; } 50%, 88% { background: #c5cddd; } }
+@keyframes ds-knob { 0%, 42%, 96%, 100% { transform: none; } 50%, 88% { transform: translateX(-14px); } }
+@keyframes ds-btn { 0%, 42%, 96%, 100% { background: #0985ff; } 50%, 88% { background: #0668cb; } }
