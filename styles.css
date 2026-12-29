@@ -699,3 +699,10 @@ html:not([lang="en"]) .hero__title--doodle { font-size: clamp(30px, 4.9vw, 88px)
 .cs { overflow-x: clip; }
 .home .hero__tag { margin-left: 0; margin-right: 0; text-wrap: balance; }
 .home .dd-row { margin-inline-end: 8px; }
+
+/* Footer: link to Trivet Art */
+.footer__art { display: inline-flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 6px; padding: 6px 0; font-size: inherit; }
+.footer__art b { font-weight: 500; color: var(--ink); direction: ltr; unicode-bidi: isolate; }
+.footer__art:hover b { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 900px) { .home .footer { flex-wrap: wrap; gap: 14px 20px; } .footer__art { order: -1; flex-basis: 100%; } }
+@media (max-width: 640px) { .home .footer { flex-direction: column; gap: 10px; text-align: center; } .footer__art { flex-basis: auto; } }
