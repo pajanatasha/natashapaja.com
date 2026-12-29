@@ -89,3 +89,27 @@
 }
 [dir="rtl"] .lagoon__name, [dir="rtl"] .lagoon__verdict, [dir="rtl"] .lagoon__end { line-height: 1.4; }
 [dir="rtl"] .lagoon__screen, [dir="rtl"] .lagoon__best { direction: rtl; }
+
+/* Touch: words for fingers, bigger targets, and the whole screen on a phone */
+.lagoon__tap, .lagoon__stage[data-touch] .lagoon__keys, .lagoon__leave { display: none; }
+.lagoon__stage[data-touch] .lagoon__tap { display: inline; }
+.lagoon__stage[data-touch] .lagoon__level { min-height: 48px; padding-inline: 18px; }
+.lagoon__stage[data-touch] [data-retry] { width: 100%; padding-block: 20px 17px; font-size: 30px; }
+html.lagoon-open { overflow: hidden; overscroll-behavior: none; }
+.lagoon__stage.is-full { position: fixed; inset: 0; z-index: 60; height: 100vh; height: 100dvh; background: var(--bg); touch-action: none; }
+.lagoon__stage.is-full .lagoon__leave { position: absolute; z-index: 2; top: 12px; right: var(--gutter); width: 48px; height: 48px; padding: 0; display: grid; place-items: center; border: 2px solid var(--ink); border-radius: 50%; background: var(--bg); color: var(--ink); }
+.lagoon__leave svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; }
+.lagoon__stage.is-full .lagoon__sound { top: 12px; right: calc(var(--gutter) + 58px); width: 48px; height: 48px; }
+.lagoon__wait { position: absolute; left: 0; right: 0; top: 30%; display: none; justify-items: center; gap: 8px; pointer-events: none; }
+.lagoon__stage[data-wait][data-state="flying"] .lagoon__wait { display: grid; }
+.lagoon__wait svg { width: 76px; height: 76px; overflow: visible; }
+.lagoon__wait p { padding: 0 16px; font: 400 30px/1.1 var(--hand); text-transform: uppercase; }
+@media (prefers-reduced-motion: no-preference) { .lagoon__wait svg { animation: lagoon-tap 1s ease-in-out infinite; } }
+@keyframes lagoon-tap { 50% { transform: translateY(8px) scale(.92); } }
+@media (max-height: 480px) and (orientation: landscape) { .lagoon__stage.is-full { height: 100vh; height: 100dvh; } .lagoon__wait { top: 34%; } .lagoon__wait svg { width: 52px; height: 52px; } .lagoon__stage[data-touch] [data-retry] { padding-block: 12px 10px; font-size: 24px; } .lagoon__stage[data-touch] .lagoon__level { min-height: 40px; } }
+[dir="rtl"] .lagoon__wait { direction: rtl; }
+.lagoon__stage[data-touch] [data-screen="over"] .lagoon__levels { gap: 0; max-width: 100%; }
+.lagoon__stage[data-touch] [data-screen="over"] .lagoon__level { padding-inline: clamp(8px, 3vw, 16px); }
+.lagoon__stage[data-touch] [data-retry] { box-sizing: border-box; max-width: 100%; }
+@media (max-width: 360px) { .lagoon__stage[data-touch] [data-retry] { padding-inline: 12px; font-size: 27px; } }
+@media (max-height: 480px) and (orientation: landscape) { .lagoon__wait p { font-size: 22px; } }

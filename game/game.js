@@ -9,6 +9,7 @@ export function mount(root, { createWorld, LEVELS }, { createArt }, { createSoun
   const $ = s => root.querySelector(s);
   const canvas = $('canvas'), scoreEl = $('[data-score]'), over = $('[data-screen="over"]');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const touch = matchMedia('(pointer: coarse)').matches, phone = touch && Math.min(screen.width, screen.height) <= 600;
   const art = createArt(canvas, calm), sound = createSound();
   const stop = new AbortController(), on = (el, type, fn, opt) => el.addEventListener(type, fn, { signal: stop.signal, ...opt });
   let world = null, state = 'ready', level = LEVELS[memory.get('level')] ? memory.get('level') : 'easy', best = 0, visible = false, frame = 0, last = 0, clock = 0, since = 0;
@@ -24,12 +25,22 @@ export function mount(root, { createWorld, LEVELS }, { createArt }, { createSoun
   };
   const showScore = () => { scoreEl.textContent = world.score; scoreEl.classList.remove('is-up'); if (!calm) { void scoreEl.offsetWidth; scoreEl.classList.add('is-up'); } };
 
+  // On a phone the game takes the whole screen, so every tap counts and the page cannot slip away
+  let full = false;
+  const fill = yes => {
+    if (full === yes || !phone) return;
+    const section = root.parentElement;
+    section.style.height = yes ? section.offsetHeight + 'px' : '';   // keeps the page the same length underneath
+    full = yes; root.classList.toggle('is-full', yes); document.documentElement.classList.toggle('lagoon-open', yes); size();
+  };
+  const leave = () => { art.forget(); delete root.dataset.wait; world.reset(); go('ready'); showBest(); fill(false); root.scrollIntoView({ block: 'start', behavior: 'instant' }); art.draw(world, clock, 0); };
+
   const start = () => {
-    art.forget(); showBest(); world.start(); scoreEl.textContent = '0'; last = 0;
+    fill(true); art.forget(); showBest(); world.start(touch); root.toggleAttribute('data-wait', touch); scoreEl.textContent = '0'; last = 0;
     document.fonts && document.fonts.load('30px Schoolbell').catch(() => {});
     go('flying'); root.focus({ preventScroll: true });
     const r = root.getBoundingClientRect();
-    if (r.top < 72 || r.bottom > innerHeight) root.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
+    if (!full && (r.top < 72 || r.bottom > innerHeight)) root.scrollIntoView({ block: 'start', behavior: calm ? 'auto' : 'smooth' });
   };
   const finish = () => {
     // The very first score is only a record once it took some flying
@@ -54,7 +65,7 @@ export function mount(root, { createWorld, LEVELS }, { createArt }, { createSoun
     const dt = last ? Math.min((now - last) / 1000, 0.1) : 0; last = now; clock += dt; since += dt;
     if (state !== 'paused') world.update(dt);
     for (const e of world.events) {
-      art.react(e);
+      art.react(e); if (e.type === 'flap') delete root.dataset.wait;
       if (e.type === 'pick' || e.type === 'pass') showScore();
       if (e.type === 'hit') go('crashed');
       sound.play({ skim: 'splash' }[e.type] || e.type);
@@ -69,10 +80,13 @@ export function mount(root, { createWorld, LEVELS }, { createArt }, { createSoun
 
   const size = () => {
     const w = root.clientWidth, h = root.clientHeight; if (!w || !h) return;
-    const H = w / h < 0.95 ? 760 : 640, W = Math.round(w / h * H), dpr = Math.min(devicePixelRatio || 1, 2), scale = h * dpr / H;
+    const tall = w / h < 0.95, busy = state === 'flying' || state === 'paused' || state === 'crashed';
+    let H = !tall ? 640 : full ? Math.round(Math.min(1040, Math.max(760, 470 * h / w))) : 760;
+    if (busy && world && (world.h > 700) === tall) H = world.h;   // the browser bar sliding away must not restart a flight
+    const W = Math.round(w / h * H), dpr = Math.min(devicePixelRatio || 1, 2), scale = h * dpr / H;
     if (canvas.width !== Math.round(w * dpr) || canvas.height !== Math.round(h * dpr)) { canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr); }
-    if (!world) world = createWorld(W, H, Math.random, level);
-    else if (H !== world.h && (state === 'flying' || state === 'paused' || state === 'crashed')) { world.resize(W, H); go('ready'); }   // the phone was turned
+    if (!world) world = createWorld(W, H, Math.random, level, touch);
+    else if (H !== world.h && busy) { delete root.dataset.wait; world.resize(W, H); fill(false); go('ready'); return size(); }   // the phone was turned
     else world.resize(W, H);
     art.resize(W, H, scale); art.draw(world, clock, 0);
   };
@@ -82,6 +96,8 @@ export function mount(root, { createWorld, LEVELS }, { createArt }, { createSoun
     if (state === 'flying' || state === 'paused') { e.preventDefault(); act(); }
   });
   on(root, 'click', e => { if (state === 'ready' && !e.target.closest('button, .lagoon__levels')) act(); });   // a click, not a touch, so the page can still be scrolled from here
+  on(root, 'touchmove', e => { if (full) e.preventDefault(); }, { passive: false });
+  on($('[data-leave]'), 'click', leave);
   on(root, 'contextmenu', e => { if (state === 'flying') e.preventDefault(); });
   on(root, 'animationend', e => { if (e.target === scoreEl) scoreEl.classList.remove('is-up'); });
   on(window, 'keydown', e => {
@@ -109,7 +125,7 @@ export function mount(root, { createWorld, LEVELS }, { createArt }, { createSoun
   }, { threshold: [0, 0.35, 0.6, 1] });
   const ruler = new ResizeObserver(size);
   choose(level); size(); showBest(); eye.observe(root); ruler.observe(root);
-  root.dataset.state = 'ready';
+  root.dataset.state = 'ready'; root.toggleAttribute('data-touch', touch);
 
-  return { get world() { return world; }, get state() { return state; }, act, destroy() { stop.abort(); eye.disconnect(); ruler.disconnect(); cancelAnimationFrame(frame); visible = false; sound.close(); } };
+  return { get world() { return world; }, get state() { return state; }, act, destroy() { fill(false); stop.abort(); eye.disconnect(); ruler.disconnect(); cancelAnimationFrame(frame); visible = false; sound.close(); } };
 }

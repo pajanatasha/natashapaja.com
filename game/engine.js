@@ -2,8 +2,13 @@
 // Distances are in "world units": the scene is always 640 units high (760 on tall screens).
 
 export const RULES = {
-  gravity: 1500, flap: -432, maxFall: 620, step: 1 / 120,
+  step: 1 / 120,
   special: 3
+};
+// How the flight feels. Fingers are slower than a space bar: softer fall, wider gaps, calmer pace, kinder edges.
+export const FEEL = {
+  keys:  { gravity: 1500, flap: -432, maxFall: 620, gap: 1,    pace: 1,    slim: 0,   reach: 29 },
+  touch: { gravity: 1080, flap: -365, maxFall: 430, gap: 1.14, pace: 0.88, slim: 2.5, reach: 38 }
 };
 // Each pair runs from the start of a flight to its hardest moment
 export const LEVELS = {
@@ -35,8 +40,9 @@ export const SPECIAL = { pelican: true, flamingo: true };
 // How far above the water the middle of each rooted plant or animal sits
 const RISE = { lily: 20, reeds: 42, tree: 48, flower: 36, flamingo: 46, fish: 0 };
 
-export function createWorld(w, h, rand = Math.random, name = 'medium') {
+export function createWorld(w, h, rand = Math.random, name = 'medium', touch = false) {
   let mode = LEVELS[name];
+  const feel = touch ? FEEL.touch : FEEL.keys;
   const world = {
     w, h, water: h - 84, time: 0, speed: 0, dist: 0, state: 'ready',
     score: 0, passed: 0, picked: 0, level: 0,
@@ -47,7 +53,7 @@ export function createWorld(w, h, rand = Math.random, name = 'medium') {
   const pick = list => list[Math.floor(rand() * list.length)];
   const between = (a, b) => a + (b - a) * rand();
   const home = () => world.w * (world.w < 700 ? 0.24 : 0.22);
-  const base = () => clamp(150 + world.w * 0.075, 178, 240) * mode.pace;
+  const base = () => clamp(150 + world.w * 0.075, 178, 240) * mode.pace * feel.pace;
   const say = (type, data) => world.events.push({ type, ...data });
 
   const obstacle = (kind, x, height, hang) => {
@@ -69,7 +75,7 @@ export function createWorld(w, h, rand = Math.random, name = 'medium') {
     if (wide) { obstacle('tower', world.w * 0.78, 262); last = obstacle('crane', world.w * 0.78 + 124, 292); }
     else last = obstacle('tower', world.w * 0.79, 150);
     for (const [k, x] of wide ? [['reeds', 0.055], ['flamingo', 0.31], ['lily', 0.42]] : [['reeds', 0.09], ['lily', 0.5]]) item(k, world.w * x, world.water - RISE[k], true);
-    lastKind = last.kind; lastRight = last.x + last.w; lastGapY = world.water * 0.5;
+    lastKind = last.kind; lastRight = last.x + last.w; lastGapY = wide ? world.water * 0.5 : last.top - 130;
     nextAt = last.x + base() * mode.every[0] * (wide ? 1.25 : 1.05);
     sinceSpecial = 0;
   };
@@ -82,17 +88,20 @@ export function createWorld(w, h, rand = Math.random, name = 'medium') {
 
   world.setLevel = next => { mode = LEVELS[next]; if (world.state === 'ready') world.reset(); };
 
-  world.start = () => { world.reset(); world.state = 'flying'; world.speed = base(); world.flap(); };
+  // With wait, the flamingo hovers until the first tap
+  world.start = (wait = false) => { world.reset(); world.state = 'flying'; world.speed = base(); world.waiting = wait; if (!wait) world.flap(); };
 
   world.flap = () => {
     if (world.state !== 'flying') return;
-    world.bird.vy = RULES.flap; world.bird.sinceFlap = 0; say('flap');
+    world.waiting = false; world.bird.vy = feel.flap; world.bird.sinceFlap = 0; say('flap');
   };
 
   const spawn = () => {
     const d = world.level, water = world.water;
-    const gap = lerp(...mode.gap, d) * between(0.96, 1.08);
-    const reach = lerp(110, 190, d);
+    const gap = lerp(...mode.gap, d) * feel.gap * between(0.96, 1.08);
+    // On narrow or touch screens, never ask for a bigger climb than there is time for
+    const time = (nextAt - lastRight) / Math.max(world.speed, 1), narrow = touch || world.w < 700;
+    const reach = Math.min(lerp(110, 190, d), narrow ? 135 * time : 999);
     const gapY = clamp(lastGapY + between(-reach, reach), gap / 2 + 56, water - gap / 2 - 124);
     const height = water - (gapY + gap / 2);
     const fits = Object.keys(KINDS).filter(k => k !== lastKind && height >= KINDS[k].h[0] && height <= KINDS[k].h[1] && (world.passed > 3 || k !== 'block'));
@@ -122,7 +131,7 @@ export function createWorld(w, h, rand = Math.random, name = 'medium') {
   // The flamingo is two circles: body and head. Legs and wing tips never count.
   const parts = () => {
     const b = world.bird, s = Math.sin(b.angle), c = Math.cos(b.angle);
-    return [[b.x, b.y + 1, 14], [b.x + 34 * c + 25 * s, b.y + 34 * s - 25 * c, 8]];
+    return [[b.x, b.y + 1, 14 - feel.slim], [b.x + 34 * c + 25 * s, b.y + 34 * s - 25 * c, 8 - feel.slim]];
   };
   const touches = (x, y, w, h) => parts().some(([cx, cy, r]) => {
     const dx = cx - clamp(cx, x, x + w), dy = cy - clamp(cy, y, y + h);
@@ -138,6 +147,7 @@ export function createWorld(w, h, rand = Math.random, name = 'medium') {
     const b = world.bird;
     world.time += dt; b.sinceFlap += dt;
     if (world.state === 'ready') return;
+    if (world.waiting) { b.x += (home() - b.x) * Math.min(1, dt * 2.2); b.y += Math.cos(world.time * 3) * 14 * dt; return; }
 
     if (world.state === 'flying') {
       world.level = 1 - Math.exp(-world.passed / mode.climb);
@@ -157,7 +167,7 @@ export function createWorld(w, h, rand = Math.random, name = 'medium') {
     world.obstacles = world.obstacles.filter(o => o.x + o.w > -80);
     world.items = world.items.filter(i => i.x > -80 && !i.taken);
 
-    b.vy = Math.min(RULES.maxFall, b.vy + RULES.gravity * dt);
+    b.vy = Math.min(feel.maxFall, b.vy + feel.gravity * dt);
     if (!b.afloat) b.y += b.vy * dt;
 
     if (world.state === 'crashed') {
@@ -177,7 +187,7 @@ export function createWorld(w, h, rand = Math.random, name = 'medium') {
     if (nextAt < world.w + 60) spawn();
 
     for (const i of world.items) {
-      if (!parts().some(([x, y, r]) => Math.hypot(x - i.x, y - i.y) < r + 29)) continue;
+      if (!parts().some(([x, y, r]) => Math.hypot(x - i.x, y - i.y) < r + feel.reach)) continue;
       const points = SPECIAL[i.kind] ? RULES.special : 1;
       i.taken = true; world.picked++; world.score += points;
       say('pick', { item: i, points });

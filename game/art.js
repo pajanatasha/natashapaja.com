@@ -353,7 +353,7 @@ export function createArt(canvas, calm) {
 
   const pose = (world, t) => {
     const b = world.bird, f = b.sinceFlap;
-    if (world.state === 'ready') return { flap: Math.sin(t * 5.200), fall: 0, look: 'fly', t };
+    if (world.state === 'ready' || world.waiting) return { flap: Math.sin(t * 5.200), fall: 0, look: 'fly', t };
     if (world.state === 'crashed') return { flap: 0.6, fall: 0.6, look: b.afloat ? 'float' : 'hit', t };
     const flap = f < 0.07 ? lerp(0.3, 1, f / 0.07) : f < 0.2 ? lerp(1, -0.85, (f - 0.07) / 0.13) : f < 0.42 ? lerp(-0.85, 0.55, (f - 0.2) / 0.22) : 0.55 + 0.35 * clamp((f - 0.42) * 3) + Math.sin(t * 24) * 0.04;
     return { flap, fall: clamp((b.vy - 120) / 380), look: 'fly', t };
