@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Atlante Sociale di Tirana, archivio vivo di una città · Caso studio UX — Natasha Paja</title>
+  <meta name="description" content="L&#39;Atlante Sociale di Tirana è una piattaforma aperta per la ricerca antropologica sulla città.">
+  <link rel="canonical" href="https://www.natashapaja.com/it/work/atlas.html">
+  <link rel="alternate" hreflang="en" href="https://www.natashapaja.com/work/atlas.html">
+  <link rel="alternate" hreflang="sq" href="https://www.natashapaja.com/sq/work/atlas.html">
+  <link rel="alternate" hreflang="it" href="https://www.natashapaja.com/it/work/atlas.html">
+  <link rel="alternate" hreflang="de" href="https://www.natashapaja.com/de/work/atlas.html">
+  <link rel="alternate" hreflang="fr" href="https://www.natashapaja.com/fr/work/atlas.html">
+  <link rel="alternate" hreflang="es" href="https://www.natashapaja.com/es/work/atlas.html">
+  <link rel="alternate" hreflang="pt" href="https://www.natashapaja.com/pt/work/atlas.html">
+  <link rel="alternate" hreflang="ar" href="https://www.natashapaja.com/ar/work/atlas.html">
+  <link rel="alternate" hreflang="x-default" href="https://www.natashapaja.com/work/atlas.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Natasha Paja">
+  <meta property="og:title" content="Atlante Sociale di Tirana, archivio vivo di una città · Caso studio UX — Natasha Paja">
+  <meta property="og:description" content="L&#39;Atlante Sociale di Tirana è una piattaforma aperta per la ricerca antropologica sulla città.">
+  <meta property="og:url" content="https://www.natashapaja.com/it/work/atlas.html">
+  <meta property="og:image" content="https://www.natashapaja.com/images/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://www.natashapaja.com/it/work/atlas.html#article","headline":"Atlante Sociale di Tirana, archivio vivo di una città · Caso studio UX","description":"L'Atlante Sociale di Tirana è una piattaforma aperta per la ricerca antropologica sulla città.","inLanguage":"it","mainEntityOfPage":"https://www.natashapaja.com/it/work/atlas.html","image":"https://www.natashapaja.com/images/cards/atlas.jpg","author":{"@type":"Person","@id":"https://www.natashapaja.com/#person","name":"Natasha Paja","url":"https://www.natashapaja.com/"},"isPartOf":{"@id":"https://www.natashapaja.com/#website"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Natasha Paja","item":"https://www.natashapaja.com/it/"},{"@type":"ListItem","position":2,"name":"Atlante Sociale di Tirana, archivio vivo di una città","item":"https://www.natashapaja.com/it/work/atlas.html"}]}]}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="icon" href="/favicon.ico?v=2" sizes="48x48">
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
+  <link rel="icon" href="/favicon-192.png?v=2" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css?v=10">
+  <style>
+    .cs__live { margin-top: 24px; }
+    .full { margin: 8px 0 0; }
+    .full img, .pic img { display: block; width: 100%; height: auto; border-radius: 14px; }
+    .pic { margin-top: 24px; }
+    .line { border: 1px solid var(--line); border-radius: 15px; overflow: hidden; }
+    .thought { max-width: 26ch; margin: 0 auto; text-align: center; font-size: clamp(28px, 4vw, 48px); font-weight: 500; line-height: 1.18; letter-spacing: -0.03em; text-wrap: balance; }
+    .axes { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
+    .axes div { border-radius: 14px; padding: 18px 20px 20px; font-size: 16px; line-height: 1.35; color: #2f2f2f; }
+    .axes b { display: block; margin-bottom: 20px; font-size: 13px; font-weight: 500; opacity: .7; }
+    .reach { display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px; margin: 28px 0 32px; }
+    .reach div { border-top: 1px solid var(--ink); padding-top: 14px; }
+    .reach h3 { margin: 0 0 6px; font-size: 20px; font-weight: 600; letter-spacing: -0.015em; }
+    .reach p { margin: 0; font-size: 16px; line-height: 1.5; color: var(--muted); }
+    .people { list-style: none; margin: 20px 0 4px; padding: 0; }
+    .people li { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 4px 20px; padding: 12px 0; border-top: 1px solid var(--line); font-size: 16px; line-height: 1.45; }
+    .people li:last-child { border-bottom: 1px solid var(--line); }
+    .people b { font-weight: 600; }
+    .people span { color: var(--muted); }
+    .cs__body p a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+    /* devices */
+    .dev { margin: 28px 0 0; }
+    .dev__body { background: #111; }
+    .dev__screen { position: relative; overflow: hidden; background: #faf8f0; }
+    .dev__screen video, .stage video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+    .dev__screen iframe { position: absolute; left: 0; top: 0; border: 0; transform-origin: 0 0; opacity: 0; transition: opacity .4s; background: #faf8f0; }
+    .dev.is-ready iframe { opacity: 1; }
+    .dev--pad .dev__body { padding: 2.2%; border-radius: clamp(14px, 2.6vw, 28px); }
+    .dev--pad .dev__screen { aspect-ratio: 1180 / 820; border-radius: clamp(6px, 1vw, 12px); }
+    .dev--phone { margin: 0; }
+    .dev--phone .dev__body { padding: 6px; border-radius: 34px; }
+    .dev--phone .dev__screen { aspect-ratio: 390 / 844; border-radius: 28px; }
+    .dev__bar { display: flex; justify-content: center; margin-top: 14px; }
+    .dev__try { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font-size: 14px; font-weight: 500; text-decoration: none; }
+    .dev__try:hover { border-color: var(--ink); }
+    .dev__try i { width: 7px; height: 7px; border-radius: 50%; background: #2f9e6e; }
+    .dev.is-open .dev__try i, .dev__bar.is-open .dev__try i { background: #c9c4b8; }
+    .dev.is-open:not(.is-ready) .dev__try i { animation: dev-wait .8s ease-in-out infinite alternate; }
+    @keyframes dev-wait { to { opacity: .2; } }
+    .dev__back, .dev.is-open .dev__go, .dev__bar.is-open .dev__go { display: none; }
+    .dev.is-open .dev__back, .dev__bar.is-open .dev__back { display: inline; }
+    .phones + .dev__bar { margin-top: 28px; }
+    .phones { padding-inline: var(--gutter); display: grid; grid-template-columns: repeat(3, minmax(0, 270px)); justify-content: center; gap: clamp(20px, 5vw, 72px); margin-top: 40px; }
+    @media (hover: hover) and (min-width: 760px) { .dev[data-live]:not(.is-open) .dev__screen { cursor: pointer; } }
+    /* hero film */
+    .stage { position: relative; aspect-ratio: 1440 / 820; overflow: hidden; border-radius: 14px; background: #d3e0ea; }
+    .stage__win, .stage__phone { position: absolute; overflow: hidden; background: #faf8f0; }
+    .stage__win { left: 7%; top: 9%; width: 72%; aspect-ratio: 1440 / 900; border-radius: 10px; }
+    .stage__phone { right: 7%; top: 18%; width: 19.4%; aspect-ratio: 390 / 844; border: clamp(3px, .5vw, 6px) solid #1c1c1c; border-radius: clamp(12px, 2.6vw, 32px); }
+    @media (max-width: 760px) {
+      .phones { display: flex; justify-content: flex-start; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; margin-inline: calc(var(--gutter) * -1); padding-inline: var(--gutter); scrollbar-width: none; }
+      .phones::-webkit-scrollbar { display: none; }
+      .phones .dev { flex: 0 0 68vw; scroll-snap-align: center; }
+    }
+    @media (max-width: 560px) { .reach, .people li { grid-template-columns: 1fr; } }
+    [dir="rtl"] .thought { letter-spacing: 0; line-height: 1.4; }
+    @media (max-width: 560px) { .axes { grid-template-columns: 1fr; } .axes b { margin-bottom: 8px; } }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Vai al contenuto</a>
+
+  <header class="nav">
+    <a href="../index.html" class="nav__logo">natasha</a>
+    <nav class="nav__links" aria-label="Menu">
+      <a href="../index.html#work">Progetti</a>
+      <a href="../index.html#services">Cosa faccio</a>
+      <a href="../index.html#about">Chi sono</a>
+    </nav>
+    <div class="nav__actions"><details class="lang"><summary aria-label="Lingua"><span class="lang__code">IT</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary><ul class="lang__list"><li><a href="/work/atlas.html" lang="en" hreflang="en" data-lang="en">English</a></li><li><a href="/sq/work/atlas.html" lang="sq" hreflang="sq" data-lang="sq">Shqip</a></li><li><a href="/it/work/atlas.html" lang="it" hreflang="it" data-lang="it" aria-current="true">Italiano</a></li><li><a href="/de/work/atlas.html" lang="de" hreflang="de" data-lang="de">Deutsch</a></li><li><a href="/fr/work/atlas.html" lang="fr" hreflang="fr" data-lang="fr">Français</a></li><li><a href="/es/work/atlas.html" lang="es" hreflang="es" data-lang="es">Español</a></li><li><a href="/pt/work/atlas.html" lang="pt" hreflang="pt" data-lang="pt">Português</a></li><li><a href="/ar/work/atlas.html" lang="ar" hreflang="ar" data-lang="ar">العربية</a></li></ul></details><a href="../index.html#contact" class="btn btn--small">Scrivimi <span aria-hidden="true">↗</span></a></div>
+  </header>
+
+  <main id="main" class="cs">
+    <section class="cs__intro">
+      <a class="label cs__back" href="../index.html#work">← Tutti i lavori</a>
+      <p class="label">Caso studio 07 · Antropologia · Archivio vivo</p>
+      <h1 class="cs__title">Atlante Sociale di Tirana</h1>
+      <p class="cs__lead">L'Atlante Sociale di Tirana è una piattaforma aperta per la ricerca antropologica sulla città. Documenta come Tirana viene vissuta, non solo come viene costruita, e riunisce studiosi albanesi e internazionali in un unico luogo, in due lingue. Ne ho progettato la struttura, il linguaggio visivo e l'esperienza di lettura, perché una ricerca seria possa essere trovata, capita e considerata affidabile da tutti.</p>
+      <dl class="cs__meta">
+        <div><dt class="label">Il mio ruolo</dt><dd>Product Designer: UX, architettura dell'informazione, visual design e prototipo</dd></div>
+        <div><dt class="label">Team</dt><dd>Casa dell'Antropologia per la ricerca e la redazione, con partner di sviluppo</dd></div>
+        <div><dt class="label">Anno</dt><dd>2026</dd></div>
+        <div><dt class="label">Piattaforma</dt><dd>Sito responsive in albanese e inglese</dd></div>
+      </dl>
+      <a class="btn cs__live" href="https://atlasiitiranes.al/" target="_blank" rel="noopener">Visita atlasiitiranes.al <span aria-hidden="true">↗</span></a>
+    </section>
+    
+    <figure class="cs__hero full">
+      <div class="stage">
+        <div class="stage__win"><video lang="en" data-film="/work/images/atlas/hero-d.mp4" poster="/work/images/atlas/hero-d.jpg" muted loop playsinline preload="none" aria-label="The home page of the Social Atlas of Tirana on desktop, scrolling from the view of the city to the research entries and the four lines of research."></video></div>
+        <div class="stage__phone"><video lang="en" data-film="/work/images/atlas/hero-m.mp4" poster="/work/images/atlas/hero-m.jpg" muted loop playsinline preload="none" aria-label="The same home page on a phone."></video></div>
+      </div>
+    </figure>
+    
+    <section class="cs__block">
+      <p class="label cs__kicker">In breve</p>
+      <div class="kpis kpis--4">
+        <div class="kpi"><span class="kpi__num">6</span><span class="kpi__lab">Voci di ricerca al lancio, ognuna da un luogo reale della città</span></div>
+        <div class="kpi"><span class="kpi__num">4</span><span class="kpi__lab">Linee di ricerca che danno struttura all'Atlante</span></div>
+        <div class="kpi"><span class="kpi__num">11</span><span class="kpi__lab">Temi da esplorare, dall'abitare alla cultura</span></div>
+        <div class="kpi"><span class="kpi__num">2</span><span class="kpi__lab">Lingue, albanese e inglese</span></div>
+      </div>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">01 — Perché conta</p>
+      <div class="cs__body">
+        <h2>Una città che cambia ha bisogno di una memoria da condividere</h2>
+        <p>Tirana cambia in fretta, e molto di ciò che la rende una città non si vede su una mappa: come vivono le famiglie dopo una demolizione, come la musica è tornata nella vita pubblica, chi resta ai margini. Gli antropologi studiano proprio questo. Il loro lavoro rimane spesso dentro le pubblicazioni accademiche. L'Atlante lo apre al pubblico.</p>
+        <div class="reach">
+          <div><h3>Per Tirana</h3><p>Una testimonianza comune delle sue case, dei suoi suoni, dei quartieri e delle persone, raccolta mentre la città sta ancora cambiando.</p></div>
+          <div><h3>Per l'Albania</h3><p>La ricerca diventa sapere aperto, che studenti, istituzioni e cittadini possono leggere, citare e discutere.</p></div>
+          <div><h3>Per i Balcani</h3><p>Abitare, migrazione e disuguaglianza non si fermano ai confini. Ora Tirana può essere letta accanto ai suoi vicini.</p></div>
+          <div><h3>Per l'Europa</h3><p>Una voce albanese nel dibattito europeo sulle città, scritta dall'interno e disponibile in inglese.</p></div>
+        </div>
+        <p>L'Atlante fa anche parte di una famiglia più ampia. Appartiene all'<a href="https://www.atlasglobalnetwork.com/" target="_blank" rel="noopener">Atlas Global Network</a>, che collega progetti indipendenti in città come Atene, Salonicco, Roma, Torino e Caen. Ognuno ha il proprio metodo e la propria voce. Il mio compito era dare a Tirana un posto pari al loro e chiaramente suo.</p>
+        <div class="dev dev--pad" data-live data-w="1024"><div class="dev__body"><div class="dev__screen"><video lang="en" data-film="/work/images/atlas/quote.mp4" poster="/work/images/atlas/quote.jpg" muted loop playsinline preload="none" aria-label="The section of the home page with the line 'Culture is the stories we tell ourselves about ourselves', after Clifford Geertz, and then the page about the mission of the Atlas."></video></div></div><div class="dev__bar"><a class="dev__try" href="https://atlasiitiranes.al/" target="_blank" rel="noopener"><i></i><span class="dev__go">Provalo dal vivo</span><span class="dev__back">Torna al video</span></a></div></div>
+      </div>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">02 — Principi di design</p>
+      <div class="cs__body">
+        <h2>La parola, l'immagine e la semplicità</h2>
+        <p>Una piattaforma di ricerca ottiene fiducia quando nulla si frappone tra il lettore e il contenuto. Tre principi hanno guidato ogni schermata.</p>
+        <ul class="cs__list">
+          <li><strong>La parola viene prima.</strong> La lingua è il materiale principale di questo progetto. I titoli sono chiari, i testi lunghi hanno righe di lunghezza comoda e ogni termine è scritto con la stessa cura in albanese e in inglese.</li>
+          <li><strong>L'immagine è una prova.</strong> Fotografie, disegni e registrazioni fanno parte della ricerca, non sono decorazione. Conservano le didascalie, gli autori e lo spazio necessario per essere studiati.</li>
+          <li><strong>La semplicità è una forma di accesso.</strong> Pochi colori, un solo carattere e una navigazione familiare, perché un professore, uno studente e un abitante del quartiere possano usare l'Atlante senza istruzioni.</li>
+        </ul>
+        <div class="pic line"><img lang="en" src="/work/images/atlas/figma.jpg" srcset="/work/images/atlas/figma-1600.jpg 1600w, /work/images/atlas/figma.jpg 2880w" sizes="(max-width: 760px) 100vw, 1200px" alt="The first design in Figma: home, about, team and entries pages, each on desktop and mobile, with sample photos and texts." width="2880" height="2200" loading="lazy"></div>
+        <p class="cs__note">Il primo design in Figma, con foto e testi di esempio.</p>
+        <p>Il design in Figma è diventato un prototipo funzionante con i testi dei ricercatori. Hanno potuto leggerlo, correggerlo e completarlo prima del lancio. In seguito, partner di sviluppo hanno sostenuto la realizzazione del sito finale.</p>
+      </div>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">03 — Decisioni chiave</p>
+      <div class="cs__body">
+        <h2>Sei decisioni che hanno dato forma all'Atlante</h2>
+        <article class="decision">
+          <span class="label">Decisione 1</span>
+          <h3>Mostrare la città com'è</h3>
+          <p>La prima versione della home usava paesaggi di campagna. Insieme ai ricercatori li abbiamo sostituiti con fotografie della stessa Tirana: panni stesi, una bicicletta contro un muro giallo, gru sopra i tetti, fiori su un balcone. La vita quotidiana è il tema dell'Atlante, quindi è anche la prima cosa che si vede.</p>
+          <div class="dev dev--pad" data-live data-w="1024"><div class="dev__body"><div class="dev__screen"><video lang="en" data-film="/work/images/atlas/axes.mp4" poster="/work/images/atlas/axes.jpg" muted loop playsinline preload="none" aria-label="Four photographs of everyday Tirana, one for each line of research. One of them opens the entries on that subject."></video></div></div><div class="dev__bar"><a class="dev__try" href="https://atlasiitiranes.al/" target="_blank" rel="noopener"><i></i><span class="dev__go">Provalo dal vivo</span><span class="dev__back">Torna al video</span></a></div></div>
+        </article>
+        <article class="decision">
+          <span class="label">Decisione 2</span>
+          <h3>Una struttura chiara per un sapere complesso</h3>
+          <p>Quattro linee di ricerca organizzano tutto l'Atlante. Ognuna ha il suo colore, che ritorna in ogni voce. Si può partire da una linea di ricerca, scegliere un tema o cercare una parola, e si sa sempre dove ci si trova.</p>
+          <div class="axes"><div style="background:#f5e9dc"><b>01</b>Esplorare i flussi socioculturali e la diversità</div><div style="background:#e6e69d"><b>02</b>Mappare le disuguaglianze nei contesti urbani</div><div style="background:#e6dcf1"><b>03</b>Governo urbano, persone e produzione sociale degli spazi</div><div style="background:#d3e0ea"><b>04</b>Intrecci e fratture tra esseri umani e natura</div></div>
+          <div class="dev dev--pad" data-live data-w="1024"><div class="dev__body"><div class="dev__screen"><video lang="en" data-film="/work/images/atlas/entries.mp4" poster="/work/images/atlas/entries.jpg" muted loop playsinline preload="none" aria-label="The entries page: a theme is chosen, then the word 'music' is searched and the list changes."></video></div></div><div class="dev__bar"><a class="dev__try" href="https://atlasiitiranes.al/entries/" target="_blank" rel="noopener"><i></i><span class="dev__go">Provalo dal vivo</span><span class="dev__back">Torna al video</span></a></div></div>
+        </article>
+        <article class="decision">
+          <span class="label">Decisione 3</span>
+          <h3>Un linguaggio visivo silenzioso</h3>
+          <p>Lo sfondo ha il colore della carta, e gli altri colori sono tenui e pochi. Nell'elenco delle voci le fotografie sono in bianco e nero, così ogni studio è presentato con lo stesso peso. Il design fa un passo indietro e la ricerca viene avanti.</p>
+          <div class="pic line"><img lang="en" src="/work/images/atlas/palette.jpg" srcset="/work/images/atlas/palette-1600.jpg 1600w, /work/images/atlas/palette.jpg 2880w" sizes="(max-width: 760px) 100vw, 1200px" alt="The palette: paper, light blue, sage, peach, teal and lavender." width="2880" height="840" loading="lazy"></div>
+        </article>
+        <article class="decision">
+          <span class="label">Decisione 4</span>
+          <h3>Una piattaforma all'altezza dei suoi autori</h3>
+          <p>La forza dell'Atlante sono le persone che lo scrivono. Antropologi albanesi affermati pubblicano accanto a colleghi di università europee e guardano la stessa città da posizioni diverse. Per questo ogni voce dà all'autore un posto visibile, con nome, ritratto, istituzione e citazione pronta, e conserva nel suo pieno contesto il materiale raccolto sul campo, come questa pianta disegnata durante un'intervista.</p>
+          <ul class="people"><li><b>Nebi Bardhoshi</b><span>Casa dell'Antropologia, Tirana</span></li><li><b>Mikaela Minga</b><span>Istituto di Antropologia, Accademia delle Scienze d'Albania</span></li><li><b>Ervin Kaçiu</b><span>Istituto di Antropologia, Accademia delle Scienze d'Albania</span></li><li><b>Ger Duijzings</b><span>Università di Ratisbona, Germania</span></li><li><b>Mattia Pagni</b><span>Casa dell'Antropologia e Università di Siena, Italia</span></li><li><b>Uğur Aslan</b><span>Casa dell'Antropologia, Tirana</span></li></ul>
+          <div class="dev dev--pad" data-live data-w="1024"><div class="dev__body"><div class="dev__screen"><video lang="en" data-film="/work/images/atlas/drawing.mp4" poster="/work/images/atlas/drawing.jpg" muted loop playsinline preload="none" aria-label="An entry with a floor plan drawn by hand during an interview. The drawing opens in full size."></video></div></div><div class="dev__bar"><a class="dev__try" href="https://atlasiitiranes.al/drawing-the-house-after-demolition/" target="_blank" rel="noopener"><i></i><span class="dev__go">Provalo dal vivo</span><span class="dev__back">Torna al video</span></a></div></div>
+        </article>
+        <article class="decision">
+          <span class="label">Decisione 5</span>
+          <h3>Ricerca da leggere, ascoltare e citare</h3>
+          <p>Le persone usano la ricerca in modi diversi. Ogni voce si può leggere per capitoli, ascoltare alla velocità scelta o scaricare in PDF con immagini, note e citazione.</p>
+          <p>L'Atlante parla albanese e inglese, dai testi di ricerca alle biografie dei suoi membri. Dove una traduzione non esiste ancora, la pagina lo dice apertamente e mostra il testo originale.</p>
+          <div class="dev dev--pad" data-live data-w="1024"><div class="dev__body"><div class="dev__screen"><video lang="en" data-film="/work/images/atlas/article.mp4" poster="/work/images/atlas/article.jpg" muted loop playsinline preload="none" aria-label="An entry with the audio player and the panel for downloading the text as a PDF."></video></div></div><div class="dev__bar"><a class="dev__try" href="https://atlasiitiranes.al/drawing-the-house-after-demolition/" target="_blank" rel="noopener"><i></i><span class="dev__go">Provalo dal vivo</span><span class="dev__back">Torna al video</span></a></div></div>
+          <div class="dev dev--pad" data-live data-w="1024"><div class="dev__body"><div class="dev__screen"><video lang="en" data-film="/work/images/atlas/members.mp4" poster="/work/images/atlas/members.jpg" muted loop playsinline preload="none" aria-label="The members page: portraits of the researchers and authors, first in English and then in Albanian."></video></div></div><div class="dev__bar"><a class="dev__try" href="https://atlasiitiranes.al/members/" target="_blank" rel="noopener"><i></i><span class="dev__go">Provalo dal vivo</span><span class="dev__back">Torna al video</span></a></div></div>
+        </article>
+        <article class="decision">
+          <span class="label">Decisione 6</span>
+          <h3>Aperto a nuovi contributi</h3>
+          <p>L'Atlante è fatto per crescere. Ricercatori e abitanti possono proporre una voce con un testo, fotografie o una registrazione. Il modulo spiega ogni passo, chiede il permesso con chiarezza e consente di restare anonimi. Il Comitato editoriale esamina ogni proposta, e questo protegge sia la qualità del lavoro sia le persone che ne fanno parte.</p>
+          <div class="dev dev--pad" data-live data-w="1024"><div class="dev__body"><div class="dev__screen"><video lang="en" data-film="/work/images/atlas/submit.mp4" poster="/work/images/atlas/submit.jpg" muted loop playsinline preload="none" aria-label="The form for proposing a new entry is filled in step by step."></video></div></div><div class="dev__bar"><a class="dev__try" href="https://atlasiitiranes.al/submit/" target="_blank" rel="noopener"><i></i><span class="dev__go">Provalo dal vivo</span><span class="dev__back">Torna al video</span></a></div></div>
+        </article>
+      </div>
+    </section>
+    
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">04 — Su mobile</p>
+      <div class="cs__body">
+        <h2>La stessa qualità su uno schermo piccolo</h2>
+        <p>La versione per telefono è un Atlante completo, non un riassunto. I testi mantengono la loro dimensione, i capitoli sono a un tocco e una voce si può ascoltare camminando nel luogo che descrive.</p>
+      </div>
+    </section>
+    <div class="phones">
+      <div class="dev dev--phone" data-live data-w="390" data-url="https://atlasiitiranes.al/"><div class="dev__body"><div class="dev__screen"><video lang="en" data-film="/work/images/atlas/hero-m.mp4" poster="/work/images/atlas/hero-m.jpg" muted loop playsinline preload="none" aria-label="The home page on a phone."></video></div></div></div>
+      <div class="dev dev--phone" data-live data-w="390" data-url="https://atlasiitiranes.al/entries/"><div class="dev__body"><div class="dev__screen"><video lang="en" data-film="/work/images/atlas/m-entries.mp4" poster="/work/images/atlas/m-entries.jpg" muted loop playsinline preload="none" aria-label="The entries on a phone."></video></div></div></div>
+      <div class="dev dev--phone" data-live data-w="390" data-url="https://atlasiitiranes.al/drawing-the-house-after-demolition/"><div class="dev__body"><div class="dev__screen"><video lang="en" data-film="/work/images/atlas/m-article.mp4" poster="/work/images/atlas/m-article.jpg" muted loop playsinline preload="none" aria-label="An entry with the audio player on a phone."></video></div></div></div>
+    </div>
+    <div class="dev__bar" data-live-all><a class="dev__try" href="https://atlasiitiranes.al/" target="_blank" rel="noopener"><i></i><span class="dev__go">Provalo dal vivo</span><span class="dev__back">Torna al video</span></a></div>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">05 — Un archivio vivo</p>
+      <div class="cs__body">
+        <h2>Online da dicembre 2026, e fatto per durare</h2>
+        <p>I redattori gestiscono l'Atlante da soli. Possono aggiungere autori, voci e traduzioni senza un designer o uno sviluppatore, e il design mantiene il suo ordine mentre l'archivio cresce. Per un'istituzione culturale, questa indipendenza è importante quanto il lancio.</p>
+      </div>
+    </section>
+    
+    <section class="cs__block">
+      <p class="thought">Quando la ricerca parla chiaro, un'intera città può partecipare alla conversazione.</p>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">06 — Cosa ho imparato</p>
+      <div class="cs__body">
+        <h2>La chiarezza è una responsabilità</h2>
+        <p>Lavorare con gli antropologi ha cambiato il modo in cui guardo la mia professione. Le parole che scegliamo, la dimensione di una fotografia, l'ordine di un elenco e un nome mostrato o protetto influenzano tutti il modo in cui si vede una persona o una comunità.</p>
+        <p>In un progetto di importanza culturale, la semplicità non è uno stile. È il modo di rispettare la ricerca, le persone che ne fanno parte e chiunque venga a leggerla.</p>
+      </div>
+    </section>
+
+    <a class="cs__next" href="lamborghini.html">
+      <span class="label">Prossimo progetto</span>
+      <span class="cs__next-title">Lamborghini →</span>
+    </a>
+  </main>
+
+  <footer class="footer">
+    <span>© 2026 Natasha Paja</span>
+    <span class="label">Progettato da una persona, con un piccolo aiuto dell'AI</span>
+  </footer>
+
+  <script src="/script.js?v=8"></script>
+  <script src="/work/atlas.js?v=2"></script>
+</body>
+</html>

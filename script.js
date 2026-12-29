@@ -220,7 +220,8 @@ if (workToggle) {
     const v = document.createElement('video');
     v.muted = v.loop = v.playsInline = true; v.preload = 'auto'; v.className = 'cover__slide'; v.setAttribute('aria-hidden', 'true'); v.tabIndex = -1;
     v.addEventListener('playing', () => v.classList.add('on'), { once: true });
-    v.src = box.dataset.video; box.append(v);
+    const wide = box.dataset.videoWide && box.offsetWidth > box.offsetHeight * 2;
+    v.src = wide ? box.dataset.videoWide : box.dataset.video; (box.querySelector('.cover__win') || box).append(v);
     return { ready: Promise.resolve(), play() { v.play().catch(() => {}); }, pause() { v.pause(); } };
   };
 

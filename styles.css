@@ -60,7 +60,7 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
   backdrop-filter: blur(8px);
 }
 .nav__logo { font-weight: 600; letter-spacing: -0.02em; font-size: 16px; }
-.nav__links { display: flex; gap: 28px; font-size: 14px; }
+.nav__links { display: flex; gap: 28px; font-size: 14px; margin-inline: auto 24px; }
 .nav__links a { color: var(--muted); transition: color .2s; }
 .nav__links a:hover { color: var(--ink); }
 
@@ -730,6 +730,7 @@ html:not([lang="en"]) .hero__title--doodle { font-size: clamp(30px, 4.9vw, 88px)
 .cover--tactica .cover__phone { padding: 5px; border-radius: 20px; }
 .cover__screen { position: relative; height: 100%; border-radius: 15px; overflow: hidden; background: #fff; isolation: isolate; }
 .cover__phone .cover__screen img { border-radius: 0; }
+.cover__phone { overflow: hidden; }
 .cover__phone img.is-long { height: auto; }
 /* the site header stays in place while the page moves under it */
 .cover__screen .cover__head { position: absolute; inset: 0; clip-path: inset(0 0 89.5% 0); }
@@ -756,9 +757,7 @@ html:not([lang="en"]) .hero__title--doodle { font-size: clamp(30px, 4.9vw, 88px)
   .leaves svg:nth-child(5) { animation-duration: 18s; animation-delay: -14s; }
   .cover--zoom > img { animation: slow-zoom 16s ease-in-out infinite alternate paused; }
   .cover--zoom.is-live > img { animation-play-state: running; }
-.cover__phone { overflow: hidden; }
-.cover__phone img.is-long { height: auto; }
-: ds-dot 2.8s ease-in-out infinite; }
+  .cover--ds.is-live .ds-card__dots i { animation: ds-dot 2.8s ease-in-out infinite; }
   .cover--ds.is-live .ds-card__dots i:nth-child(2) { animation-delay: .14s; }
   .cover--ds.is-live .ds-card__dots i:nth-child(3) { animation-delay: .28s; }
   .cover--ds.is-live .ds-card__dots i:nth-child(4) { animation-delay: .42s; }
@@ -772,7 +771,21 @@ html:not([lang="en"]) .hero__title--doodle { font-size: clamp(30px, 4.9vw, 88px)
 @keyframes demo-tap { 0%, 48% { transform: scale(0); opacity: 1; } 62%, 100% { transform: scale(1.3); opacity: 0; } }
 @keyframes leaf { 0% { transform: translate(0, 0) rotate(0); opacity: 0; } 8% { opacity: .9; } 25% { transform: translate(26px, 110px) rotate(80deg); } 50% { transform: translate(-8px, 220px) rotate(150deg); } 75% { transform: translate(24px, 330px) rotate(250deg); opacity: .9; } 100% { transform: translate(-4px, 460px) rotate(340deg); opacity: 0; } }
 @keyframes slow-zoom { from { transform: none; } to { transform: scale(1.09); } }
-  .cover--ds.is-live .ds-card__dots i { animation { 0%, 40%, 100% { transform: none; } 18% { transform: translateY(-7px); } }
+@keyframes ds-dot { 0%, 40%, 100% { transform: none; } 18% { transform: translateY(-7px); } }
 @keyframes ds-sw { 0%, 42%, 96%, 100% { background: #0985ff; } 50%, 88% { background: #c5cddd; } }
 @keyframes ds-knob { 0%, 42%, 96%, 100% { transform: none; } 50%, 88% { transform: translateX(-14px); } }
 @keyframes ds-btn { 0%, 42%, 96%, 100% { background: #0985ff; } 50%, 88% { background: #0668cb; } }
+
+/* Between phone and tablet the longer languages do not fit next to the buttons */
+@media (max-width: 720px) { .nav__links { display: none; } }
+
+/* Project covers are one full screen: browser bar on top, the page fills the rest, no coloured field around it */
+.cover .cover__win { inset: 0; left: 0; top: 0; width: 100%; height: 100%; border-radius: inherit; }
+.cover:has(.cover__win) { background: #fff; }
+.cover:has(.cover__win)::after { content: ""; position: absolute; inset: 0; z-index: 4; border: 1px solid var(--line); border-radius: inherit; pointer-events: none; }
+.work__item:hover .cover__win { transform: none; }
+.leaves { position: absolute; inset: 22px 0 0; z-index: 2; overflow: hidden; pointer-events: none; }
+.cover__win > video { position: absolute; left: 0; top: 22px; width: 100%; height: calc(100% - 22px); object-fit: cover; object-position: top; }
+/* the KODE screen is a little wide for its card: let its icon rail slip out on the left, so the page fills the frame */
+.cover--kode .cover__win img, .cover--kode .demo { left: -15%; width: 115%; max-width: none; }
+.cover--kode .cover__win img { position: relative; }
