@@ -40,7 +40,7 @@ const ui = Object.assign({
   app: 'Email app', gmail: 'Gmail', subject: 'Hello from your portfolio'
 }, JSON.parse((document.getElementById('ui-text') || {}).textContent || '{}'));
 
-// Contact form: open in a dialog, send through FormSubmit; if that fails, hand the message to the visitor's email
+// Contact form: open in a dialog, send through Web3Forms, then FormSubmit as a backup; if both fail, hand the message to the visitor's email
 const dlg = document.getElementById('contact-form');
 if (dlg && typeof dlg.showModal === 'function') {
   document.querySelectorAll('[data-contact]').forEach(btn => btn.addEventListener('click', e => { e.preventDefault(); dlg.showModal(); }));
@@ -71,21 +71,42 @@ if (dlg && typeof dlg.showModal === 'function') {
     });
   };
 
+  // One try with one service. The Web3Forms key is public by design: it can only send to Natasha's own inbox.
+  const post = async (url, data, wait) => {
+    const stop = new AbortController();
+    const timer = setTimeout(() => stop.abort(), wait);
+    try {
+      const res = await fetch(url, { method: 'POST', headers: { Accept: 'application/json' }, body: data, signal: stop.signal });
+      const reply = await res.json().catch(() => ({}));
+      if (!res.ok || String(reply.success) !== 'true') throw new Error(reply.message || (reply.body || {}).message || 'status ' + res.status);
+    } finally { clearTimeout(timer); }
+  };
+  const deliver = async () => {
+    const key = form.dataset.key;
+    if (key) {
+      const data = new FormData();
+      data.append('access_key', key);
+      data.append('subject', form.elements['_subject'].value);
+      data.append('from_name', form.elements['name'].value);
+      ['name', 'email', 'message'].forEach(n => data.append(n, form.elements[n].value));
+      try { return await post('https://api.web3forms.com/submit', data, 20000); }
+      catch (err) { console.warn('Contact form, first service:', err.message); }
+    }
+    return post(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), new FormData(form), 40000);
+  };
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     send.disabled = true; show('', ui.sending);
-    const stop = new AbortController();
-    const timer = setTimeout(() => stop.abort(), 60000);
     const slow = setTimeout(() => show('', ui.slow, true), 8000);
+    if (form.elements['_honey'].value) { clearTimeout(slow); form.reset(); show('ok', ui.ok); send.disabled = false; return; } // filled in only by bots
     try {
-      const res = await fetch(form.action.replace('formsubmit.co/', 'formsubmit.co/ajax/'), { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form), signal: stop.signal });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok || String(data.success) !== 'true') throw new Error(data.message || 'status ' + res.status);
+      await deliver();
       clearTimeout(slow); form.reset(); show('ok', ui.ok);
     } catch (err) {
       console.warn('Contact form:', err.message);
       clearTimeout(slow); show('err', ui.fail, true);
-    } finally { clearTimeout(timer); clearTimeout(slow); send.disabled = false; }
+    } finally { clearTimeout(slow); send.disabled = false; }
   });
 
   // "Send a direct email": open the visitor's email app, pre-filled, with Gmail as a second way
