@@ -30,15 +30,9 @@
   <link rel="icon" href="/favicon-192.png?v=2" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Schoolbell&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=16">
+  <link rel="stylesheet" href="/styles.css?v=18">
   <style>
     :root { --tac: #FF4F00; }
-    /* Laptop with a scrollable screen */
-    .laptop { margin: 8px auto 0; max-width: 980px; }
-    .laptop__screen { background: #111; border-radius: 18px 18px 6px 6px; padding: 14px 14px 18px; aspect-ratio: 16 / 10; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); }
-    .laptop__screen img { display: block; width: 100%; height: auto; border-radius: 4px; }
-    .laptop__base { height: 16px; margin: 0 -5%; background: linear-gradient(#d9d6cf, #b9b5ac); border-radius: 0 0 14px 14px; position: relative; }
-    .laptop__base::after { content: ""; position: absolute; left: 50%; top: 0; width: 120px; height: 6px; margin-left: -60px; background: #a8a49b; border-radius: 0 0 8px 8px; }
     .hint { font: 500 12px var(--font); color: var(--tac); margin-inline-end: 8px; }
     /* Browser window with a scrollable page */
     .win { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 24px 50px -28px rgba(20,20,40,.35); margin-top: 20px; }
@@ -62,7 +56,7 @@
     .phone__screen::-webkit-scrollbar { display: none; }
     .phone__screen img { display: block; width: 100%; height: auto; }
     .phones figcaption { text-align: center; margin-top: 12px; font-size: 13px; color: var(--muted); }
-    .laptop__screen:focus-visible, .phone__screen:focus-visible, .win__body:focus-visible { outline: 2px solid var(--tac); outline-offset: 3px; }
+    .phone__screen:focus-visible, .win__body:focus-visible { outline: 2px solid var(--tac); outline-offset: 3px; }
     /* Building blocks */
     .blocks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
     .blocks div { border-radius: 16px; padding: 18px; min-height: 120px; display: flex; flex-direction: column; justify-content: space-between; font-size: 14px; }
@@ -112,13 +106,7 @@
     </section>
 
     <figure class="cs__hero">
-      <div class="laptop">
-        <div lang="en" class="laptop__screen" tabindex="0" aria-label="Tactica home page design, scrollable">
-          <img lang="en" src="/work/images/tactica/home.jpg" alt="Tactica home page: 'Grow visibly with Tactica' headline, featured work, 'Your growth starts here', a statement with small team photos, the 'Unlock the potential' call to action, colour-coded service tiles, success stories, client logos, testimonials, content hub and footer." width="1079" height="6000">
-        </div>
-        <div class="laptop__base"></div>
-      </div>
-      <figcaption class="caption"><span class="hint">↕ Lëviz brenda ekranit</span> Faqja kryesore, dizajni për desktop.</figcaption>
+      <div class="pad pad--hero" data-live="/demo/tactica/" data-live-name="Tactica" data-live-langs="en sq" data-live-static><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/film-tour.mp4?v=1" poster="/work/images/tactica/film-tour.jpg?v=1" muted loop playsinline preload="none" aria-label="A walk through the Tactica site: the home page, filtering the work, a service page, a case study, the Learn hub, the team and the contact form."></video></div></div>
     </figure>
 
     <section class="cs__block">
@@ -168,14 +156,14 @@
           <span class="label">Vendimi 1</span>
           <h3>Një kryefaqe që shet me prova</h3>
           <p>Kryefaqja shkon nga premtimi te prova: një titull i madh "Grow visibly", punë të vërteta menjëherë, një mesazh me foto të vogla të ekipit që tregon njerëzit pas tij, pastaj shërbimet, historitë e suksesit, logot e klientëve dhe dëshmitë. Çdo seksion i përgjigjet një pyetjeje të klientit të ri, në radhën që ai e bën.</p>
+          <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/film-home.mp4?v=1" poster="/work/images/tactica/film-home.jpg?v=1" muted loop playsinline preload="none" aria-label="The home page from top to bottom: the headline, the film, the filtered work, the coloured service tiles, a success story and the testimonials."></video></div></div>
         </article>
 
         <article class="decision">
           <span class="label">Vendimi 2</span>
           <h3>Një qendër shërbimesh në vend të tetë rrugëve pa krye</h3>
           <p>Faqja e shërbimeve i rendit të tetë majtas. Kur zgjedh njërin, djathtas shfaqen premtimi dhe nëntemat e tij, si On-Page SEO, Keyword research ose Link Building, secila me link për një faqe më të thellë. Vizitorët i krahasojnë shërbimet pa dalë nga faqja.</p>
-          <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>Shërbimet</span></div><div lang="en" class="win__body" tabindex="0" aria-label="Services page, scrollable"><img lang="en" src="/work/images/tactica/services.jpg" alt="Services page: 'Unlock your growth potential with Tactica' headline with service tags, an orange banner, a list of eight services with SEO selected and its description and topics, 'Why choose Tactica' with four numbered reasons, work, testimonials and footer." width="1400" height="3848" loading="lazy"></div></div>
-          <p class="caption"><span class="hint">↕ Lëviz brenda</span> Qendra e shërbimeve, dizajni për desktop.</p>
+          <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/film-services.mp4?v=1" poster="/work/images/tactica/film-services.jpg?v=1" muted loop playsinline preload="none" aria-label="The services page: choosing Social Media, Web Design and Design and Branding in the list, each with its topics on the right."></video></div></div>
         </article>
 
         <article class="decision">
@@ -199,8 +187,7 @@
           <span class="label">Vendimi 4</span>
           <h3>Punë që mund t'i filtrosh</h3>
           <p>Projektet janë mjeti më i mirë i shitjes së agjencisë. Faqja Our Work nis me një histori kryesore, pastaj një rrjetë të pastër që filtrohet sipas Social Media, Branding, UI/UX Design, Video Production ose Motion Design, që çdo vizitor të gjejë prova për shërbimin që i intereson.</p>
-          <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>Our Work</span></div><div lang="en" class="win__body" tabindex="0" aria-label="Our Work page, scrollable"><img lang="en" src="/work/images/tactica/our-work.jpg" alt="Our Work page: title with filter chips, a featured case study, a three-column grid of projects, the contact bar with stats and the footer." width="1400" height="3554" loading="lazy"></div></div>
-          <p class="caption"><span class="hint">↕ Lëviz brenda</span> Our Work, dizajni për desktop.</p>
+          <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/film-work.mp4?v=1" poster="/work/images/tactica/film-work.jpg?v=1" muted loop playsinline preload="none" aria-label="Our Work: filtering the projects, then opening the ABBN case study."></video></div></div>
         </article>
 
         <article class="decision">
@@ -218,17 +205,51 @@
     </section>
 
     <section class="cs__block cs__split">
-      <p class="label cs__kicker">04 — Më shumë faqe</p>
+      <p class="label cs__kicker">04 — Lëvizja</p>
       <div class="cs__body">
-        <h2>I njëjti sistem, kudo</h2>
-        <p>Faqja About përdor të njëjtin mesazh të madh me foto të ekipit, karta për misionin dhe filozofinë dhe një galeri të ekipit. Të njëjtat blloqe ndërtuan edhe Careers, Contact, qendrën Learn dhe artikujt, ndaj çdo faqe ndihet si Tactica.</p>
-        <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>Rreth nesh</span></div><div lang="en" class="win__body" tabindex="0" aria-label="About page, scrollable"><img lang="en" src="/work/images/tactica/about.jpg" alt="About page design: the big statement with small photos, mission and philosophy, team photos, values and the footer." loading="lazy" width="1063" height="7000"></div></div>
-        <p class="caption"><span class="hint">↕ Lëviz brenda</span> About, dizajni për desktop.</p>
+        <h2>Lëvizje që e mban markën zgjuar</h2>
+        <p>Një agjenci rritjeje nuk duhet të duket e palëvizshme. Titujt vijnë shkronjë pas shkronje, një vijë e vizatuar me dorë kalon poshtë titullit dhe një fletë portokalli përshkon ekranin mes dy faqeve. Numrat rriten vetëm kur arrin tek ata.</p>
+        <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/film-motion.mp4?v=1" poster="/work/images/tactica/film-motion.jpg?v=1" muted loop playsinline preload="none" aria-label="The growth section changing its proof, then a service tile opening its page behind an orange sheet."></video></div></div>
+        <p>Çdo lëvizje ka një detyrë: të tregojë çfarë ndryshoi ose ta çojë syrin te hapi tjetër. Për ata që në pajisje kanë zgjedhur më pak lëvizje, faqja rri e qetë.</p>
+      </div>
+    </section>
+
+    <section class="cs__block">
+      <div class="cs__split">
+        <p class="label cs__kicker">05 — Në telefon</p>
+        <div class="cs__body">
+          <h2>E njëjta energji në ekran të vogël</h2>
+          <p>Shkronjat e mëdha mbeten të mëdha, blloqet vihen në një kolonë dhe menuja është gjithmonë një prekje larg.</p>
+        </div>
+      </div>
+      <ul class="minis minis--tactica">
+        <li><div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/phone-home.mp4?v=1" poster="/work/images/tactica/phone-home.jpg?v=1" muted loop playsinline preload="none" aria-label="The home page on a phone, scrolling from the headline to the service tiles."></video></div></div><p class="minis__cap"><b>Njihu</b> Premtimi, punët dhe shërbimet, në një lëvizje.</p></li>
+        <li><div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/phone-service.mp4?v=1" poster="/work/images/tactica/phone-service.jpg?v=1" muted loop playsinline preload="none" aria-label="The Social Media page on a phone, with its steps and the open menu."></video></div></div><p class="minis__cap"><b>Zgjidh</b> Një shërbim, hap pas hapi.</p></li>
+        <li><div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/phone-case.mp4?v=1" poster="/work/images/tactica/phone-case.jpg?v=1" muted loop playsinline preload="none" aria-label="The Paracelsus Recovery case study on a phone."></video></div></div><p class="minis__cap"><b>Bindu</b> Një histori e vërtetë, nga qëllimi te rezultati.</p></li>
+        <li><div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/phone-learn.mp4?v=1" poster="/work/images/tactica/phone-learn.jpg?v=1" muted loop playsinline preload="none" aria-label="The Learn hub on a phone, then an article."></video></div></div><p class="minis__cap"><b>Mëso</b> Artikuj që lexohen lehtë edhe rrugës.</p></li>
+      </ul>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">06 — Demo që punon</p>
+      <div class="cs__body">
+        <h2>Nga dizajni i faqeve te një faqe që mund ta klikosh</h2>
+        <p>Në 2026 e ktheva dizajnin në një demo që punon: kryefaqja, shërbimet, faqet për qytete, punët, Learn, karriera dhe kontakti, në anglisht dhe shqip. Disa tekste dhe projekte janë shembuj dhe asgjë nuk dërgohet. Shihe në krye të kësaj faqeje ose provoje vetë.</p>
+        <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/film-contact.mp4?v=1" poster="/work/images/tactica/film-contact.jpg?v=1" muted loop playsinline preload="none" aria-label="The contact page: filling in the form, choosing two services and arriving at the thank-you page."></video></div></div>
       </div>
     </section>
 
     <section class="cs__block cs__split">
-      <p class="label cs__kicker">05 — Çfarë mësova</p>
+      <p class="label cs__kicker">07 — Më shumë faqe</p>
+      <div class="cs__body">
+        <h2>I njëjti sistem, kudo</h2>
+        <p>Faqja About përdor të njëjtin mesazh të madh me foto të ekipit, karta për misionin dhe filozofinë dhe një galeri të ekipit. Të njëjtat blloqe ndërtuan edhe Careers, Contact, qendrën Learn dhe artikujt, ndaj çdo faqe ndihet si Tactica.</p>
+        <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/film-about.mp4?v=1" poster="/work/images/tactica/film-about.jpg?v=1" muted loop playsinline preload="none" aria-label="The About page: mission and philosophy, the values opening one by one and the fan of team photos."></video></div></div>
+      </div>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">08 — Çfarë mësova</p>
       <div class="cs__body">
         <h2>Një faqe web është sistem, jo një grumbull faqesh</h2>
         <p>Fitorja më e madhe nuk ishte një faqe e bukur. Ishte një set blloqesh dhe ngjyrash që e lejon një ekip marketingu të zënë të publikojë shpejt faqe qytetesh, projekte dhe artikuj, dhe të duket ende si një markë e vetme. Kontrolli në telefona të vërtetë më mësoi se dizajni mbaron vetëm kur punon në dorën e dikujt.</p>
@@ -246,6 +267,8 @@
     <span class="label">Dizajnuar nga një njeri, me pak ndihmë nga AI</span>
   </footer>
 
-  <script src="/script.js?v=8"></script>
+  <script src="/script.js?v=10"></script>
+  <script src="/work/hoop.js?v=3"></script>
+  <script src="/work/live-demo.js?v=2"></script>
 </body>
 </html>

@@ -30,15 +30,9 @@
   <link rel="icon" href="/favicon-192.png?v=2" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Schoolbell&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=16">
+  <link rel="stylesheet" href="/styles.css?v=18">
   <style>
     :root { --tac: #FF4F00; }
-    /* Laptop with a scrollable screen */
-    .laptop { margin: 8px auto 0; max-width: 980px; }
-    .laptop__screen { background: #111; border-radius: 18px 18px 6px 6px; padding: 14px 14px 18px; aspect-ratio: 16 / 10; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); }
-    .laptop__screen img { display: block; width: 100%; height: auto; border-radius: 4px; }
-    .laptop__base { height: 16px; margin: 0 -5%; background: linear-gradient(#d9d6cf, #b9b5ac); border-radius: 0 0 14px 14px; position: relative; }
-    .laptop__base::after { content: ""; position: absolute; left: 50%; top: 0; width: 120px; height: 6px; margin-left: -60px; background: #a8a49b; border-radius: 0 0 8px 8px; }
     .hint { font: 500 12px var(--font); color: var(--tac); margin-inline-end: 8px; }
     /* Browser window with a scrollable page */
     .win { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 24px 50px -28px rgba(20,20,40,.35); margin-top: 20px; }
@@ -62,7 +56,7 @@
     .phone__screen::-webkit-scrollbar { display: none; }
     .phone__screen img { display: block; width: 100%; height: auto; }
     .phones figcaption { text-align: center; margin-top: 12px; font-size: 13px; color: var(--muted); }
-    .laptop__screen:focus-visible, .phone__screen:focus-visible, .win__body:focus-visible { outline: 2px solid var(--tac); outline-offset: 3px; }
+    .phone__screen:focus-visible, .win__body:focus-visible { outline: 2px solid var(--tac); outline-offset: 3px; }
     /* Building blocks */
     .blocks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 20px; }
     .blocks div { border-radius: 16px; padding: 18px; min-height: 120px; display: flex; flex-direction: column; justify-content: space-between; font-size: 14px; }
@@ -112,13 +106,7 @@
     </section>
 
     <figure class="cs__hero">
-      <div class="laptop">
-        <div lang="en" class="laptop__screen" tabindex="0" aria-label="Tactica home page design, scrollable">
-          <img lang="en" src="/work/images/tactica/home.jpg" alt="Tactica home page: 'Grow visibly with Tactica' headline, featured work, 'Your growth starts here', a statement with small team photos, the 'Unlock the potential' call to action, colour-coded service tiles, success stories, client logos, testimonials, content hub and footer." width="1079" height="6000">
-        </div>
-        <div class="laptop__base"></div>
-      </div>
-      <figcaption class="caption"><span class="hint">↕ مرّر داخل الشاشة</span> الصفحة الرئيسية، تصميم سطح المكتب.</figcaption>
+      <div class="pad pad--hero" data-live="/demo/tactica/" data-live-name="Tactica" data-live-langs="en sq" data-live-static><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/film-tour.mp4?v=1" poster="/work/images/tactica/film-tour.jpg?v=1" muted loop playsinline preload="none" aria-label="A walk through the Tactica site: the home page, filtering the work, a service page, a case study, the Learn hub, the team and the contact form."></video></div></div>
     </figure>
 
     <section class="cs__block">
@@ -168,14 +156,14 @@
           <span class="label">القرار 1</span>
           <h3>صفحة رئيسية تبيع بالدليل</h3>
           <p>تنتقل الصفحة الرئيسية من الوعد إلى الدليل: عنوان كبير «Grow visibly»، وعمل حقيقي فورًا، وجملة مع صور صغيرة للفريق تُظهر من يقف خلفها، ثم الخدمات وقصص النجاح وشعارات العملاء والشهادات. يجيب كل قسم عن سؤال يطرحه عميل جديد، بالترتيب الذي يطرحه به.</p>
+          <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/film-home.mp4?v=1" poster="/work/images/tactica/film-home.jpg?v=1" muted loop playsinline preload="none" aria-label="The home page from top to bottom: the headline, the film, the filtered work, the coloured service tiles, a success story and the testimonials."></video></div></div>
         </article>
 
         <article class="decision">
           <span class="label">القرار 2</span>
           <h3>مركز خدمات واحد بدل ثمانية طرق مسدودة</h3>
           <p>تعرض صفحة الخدمات الخدمات الثماني في جانب. واختيار واحدة يُظهر وعدها وموضوعاتها الفرعية في الجانب الآخر، مثل On-Page SEO أو Keyword research أو Link Building، وكل منها يقود إلى صفحة أعمق. يقارن الزوار الخدمات دون مغادرة الصفحة.</p>
-          <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>الخدمات</span></div><div lang="en" class="win__body" tabindex="0" aria-label="Services page, scrollable"><img lang="en" src="/work/images/tactica/services.jpg" alt="Services page: 'Unlock your growth potential with Tactica' headline with service tags, an orange banner, a list of eight services with SEO selected and its description and topics, 'Why choose Tactica' with four numbered reasons, work, testimonials and footer." width="1400" height="3848" loading="lazy"></div></div>
-          <p class="caption"><span class="hint">↕ مرّر هنا</span> مركز الخدمات، تصميم سطح المكتب.</p>
+          <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/film-services.mp4?v=1" poster="/work/images/tactica/film-services.jpg?v=1" muted loop playsinline preload="none" aria-label="The services page: choosing Social Media, Web Design and Design and Branding in the list, each with its topics on the right."></video></div></div>
         </article>
 
         <article class="decision">
@@ -199,8 +187,7 @@
           <span class="label">القرار 4</span>
           <h3>أعمال يمكنك ترشيحها</h3>
           <p>دراسات الحالة أفضل أداة بيع للوكالة. تبدأ صفحة Our Work بقصة مميزة، ثم شبكة واضحة يمكن ترشيحها حسب Social Media أو Branding أو UI/UX Design أو Video Production أو Motion Design، ليجد كل زائر دليلًا على الخدمة التي تهمه.</p>
-          <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>Our Work</span></div><div lang="en" class="win__body" tabindex="0" aria-label="Our Work page, scrollable"><img lang="en" src="/work/images/tactica/our-work.jpg" alt="Our Work page: title with filter chips, a featured case study, a three-column grid of projects, the contact bar with stats and the footer." width="1400" height="3554" loading="lazy"></div></div>
-          <p class="caption"><span class="hint">↕ مرّر هنا</span> ‏Our Work، تصميم سطح المكتب.</p>
+          <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/film-work.mp4?v=1" poster="/work/images/tactica/film-work.jpg?v=1" muted loop playsinline preload="none" aria-label="Our Work: filtering the projects, then opening the ABBN case study."></video></div></div>
         </article>
 
         <article class="decision">
@@ -218,17 +205,51 @@
     </section>
 
     <section class="cs__block cs__split">
-      <p class="label cs__kicker">04 — صفحات أخرى</p>
+      <p class="label cs__kicker">04 — الحركة</p>
       <div class="cs__body">
-        <h2>النظام نفسه في كل مكان</h2>
-        <p>تستخدم صفحة About العبارة الكبيرة نفسها مع صور الفريق، وبطاقات الرسالة والفلسفة، ومعرضًا للفريق. وبالكتل نفسها بُنيت أيضًا Careers وContact ومركز Learn والمقالات، فتشعر في كل صفحة أنها Tactica.</p>
-        <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>من نحن</span></div><div lang="en" class="win__body" tabindex="0" aria-label="About page, scrollable"><img lang="en" src="/work/images/tactica/about.jpg" alt="About page design: the big statement with small photos, mission and philosophy, team photos, values and the footer." loading="lazy" width="1063" height="7000"></div></div>
-        <p class="caption"><span class="hint">↕ مرّر هنا</span> ‏About، تصميم سطح المكتب.</p>
+        <h2>حركة تُبقي العلامة يقظة</h2>
+        <p>لا ينبغي لوكالة نمو أن تبدو ساكنة. تصل العناوين حرفًا بعد حرف، ويمر خط مرسوم باليد تحت العنوان، وتعبر ورقة برتقالية الشاشة بين صفحتين. ولا تبدأ الأرقام بالارتفاع إلا عندما تصل إليها.</p>
+        <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/film-motion.mp4?v=1" poster="/work/images/tactica/film-motion.jpg?v=1" muted loop playsinline preload="none" aria-label="The growth section changing its proof, then a service tile opening its page behind an orange sheet."></video></div></div>
+        <p>لكل حركة مهمة: أن تُظهر ما تغيّر أو أن تقود العين إلى الخطوة التالية. ومن يطلب من جهازه حركة أقل، يبقى الموقع هادئًا أمامه.</p>
+      </div>
+    </section>
+
+    <section class="cs__block">
+      <div class="cs__split">
+        <p class="label cs__kicker">05 — على الهاتف</p>
+        <div class="cs__body">
+          <h2>الطاقة نفسها على شاشة صغيرة</h2>
+          <p>تبقى الحروف الكبيرة كبيرة، وتصطف الأقسام في عمود واحد، والقائمة دائمًا على بُعد لمسة.</p>
+        </div>
+      </div>
+      <ul class="minis minis--tactica">
+        <li><div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/phone-home.mp4?v=1" poster="/work/images/tactica/phone-home.jpg?v=1" muted loop playsinline preload="none" aria-label="The home page on a phone, scrolling from the headline to the service tiles."></video></div></div><p class="minis__cap"><b>تعرّف</b> الوعد والأعمال والخدمات، في تمريرة واحدة.</p></li>
+        <li><div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/phone-service.mp4?v=1" poster="/work/images/tactica/phone-service.jpg?v=1" muted loop playsinline preload="none" aria-label="The Social Media page on a phone, with its steps and the open menu."></video></div></div><p class="minis__cap"><b>اختر</b> خدمة واحدة، خطوة بخطوة.</p></li>
+        <li><div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/phone-case.mp4?v=1" poster="/work/images/tactica/phone-case.jpg?v=1" muted loop playsinline preload="none" aria-label="The Paracelsus Recovery case study on a phone."></video></div></div><p class="minis__cap"><b>اقتنع</b> قصة حقيقية، من الهدف إلى النتيجة.</p></li>
+        <li><div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/phone-learn.mp4?v=1" poster="/work/images/tactica/phone-learn.jpg?v=1" muted loop playsinline preload="none" aria-label="The Learn hub on a phone, then an article."></video></div></div><p class="minis__cap"><b>تعلّم</b> مقالات سهلة القراءة حتى في الطريق.</p></li>
+      </ul>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">06 — عرض يعمل فعليًا</p>
+      <div class="cs__body">
+        <h2>من تصاميم الصفحات إلى موقع يمكنك النقر عليه</h2>
+        <p>في 2026 حوّلتُ التصميم إلى عرض يعمل فعليًا: الرئيسية، والخدمات، وصفحات المدن، والأعمال، وLearn، والوظائف، والتواصل، بالإنجليزية والألبانية. بعض النصوص والمشاريع أمثلة، ولا يُرسل أي شيء. شاهده في أعلى هذه الصفحة أو جرّبه بنفسك.</p>
+        <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/film-contact.mp4?v=1" poster="/work/images/tactica/film-contact.jpg?v=1" muted loop playsinline preload="none" aria-label="The contact page: filling in the form, choosing two services and arriving at the thank-you page."></video></div></div>
       </div>
     </section>
 
     <section class="cs__block cs__split">
-      <p class="label cs__kicker">05 — ما تعلمته</p>
+      <p class="label cs__kicker">07 — صفحات أخرى</p>
+      <div class="cs__body">
+        <h2>النظام نفسه في كل مكان</h2>
+        <p>تستخدم صفحة About العبارة الكبيرة نفسها مع صور الفريق، وبطاقات الرسالة والفلسفة، ومعرضًا للفريق. وبالكتل نفسها بُنيت أيضًا Careers وContact ومركز Learn والمقالات، فتشعر في كل صفحة أنها Tactica.</p>
+        <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/tactica/film-about.mp4?v=1" poster="/work/images/tactica/film-about.jpg?v=1" muted loop playsinline preload="none" aria-label="The About page: mission and philosophy, the values opening one by one and the fan of team photos."></video></div></div>
+      </div>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">08 — ما تعلمته</p>
       <div class="cs__body">
         <h2>الموقع نظام، لا مجموعة صفحات</h2>
         <p>لم يكن أكبر إنجاز صفحة جميلة واحدة. كان مجموعة كتل وألوان تتيح لفريق تسويق مشغول أن ينشر صفحات المدن ودراسات الحالة والمقالات بسرعة، ويبقى كعلامة واحدة. ومراجعة الموقع على هواتف حقيقية علمتني أن التصميم لا يكتمل إلا عندما يعمل في يد شخص ما.</p>
@@ -246,6 +267,8 @@
     <span class="label">من تصميم إنسانة، مع مساعدة بسيطة من الذكاء الاصطناعي</span>
   </footer>
 
-  <script src="/script.js?v=8"></script>
+  <script src="/script.js?v=10"></script>
+  <script src="/work/hoop.js?v=3"></script>
+  <script src="/work/live-demo.js?v=2"></script>
 </body>
 </html>

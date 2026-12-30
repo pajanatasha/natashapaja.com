@@ -873,3 +873,7 @@ html:not([lang="en"]) .hero__title--doodle { font-size: clamp(30px, 4.9vw, 88px)
 .minis--dark .minis__cap { color: #e9e6df; }
 .minis--dark .minis__cap b { color: #d8b443; }
 .cs__body > .pad + p { margin-top: clamp(24px, 3vw, 36px); }
+
+/* Tactica: phones on the peach of its homepage card */
+.minis--tactica { background: linear-gradient(135deg, #ffe2d1, #ffc3a3); }
+.cover--tactica .cover__win > video { object-position: left top; }
