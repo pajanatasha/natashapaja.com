@@ -190,8 +190,6 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
   margin: 14px 0 20px; max-width: 14ch;
 }
 .cs__lead { font-size: clamp(18px, 1.8vw, 22px); color: var(--muted); max-width: 56ch; line-height: 1.45; }
-.cs__demo { margin-top: 28px; }
-.cs__demo-note { margin-top: 12px; font-size: 14px; color: var(--muted); max-width: 52ch; }
 .cs__meta {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px;
   margin-top: 48px; padding-top: 20px; border-top: 1px solid var(--line);
@@ -825,3 +823,27 @@ html:not([lang="en"]) .hero__title--doodle { font-size: clamp(30px, 4.9vw, 88px)
 .cs__chart + .decision__trade { margin-top: 16px; }
 .shot--zoom.can-move { cursor: grab; }
 .shot--zoom.is-moving { cursor: grabbing; }
+
+/* The tablet as a live screen: watch the film or use the product */
+.livebar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 24px; margin-bottom: 18px; scroll-margin-top: 88px; }
+.livebar__pick { display: inline-flex; padding: 4px; background: #fff; border: 1px solid var(--line); border-radius: 99px; }
+.livebar__pick button { min-height: 44px; padding: 0 22px; border: 0; border-radius: 99px; background: none; color: var(--muted); font: 600 15px var(--font); cursor: pointer; transition: background .25s, color .25s; }
+.livebar__pick button:hover { color: var(--ink); }
+.livebar__pick [aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.livebar__pick [aria-pressed="true"]:hover { color: var(--bg); }
+.livebar__pick button:focus-visible, .livewait button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.livebar__note { font-size: 14px; color: var(--muted); }
+.liveframe { position: absolute; left: 0; top: 0; max-width: none; border: 0; background: #fefffa; transform-origin: 0 0; opacity: 0; transition: opacity .5s; }
+.is-live .liveframe { opacity: 1; }
+.pad.is-live video, .pad.is-live .pad__btn { visibility: hidden; }
+/* the whole screen stays in view while it is being used */
+.is-live { max-width: max(720px, calc((100svh - 176px) * 10 / 7)); margin-inline: auto; }
+.is-live.is-small { max-width: 430px; margin-inline: auto; }
+.is-live.is-small .pad__screen { aspect-ratio: 390 / 720; }
+.livewait { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 10px; width: max-content; max-width: calc(100% - 24px); padding: 11px 18px; border-radius: 22px; background: rgba(16,16,18,.92); color: #fff; font-size: 14px; line-height: 1.35; }
+.livewait[hidden] { display: none; }
+.livewait i { flex: none; width: 16px; height: 16px; border: 2px solid rgba(255,255,255,.35); border-top-color: #fff; border-radius: 50%; animation: livespin .8s linear infinite; }
+.livewait button { border: 0; background: none; color: #fff; font: 600 14px var(--font); text-decoration: underline; cursor: pointer; padding: 6px; }
+@keyframes livespin { to { transform: rotate(1turn); } }
+@media (max-width: 640px) { .livebar__pick { width: 100%; } .livebar__pick button { flex: 1; padding: 0 10px; } }
+@media (prefers-reduced-motion: reduce) { .livewait i { animation-duration: 3s; } .liveframe { transition: none; } }

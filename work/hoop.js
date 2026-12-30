@@ -37,8 +37,9 @@
     const b = button('pad__btn', PLAY, 'M8 5v14l11-7z'); let held = still, seen = false;
     v.muted = true; v.after(b);
     const load = () => { if (!v.src) v.src = v.dataset.film; };
-    const go = () => { if (seen && !held) { load(); v.play().catch(() => {}); } else v.pause(); };
+    const go = () => { if (seen && !held && !v.closest('.is-live')) { load(); v.play().catch(() => {}); } else v.pause(); };
     const paint = () => { const on = !v.paused; b.innerHTML = svg(on ? 'M7 5h3.500v14H7zM13.500 5H17v14h-3.500z' : 'M8 5v14l11-7z'); b.title = on ? PAUSE : PLAY; b.setAttribute('aria-label', b.title); };
+    v.addEventListener('live:film', go);
     v.addEventListener('play', paint); v.addEventListener('pause', paint);
     const flip = () => { held = !v.paused; seen = true; go(); };
     b.addEventListener('click', flip); v.addEventListener('click', flip);
