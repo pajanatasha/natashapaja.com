@@ -13,13 +13,13 @@
   };
   const w = WORDS[document.documentElement.lang] || WORDS.en;
   document.querySelectorAll('[data-live]').forEach(pad => {
-    const url = pad.dataset.live, home = new URL(url).origin, screen = pad.querySelector('.pad__screen'), video = pad.querySelector('video');
+    const url = new URL(pad.dataset.live, location.href).href, name = pad.dataset.liveName, still = 'liveStatic' in pad.dataset, langs = (pad.dataset.liveLangs || 'en fr').split(' '), home = new URL(url).origin, screen = pad.querySelector('.pad__screen'), video = pad.querySelector('video');
     const bar = document.createElement('div'); bar.className = 'livebar';
     bar.innerHTML = `<div class="livebar__pick" role="group"><button type="button" aria-pressed="true">${w[0]}</button><button type="button" aria-pressed="false">${w[1]}</button></div><p class="livebar__note" role="status">${w[4]}</p>`;
     pad.before(bar);
     const [film, live] = bar.querySelectorAll('button'), note = bar.querySelector('.livebar__note');
     let frame = null, ready = false, want = false, timer = 0, slow = 0, run = 0;
-    const wake = () => fetch(new URL('/healthz', url), { mode: 'no-cors', cache: 'no-store' });
+    const wake = () => still ? Promise.resolve() : fetch(new URL('/healthz', url), { mode: 'no-cors', cache: 'no-store' });
     const size = () => { if (!frame) return; const box = screen.clientWidth, W = box < 700 ? 390 : 1200, k = box / W; frame.style.width = W + 'px'; frame.style.height = Math.ceil(screen.clientHeight / k) + 'px'; frame.style.transform = `scale(${k})`; };
     const wait = document.createElement('div'); wait.className = 'livewait'; wait.hidden = true; screen.append(wait);
     const small = () => pad.classList.toggle('is-small', screen.clientWidth < 700);
@@ -30,14 +30,14 @@
     };
     const fail = () => { clearTimeout(timer); clearTimeout(slow); run++; frame?.remove(); frame = null; wait.innerHTML = `<span>${w[5]}</span><button type="button">${w[6]}</button>`; wait.querySelector('button').onclick = open; };
     async function open() {
-      const me = ++run; wait.innerHTML = `<i></i><span>${w[2]}</span>`; clearTimeout(slow); slow = setTimeout(() => { if (me === run && !ready) wait.querySelector('span').textContent = `${w[2]} ${w[3]}`; }, 3500);
+      const me = ++run; wait.innerHTML = `<i></i><span>${w[2]}</span>`; clearTimeout(slow); slow = setTimeout(() => { if (me === run && !ready && !still) wait.querySelector('span').textContent = `${w[2]} ${w[3]}`; }, 3500);
       clearTimeout(timer); timer = setTimeout(() => { if (me === run && !ready) fail(); }, 110000);
       for (let i = 0; i < 6; i++) { try { await wake(); break; } catch { await new Promise(r => setTimeout(r, 3000)); } if (me !== run) return; }
       if (me !== run) return;
-      frame = document.createElement('iframe'); frame.className = 'liveframe'; frame.title = w[7]; frame.allow = 'clipboard-write'; frame.inert = true;
-      frame.src = `${url}?lang=${document.documentElement.lang === 'fr' ? 'fr' : 'en'}`; screen.append(frame); size();
+      frame = document.createElement('iframe'); frame.className = 'liveframe'; frame.title = name ? w[7].replace('HooP', name) : w[7]; frame.allow = 'clipboard-write'; frame.inert = true;
+      frame.src = `${url}?lang=${langs.includes(document.documentElement.lang) ? document.documentElement.lang : 'en'}`; screen.append(frame); size();
     }
-    addEventListener('message', e => { if (!frame || e.source !== frame.contentWindow || e.origin !== home || e.data?.hoop !== 'ready') return; ready = true; clearTimeout(timer); clearTimeout(slow); show(); });
+    addEventListener('message', e => { if (!frame || e.source !== frame.contentWindow || e.origin !== home || (e.data?.hoop !== 'ready' && e.data?.demo !== 'ready')) return; ready = true; clearTimeout(timer); clearTimeout(slow); show(); });
     live.addEventListener('click', () => { if (want) return; want = true; if (!frame) open(); show(); bar.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); });
     film.addEventListener('click', () => { want = false; show(); video.play().catch(() => {}); });
     video.addEventListener('play', () => { if (pad.classList.contains('is-live')) video.pause(); });

@@ -866,3 +866,10 @@ html:not([lang="en"]) .hero__title--doodle { font-size: clamp(30px, 4.9vw, 88px)
 @keyframes livespin { to { transform: rotate(1turn); } }
 @media (max-width: 640px) { .livebar__pick { width: 100%; } .livebar__pick button { flex: 1; padding: 0 10px; } }
 @media (prefers-reduced-motion: reduce) { .livewait i { animation-duration: 3s; } .liveframe { transition: none; } }
+
+/* Lamborghini: phones on the site's own dark grey */
+.minis--dark { background: #242424; color: #fff; }
+.minis--dark .pad { box-shadow: 0 0 0 1px #4a4a4a; }
+.minis--dark .minis__cap { color: #e9e6df; }
+.minis--dark .minis__cap b { color: #d8b443; }
+.cs__body > .pad + p { margin-top: clamp(24px, 3vw, 36px); }
