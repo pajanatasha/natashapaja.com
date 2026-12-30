@@ -806,7 +806,7 @@ html:not([lang="en"]) .hero__title--doodle { font-size: clamp(30px, 4.9vw, 88px)
 .shot--zoom { position: relative; cursor: zoom-in; touch-action: pan-y; }
 .shot--zoom.is-zoomed { cursor: grab; touch-action: none; }
 .shot--zoom.is-moving { cursor: grabbing; }
-.shot--zoom img { transform-origin: 0 0; user-select: none; -webkit-user-drag: none; }
+.shot--zoom img { height: auto; transform-origin: 0 0; user-select: none; -webkit-user-drag: none; }
 .shot--zoom:focus-visible, .pad__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 .zoombar { position: absolute; inset-inline-end: 10px; bottom: 10px; display: flex; background: #fff; border-radius: 10px; box-shadow: 0 4px 18px rgba(22,22,26,.22); overflow: hidden; }
 .zoombar button { width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
@@ -824,3 +824,5 @@ html:not([lang="en"]) .hero__title--doodle { font-size: clamp(30px, 4.9vw, 88px)
 .pads .pad__btn { width: 28px; height: 28px; inset-inline-end: 7px; bottom: 7px; }
 .pads .pad__btn svg { width: 13px; height: 13px; }
 .cs__chart + .decision__trade { margin-top: 16px; }
+.shot--zoom.can-move { cursor: grab; }
+.shot--zoom.is-moving { cursor: grabbing; }

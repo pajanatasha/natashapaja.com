@@ -53,21 +53,23 @@
   document.querySelectorAll('.shot--zoom').forEach(box => {
     const img = box.querySelector('img'), bar = document.createElement('div'), pts = new Map();
     let k = 1, x = 0, y = 0, last = null, moved = 0;
+    const full = () => box.clientWidth * img.getAttribute('height') / img.getAttribute('width');
+    const min = () => { const m = box.clientHeight / full(); return m > .97 ? 1 : m; };
     const max = () => Math.max(4, img.naturalWidth / box.clientWidth || 4);
     const plus = button('', IN, 'M12 5v14M5 12h14'), minus = button('', OUT, 'M5 12h14'), all = button('', ALL, 'M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5');
     bar.className = 'zoombar'; bar.append(minus, plus, all); box.append(bar); box.tabIndex = 0;
     const draw = smooth => {
-      const w = box.clientWidth, h = box.clientHeight;
-      x = Math.min(0, Math.max(w - w * k, x)); y = Math.min(0, Math.max(h - h * k, y));
+      const w = box.clientWidth, h = box.clientHeight, W = w * k, H = Math.max(full(), h) * k, low = min();
+      x = W < w ? (w - W) / 2 : Math.min(0, Math.max(w - W, x)); y = H <= h + 1 ? 0 : Math.min(0, Math.max(h - H, y));
       img.style.transition = smooth && !calm ? 'transform .35s cubic-bezier(.2,.8,.2,1)' : 'none';
-      img.style.transform = k === 1 ? '' : `translate(${x}px,${y}px) scale(${k})`;
-      box.classList.toggle('is-zoomed', k > 1); minus.disabled = all.disabled = k <= 1; plus.disabled = k >= max() - .01;
+      img.style.transform = k === 1 && !y ? '' : `translate(${x}px,${y}px) scale(${k})`;
+      box.classList.toggle('is-zoomed', k > 1); box.classList.toggle('can-move', k === 1 && low < 1); minus.disabled = all.disabled = k <= low + .001; plus.disabled = k >= max() - .01;
     };
-    const zoom = (to, cx = box.clientWidth / 2, cy = box.clientHeight / 2, smooth = true) => { to = Math.max(1, Math.min(max(), to)); x = cx - (cx - x) * to / k; y = cy - (cy - y) * to / k; k = to; draw(smooth); };
+    const zoom = (to, cx = box.clientWidth / 2, cy = box.clientHeight / 2, smooth = true) => { to = Math.max(min(), Math.min(max(), to)); x = cx - (cx - x) * to / k; y = cy - (cy - y) * to / k; k = to; draw(smooth); };
     const at = e => { const r = box.getBoundingClientRect(); return [e.clientX - r.left - box.clientLeft, e.clientY - r.top - box.clientTop]; };
-    plus.addEventListener('click', () => zoom(k * 1.7)); minus.addEventListener('click', () => zoom(k / 1.7)); all.addEventListener('click', () => zoom(1));
+    plus.addEventListener('click', () => zoom(k * 1.7)); minus.addEventListener('click', () => zoom(k / 1.7)); all.addEventListener('click', () => zoom(min()));
     box.addEventListener('wheel', e => { if (!e.ctrlKey && !e.metaKey) return; e.preventDefault(); zoom(k * Math.exp(-e.deltaY * .01), ...at(e), false); }, { passive: false });
-    box.addEventListener('pointerdown', e => { if (e.target.closest('.zoombar') || e.button) return; pts.set(e.pointerId, at(e)); last = null; if (pts.size === 1) moved = 0; if (k > 1 || pts.size > 1) box.setPointerCapture(e.pointerId); });
+    box.addEventListener('pointerdown', e => { if (e.target.closest('.zoombar') || e.button) return; pts.set(e.pointerId, at(e)); last = null; if (pts.size === 1) moved = 0; if (k > 1 || pts.size > 1 || e.pointerType === 'mouse') box.setPointerCapture(e.pointerId); });
     box.addEventListener('pointermove', e => {
       if (!pts.has(e.pointerId)) return;
       const [px, py] = pts.get(e.pointerId), p = at(e); pts.set(e.pointerId, p);
@@ -77,16 +79,16 @@
         last = { gap, mid }; moved = 99; return;
       }
       moved += Math.abs(p[0] - px) + Math.abs(p[1] - py);
-      if (k > 1) { x += p[0] - px; y += p[1] - py; box.classList.add('is-moving'); draw(false); }
+      if (k > 1 || (min() < 1 && e.pointerType === 'mouse')) { x += p[0] - px; y += p[1] - py; box.classList.add('is-moving'); draw(false); }
     });
-    const up = e => { if (!pts.delete(e.pointerId)) return; last = null; box.classList.remove('is-moving'); if (e.type === 'pointerup' && moved < 6 && k === 1 && e.pointerType === 'mouse') zoom(2.4, ...at(e)); };
+    const up = e => { if (!pts.delete(e.pointerId)) return; last = null; box.classList.remove('is-moving'); if (e.type === 'pointerup' && moved < 6 && k <= 1 && e.pointerType === 'mouse') zoom(2.4, ...at(e)); };
     box.addEventListener('pointerup', up); box.addEventListener('pointercancel', up);
     img.addEventListener('dragstart', e => e.preventDefault());
     box.addEventListener('dblclick', e => { if (!e.target.closest('.zoombar') && k > 1) zoom(k * 1.7, ...at(e)); });
     box.addEventListener('keydown', e => {
       const s = 60, m = { ArrowLeft: [s, 0], ArrowRight: [-s, 0], ArrowUp: [0, s], ArrowDown: [0, -s] }[e.key];
-      if (e.key === '+' || e.key === '=') zoom(k * 1.7); else if (e.key === '-') zoom(k / 1.7); else if (e.key === '0' || (e.key === 'Escape' && k > 1)) zoom(1);
-      else if (m && k > 1) { x += m[0]; y += m[1]; draw(true); } else return;
+      if (e.key === '+' || e.key === '=') zoom(k * 1.7); else if (e.key === '-') zoom(k / 1.7); else if (e.key === '0' || (e.key === 'Escape' && k > 1)) zoom(e.key === '0' ? min() : 1);
+      else if (m && (k > 1 || (min() < 1 && m[1]))) { x += m[0]; y += m[1]; draw(true); } else return;
       e.preventDefault();
     });
     new ResizeObserver(() => draw(false)).observe(box);
