@@ -25,7 +25,7 @@ export async function walk() {
     await to('.proc'); await tap('.proc li:nth-child(4) button'); await nap(1300)
     go('/work/paracelsus'); await nap(3000); await to('.cs-t', 2000); await nap(1200); await to('.wide', 2000); await nap(1600)
     go('/learn'); await nap(2800); await to('.lr-l', 1600); await nap(1200)
-    go('/about'); await nap(2600); await to('.team', 1500); await nap(1200); await to('.vals', 2600); await tap('.va-p button:nth-child(4)'); await nap(1500); await to('.fan', 2600); await nap(1800)
+    go('/about'); await nap(6000); await to('.team', 1500); await nap(1200); await to('.vals', 2600); await tap('.va-p button:nth-child(4)'); await nap(1500); await to('.fan', 2600); await nap(1800)
     go('/contact'); await nap(2400); await type('#f-name', 'Ana Kola'); await type('#f-email', 'ana@example.com'); await tap('.pick:nth-of-type(2)'); await type('#f-about', 'We want more people to find our shop.'); await nap(900)
     go('/thanks'); await nap(4000); go('/home')
   } catch {}

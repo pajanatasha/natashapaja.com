@@ -75,8 +75,9 @@ a.pill,button.pill{transition:background .3s,color .3s,border-color .3s}
 /* sentences with small pictures */
 .ink{font-weight:500;text-transform:uppercase;line-height:1.17;letter-spacing:-.015em;font-size:clamp(29px,3.15vw,60px);text-wrap:pretty}
 .ink.mid{text-align:center}.ink.xl{font-size:clamp(38px,4vw,77px);text-align:center}
-.face{display:inline-block;vertical-align:-.19em;height:1.12em}
-.face img,.face svg{height:100%;width:auto;max-width:none}
+.ink>span{display:inline-block;transition:color .55s}.ink>.warm{color:var(--orange);transition-duration:.1s}.orange .ink>.warm{color:var(--yellow)}
+.face{position:relative;vertical-align:-.19em;height:1.12em}
+.ink>.face{transition:none}.face img,.face svg{transition:scale .35s var(--ease);height:100%;width:auto;max-width:none}
 .face svg{height:1em}
 
 /* pictures */
