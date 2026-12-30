@@ -795,7 +795,6 @@ html:not([lang="en"]) .hero__title--doodle { font-size: clamp(30px, 4.9vw, 88px)
 /* HooP: films in a thin tablet, diagrams that zoom in place, a chart that draws itself */
 .pad { margin-top: 28px; padding: clamp(4px, .85%, 9px); background: #101012; border-radius: clamp(12px, 2.6vw, 26px); box-shadow: 0 0 0 1px #2c2c30, 0 24px 50px -28px rgba(22,22,26,.45); }
 .pad--hero { margin-top: 0; }
-.pad--small { max-width: 580px; margin-inline: auto; }
 .pads .pad { border-radius: clamp(10px, 1.5vw, 18px); }
 .pad__screen { position: relative; aspect-ratio: 10 / 7; overflow: hidden; border-radius: clamp(7px, 1.7vw, 16px); background: #fefffa; }
 .pads .pad__screen { border-radius: clamp(6px, 1.1vw, 13px); }
