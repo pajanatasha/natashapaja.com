@@ -59,7 +59,7 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
   background: color-mix(in srgb, var(--bg) 85%, transparent);
   backdrop-filter: blur(8px);
 }
-.nav__logo { font-weight: 600; letter-spacing: -0.02em; font-size: 16px; }
+.nav__logo { font: 400 22px/1.6 "Schoolbell", "Comic Sans MS", cursive; letter-spacing: 0; }
 .nav__links { display: flex; gap: 28px; font-size: 14px; margin-inline: auto 24px; }
 .nav__links a { color: var(--muted); transition: color .2s; }
 .nav__links a:hover { color: var(--ink); }
@@ -213,7 +213,7 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
 .cs__note { color: var(--muted); font-size: 14px !important; font-style: italic; margin-top: 14px; }
 
 .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
-.kpi { display: grid; gap: 4px; padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
+.kpi { display: grid; align-content: start; gap: 4px; padding: 24px; background: #fff; border: 1px solid var(--line); border-radius: 12px; }
 .kpi__num { font-family: var(--mono); font-size: clamp(32px, 4vw, 48px); font-weight: 500; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .kpi__lab { color: var(--muted); font-size: 14px; }
 
@@ -391,7 +391,6 @@ a:focus-visible, .btn:focus-visible { outline: 2px solid var(--accent); outline-
 
 /* Homepage type system: hand (display) · Inter (reading and labels) */
 .home { --hand: "Schoolbell", "Comic Sans MS", cursive; }
-.home .nav__logo { font-family: var(--hand); font-weight: 400; font-size: 22px; letter-spacing: 0; }
 .home .hero__lead { font-size: clamp(19px, 1.7vw, 22px); font-weight: 500; line-height: 1.4; }
 .home .hero__sub { font-size: 16px; line-height: 1.6; }
 .home .statement__text, .home .work__title, .home .services h3, .home .worked h3, .home .about__nums b, .home .contact__title {
@@ -789,6 +788,26 @@ html:not([lang="en"]) .hero__title--doodle { font-size: clamp(30px, 4.9vw, 88px)
 /* the KODE screen is a little wide for its card: let its icon rail slip out on the left, so the page fills the frame */
 .cover--kode .cover__win img, .cover--kode .demo { left: -15%; width: 115%; max-width: none; }
 .cover--kode .cover__win img { position: relative; }
+
+/* Projects that also show a phone keep their coloured field, with the browser window standing on it */
+.cover:has(.cover__phone) .cover__win { inset: auto; left: 9%; top: 12%; width: 78%; height: 100%; border-radius: 10px 10px 0 0; }
+.cover:has(.cover__phone)::after { display: none; }
+.cover--tactica:has(.cover__phone) { background: linear-gradient(135deg, #ffe2d1, #ffc3a3); }
+.cover--gig:has(.cover__phone) { background: linear-gradient(135deg, #efebff, #ddd5ff); }
+.work__item:hover .cover:has(.cover__phone) .cover__win { transform: translate(-6px, -8px); }
+
+/* HooP on the phone: four moments that play by themselves */
+.minis { list-style: none; margin: 40px 0 0; padding: clamp(28px, 5vw, 64px) clamp(20px, 4vw, 56px) clamp(24px, 4vw, 48px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 3vw, 44px); background: linear-gradient(135deg, #eef6dc, #dcedc4); border-radius: clamp(16px, 2.4vw, 28px); }
+.minis .pad { margin-top: 0; padding: clamp(4px, .5vw, 7px); border-radius: clamp(20px, 2.7vw, 34px); box-shadow: none; }
+.minis .pad__screen { aspect-ratio: 390 / 842; border-radius: clamp(16px, 2.3vw, 28px); }
+.minis .pad__btn { width: 30px; height: 30px; }
+.minis__cap { margin-top: 16px; font-size: 15px; line-height: 1.45; }
+.minis__cap b { display: block; font-weight: 600; }
+@media (max-width: 860px) {
+  .minis { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(var(--gutter) * -1); padding: 28px var(--gutter); scroll-padding-inline: var(--gutter); border-radius: 0; }
+  .minis::-webkit-scrollbar { display: none; }
+  .minis > li { flex: 0 0 min(64vw, 250px); scroll-snap-align: start; }
+}
 
 /* HooP: films in a thin tablet, diagrams that zoom in place, a chart that draws itself */
 .pad { margin-top: 28px; padding: clamp(4px, .85%, 9px); background: #101012; border-radius: clamp(12px, 2.6vw, 26px); box-shadow: 0 0 0 1px #2c2c30, 0 24px 50px -28px rgba(22,22,26,.45); }
