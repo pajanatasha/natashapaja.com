@@ -30,7 +30,7 @@
   <link rel="icon" href="/favicon-192.png?v=2" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=11">
+  <link rel="stylesheet" href="/styles.css?v=12">
 </head>
 <body>
   <a class="skip" href="#main">Kalo te përmbajtja</a>
@@ -53,8 +53,8 @@
       <p class="label">Projekti 02 · Treg online · Aplikacion web</p>
       <h1 class="cs__title">HooP</h1>
       <p class="cs__lead">Mendime të sinqerta për një nga vendimet më të mëdha të jetës. Dizajnova një platformë ku njerëzit që do të blejnë ose marrin me qira një shtëpi marrin mendime anonime nga vendasit që e njohin adresën, dhe vendasit paguhen për secilin.</p>
-      <p class="cs__demo"><a class="btn" href="https://hoop-preview.onrender.com/" target="_blank" rel="noopener" data-wake>Provo demon <span aria-hidden="true">↗</span></a></p>
-      <p class="cs__demo-note">Dizajni, i kthyer në një demo që punon, me të dhëna shembull. Nuk duhet regjistrim. Hapja e parë mund të zgjasë deri në një minutë.</p>
+      <p class="cs__demo" hidden><a class="btn" href="https://hoop-preview.onrender.com/" target="_blank" rel="noopener" data-wake>Provo demon <span aria-hidden="true">↗</span></a></p>
+      <p class="cs__demo-note" hidden>Dizajni, i kthyer në një demo që punon, me të dhëna shembull. Nuk duhet regjistrim. Hapja e parë mund të zgjasë deri në një minutë.</p>
 
       <dl class="cs__meta">
         <div><dt class="label">Roli im</dt><dd>UI/UX Designer: kërkim, rrjedha përdoruesi, UX, UI dhe disa ilustrime</dd></div>
@@ -66,9 +66,7 @@
 
     <!-- Hero image -->
     <figure class="cs__hero">
-      <div class="shot" style="aspect-ratio: 1361 / 780">
-        <img lang="en" src="/work/images/hoop/home.jpg" alt="HooP homepage: the headline 'Honest opinions powering important decisions', an address search, and a photo of two people looking at a building" width="1361" height="4000">
-      </div>
+      <div class="pad pad--hero"><div class="pad__screen"><video lang="en" data-film="/work/images/hoop/film-tour.mp4" poster="/work/images/hoop/film-tour.jpg" muted loop playsinline preload="none" aria-label="A walk through HooP: searching an address on the home page, the sections below it, signing in, then the dashboard with surveys, results and balance."></video></div></div>
     </figure>
 
     <!-- Scope numbers -->
@@ -98,13 +96,13 @@
       <div class="cs__body">
         <h2>Nga shënimet ngjitëse te 100+ ekrane</h2>
         <p>Nisa duke hartuar problemin, zgjidhjen, modelin e biznesit dhe mënyrat për të gjetur njerëz që përgjigjen. Pastaj vizatova rrjedhat për tre personat në sistem: <em>kërkuesin</em> që pyet, <em>të anketuarin</em> që përgjigjet dhe <em>administratorin</em> që kontrollon rezultatet.</p>
-        <div class="shot" style="aspect-ratio: 3200 / 1328">
+        <div class="shot shot--zoom" style="aspect-ratio: 3200 / 1328">
           <img lang="en" src="/work/images/hoop/flows.jpg" alt="User flow diagram: research notes on the left; on the right, flows for the requester (registration, request form, payment, rating respondents), the respondent (registration, answering, rewards, referrals, community) and the admin (aggregating responses, statistics)" width="3200" height="1328" loading="lazy">
         </div>
         <p class="caption">Shënime kërkimi dhe rrjedha për kërkuesin (blu), të anketuarin (jeshile) dhe administratorin (vjollcë).</p>
 
         <p>Më pas erdhën skicat e thjeshta për çdo hap, që i shqyrtuam bashkë në Figma para se të shtonim dizajnin vizual.</p>
-        <div class="shot" style="aspect-ratio: 2400 / 2134">
+        <div class="shot shot--zoom" style="aspect-ratio: 2400 / 2134">
           <img lang="en" src="/work/images/hoop/wireframes.jpg" alt="Overview of the full set of grey wireframes: sign-up, survey creation steps, dashboard pages, verification, reviews, community and billing" width="2400" height="2134" loading="lazy">
         </div>
         <p class="caption">Seti i plotë i skicave, para dizajnit vizual.</p>
@@ -155,9 +153,7 @@
           <h3>Besimi vjen para gjithçkaje</h3>
           <p>Mendimet vlejnë vetëm nëse janë të vërteta. Dizajnova një verifikim me dy hapa: së pari personi (dokumenti i identitetit), pastaj çdo adresë që njeh (dëshmi adrese). Çdo hap tregon një status të qartë: <em>Në shqyrtim</em>, pastaj <em>I verifikuar</em>. Nëse dikush provon të verifikojë një adresë para vetes, udhëzohet ta bëjë atë të parën.</p>
           <p class="decision__trade"><span class="label">Kompromisi</span> Më shumë hapa për të anketuarit, ndaj shtova një shirit të forcës së profilit dhe një bonus të vogël pikësh për verifikimin.</p>
-          <div class="shot" style="aspect-ratio: 2000 / 1110">
-            <img lang="en" src="/work/images/hoop/verify.jpg" alt="Verify your address screen: an explanation of why trust matters, what document to upload, a 48-hour review promise, and an upload area" width="2000" height="1643" loading="lazy">
-          </div>
+          <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/hoop/film-verify.mp4" poster="/work/images/hoop/film-verify.jpg" muted loop playsinline preload="none" aria-label="Verifying an address: choosing an address, adding an electricity bill as proof, sending it, and the status Pending with its three steps."></video></div></div>
         </article>
 
         <article class="decision">
@@ -188,13 +184,9 @@
           <span class="label">Vendimi 4</span>
           <h3>Shabllonet të parat, liri kur të duhet</h3>
           <p>Shumica nuk dinë çfarë të pyesin. Prandaj rrjedha nis me disa zgjedhje të thjeshta (sa mendime, cili plan), pastaj një shabllon gati dhe vetëm më pas "Personalizo pyetësorin" me pyetje të tua. Kur dikush arrin kufirin e pyetjeve të planit, nuk e detyrojmë ta ndryshojë. Ia themi qartë dhe i ofrojmë të blejë pyetje të tjera.</p>
-          <div class="shot-pair">
-            <div class="shot" style="aspect-ratio: 2000 / 1160">
-              <img lang="en" src="/work/images/hoop/personalize.jpg" alt="Personalize your survey step: choose how many opinions to collect, from 1 to 5 or more, next to an illustration of two people and a question mark" width="2000" height="1697" loading="lazy">
-            </div>
-            <div class="shot" style="aspect-ratio: 1424 / 1100">
-              <img lang="en" src="/work/images/hoop/templates.jpg" alt="Choose one survey template: a template preview with predefined questions such as a 0 to 10 scale, a text answer and a multiple choice rating" width="1424" height="1920" loading="lazy">
-            </div>
+          <div class="shot-pair pads">
+            <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/hoop/film-personalize.mp4" poster="/work/images/hoop/film-personalize.jpg" muted loop playsinline preload="none" aria-label="Choosing how many opinions to collect. The amount each person earns changes with every number."></video></div></div>
+            <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/hoop/film-template.mp4" poster="/work/images/hoop/film-template.jpg" muted loop playsinline preload="none" aria-label="Filtering the survey templates by topic, opening one and reading its questions."></video></div></div>
           </div>
         </article>
       </div>
@@ -206,10 +198,8 @@
       <div class="cs__body">
         <h2>Nga shumë mendime te një vendim</h2>
         <p>Faqja e rezultateve ka tri pamje: <em>Përmbledhje</em>, <em>Pyetje</em> dhe <em>Individuale</em>. Përmbledhja tregon çdo pyetje si tabelë të pastër me numra dhe përqindje, plus sa njerëz u përgjigjën ose e kaluan.</p>
-        <div class="shot" style="aspect-ratio: 1030 / 1000">
-          <img lang="en" src="/work/images/hoop/results.jpg" alt="Survey results summary: each question shown as a table of answer choices with the number of responses and percentages" width="1030" height="2000" loading="lazy">
-        </div>
-        <p class="caption">Hapi tjetër që do të bëja: grafikë të vegjël pranë çdo tabele, që modelet të duken më shpejt.</p>
+        <div class="pad pad--small"><div class="pad__screen"><video lang="en" data-film="/work/images/hoop/film-results.mp4" poster="/work/images/hoop/film-results.jpg" muted loop playsinline preload="none" aria-label="Survey results: each question as small bar charts with counts and percentages, then the answers of one person."></video></div></div>
+        <p class="caption">Versioni që punon u shton numrave grafikë të vegjël, që modelet të dallohen më shpejt.</p>
       </div>
     </section>
 
@@ -257,6 +247,7 @@
     <span class="label">Dizajnuar nga Natasha</span>
   </footer>
 
-  <script src="/script.js?v=9"></script>
+  <script src="/script.js?v=10"></script>
+  <script src="/work/hoop.js?v=1"></script>
 </body>
 </html>

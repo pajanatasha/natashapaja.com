@@ -30,7 +30,7 @@
   <link rel="icon" href="/favicon-192.png?v=2" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=11">
+  <link rel="stylesheet" href="/styles.css?v=12">
 </head>
 <body>
   <a class="skip" href="#main">Ir al contenido</a>
@@ -53,8 +53,8 @@
       <p class="label">Caso de estudio 02 · Marketplace · Aplicación web</p>
       <h1 class="cs__title">HooP</h1>
       <p class="cs__lead">Opiniones sinceras para una de las decisiones más grandes de la vida. Diseñé una plataforma donde quienes van a comprar o alquilar una casa reciben opiniones anónimas de vecinos que conocen la dirección, y a esos vecinos se les paga por cada una.</p>
-      <p class="cs__demo"><a class="btn" href="https://hoop-preview.onrender.com/" target="_blank" rel="noopener" data-wake>Probar la demo <span aria-hidden="true">↗</span></a></p>
-      <p class="cs__demo-note">El diseño, convertido en una demo que funciona, con datos de ejemplo. No hace falta registrarse. La primera carga puede tardar hasta un minuto.</p>
+      <p class="cs__demo" hidden><a class="btn" href="https://hoop-preview.onrender.com/" target="_blank" rel="noopener" data-wake>Probar la demo <span aria-hidden="true">↗</span></a></p>
+      <p class="cs__demo-note" hidden>El diseño, convertido en una demo que funciona, con datos de ejemplo. No hace falta registrarse. La primera carga puede tardar hasta un minuto.</p>
 
       <dl class="cs__meta">
         <div><dt class="label">Mi rol</dt><dd>UI/UX Designer: investigación, flujos de usuario, UX, UI y algunas ilustraciones</dd></div>
@@ -66,9 +66,7 @@
 
     <!-- Hero image -->
     <figure class="cs__hero">
-      <div class="shot" style="aspect-ratio: 1361 / 780">
-        <img lang="en" src="/work/images/hoop/home.jpg" alt="HooP homepage: the headline 'Honest opinions powering important decisions', an address search, and a photo of two people looking at a building" width="1361" height="4000">
-      </div>
+      <div class="pad pad--hero"><div class="pad__screen"><video lang="en" data-film="/work/images/hoop/film-tour.mp4" poster="/work/images/hoop/film-tour.jpg" muted loop playsinline preload="none" aria-label="A walk through HooP: searching an address on the home page, the sections below it, signing in, then the dashboard with surveys, results and balance."></video></div></div>
     </figure>
 
     <!-- Scope numbers -->
@@ -98,13 +96,13 @@
       <div class="cs__body">
         <h2>De las notas adhesivas a más de 100 pantallas</h2>
         <p>Empecé trazando el problema, la solución, el modelo de negocio y las formas de encontrar a quienes responden. Luego dibujé los flujos de las tres personas del sistema: el <em>solicitante</em> que pregunta, el <em>encuestado</em> que responde y el <em>administrador</em> que revisa los resultados.</p>
-        <div class="shot" style="aspect-ratio: 3200 / 1328">
+        <div class="shot shot--zoom" style="aspect-ratio: 3200 / 1328">
           <img lang="en" src="/work/images/hoop/flows.jpg" alt="User flow diagram: research notes on the left; on the right, flows for the requester (registration, request form, payment, rating respondents), the respondent (registration, answering, rewards, referrals, community) and the admin (aggregating responses, statistics)" width="3200" height="1328" loading="lazy">
         </div>
         <p class="caption">Notas de investigación y flujos del solicitante (azul), el encuestado (verde) y el administrador (morado).</p>
 
         <p>Después llegaron wireframes sencillos para cada paso, que revisamos juntos en Figma antes de añadir el diseño visual.</p>
-        <div class="shot" style="aspect-ratio: 2400 / 2134">
+        <div class="shot shot--zoom" style="aspect-ratio: 2400 / 2134">
           <img lang="en" src="/work/images/hoop/wireframes.jpg" alt="Overview of the full set of grey wireframes: sign-up, survey creation steps, dashboard pages, verification, reviews, community and billing" width="2400" height="2134" loading="lazy">
         </div>
         <p class="caption">El conjunto completo de wireframes, antes del diseño visual.</p>
@@ -155,9 +153,7 @@
           <h3>La confianza va antes que todo lo demás</h3>
           <p>Las opiniones solo cuentan si son reales. Diseñé una verificación en dos pasos: primero la persona (documento de identidad), después cada dirección que conoce (justificante). Cada paso muestra un estado claro: <em>En revisión</em>, luego <em>Verificado</em>. Si alguien intenta verificar una dirección antes que a sí mismo, se le guía para hacer eso primero.</p>
           <p class="decision__trade"><span class="label">Compromiso</span> Más pasos para los encuestados, así que añadí una barra de fuerza del perfil y un pequeño bono de puntos por verificarse.</p>
-          <div class="shot" style="aspect-ratio: 2000 / 1110">
-            <img lang="en" src="/work/images/hoop/verify.jpg" alt="Verify your address screen: an explanation of why trust matters, what document to upload, a 48-hour review promise, and an upload area" width="2000" height="1643" loading="lazy">
-          </div>
+          <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/hoop/film-verify.mp4" poster="/work/images/hoop/film-verify.jpg" muted loop playsinline preload="none" aria-label="Verifying an address: choosing an address, adding an electricity bill as proof, sending it, and the status Pending with its three steps."></video></div></div>
         </article>
 
         <article class="decision">
@@ -188,13 +184,9 @@
           <span class="label">Decisión 4</span>
           <h3>Primero plantillas, libertad cuando haga falta</h3>
           <p>La mayoría no sabe qué preguntar. Por eso el flujo empieza con unas pocas elecciones simples (cuántas opiniones, qué plan), luego una plantilla lista y solo después «Personaliza tu encuesta» con preguntas propias. Cuando alguien llega al límite de preguntas de su plan, no le obligamos a cambiarlo. Se lo decimos con claridad y le ofrecemos comprar más.</p>
-          <div class="shot-pair">
-            <div class="shot" style="aspect-ratio: 2000 / 1160">
-              <img lang="en" src="/work/images/hoop/personalize.jpg" alt="Personalize your survey step: choose how many opinions to collect, from 1 to 5 or more, next to an illustration of two people and a question mark" width="2000" height="1697" loading="lazy">
-            </div>
-            <div class="shot" style="aspect-ratio: 1424 / 1100">
-              <img lang="en" src="/work/images/hoop/templates.jpg" alt="Choose one survey template: a template preview with predefined questions such as a 0 to 10 scale, a text answer and a multiple choice rating" width="1424" height="1920" loading="lazy">
-            </div>
+          <div class="shot-pair pads">
+            <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/hoop/film-personalize.mp4" poster="/work/images/hoop/film-personalize.jpg" muted loop playsinline preload="none" aria-label="Choosing how many opinions to collect. The amount each person earns changes with every number."></video></div></div>
+            <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/hoop/film-template.mp4" poster="/work/images/hoop/film-template.jpg" muted loop playsinline preload="none" aria-label="Filtering the survey templates by topic, opening one and reading its questions."></video></div></div>
           </div>
         </article>
       </div>
@@ -206,10 +198,8 @@
       <div class="cs__body">
         <h2>De muchas opiniones a una decisión</h2>
         <p>La página de resultados tiene tres vistas: <em>Resumen</em>, <em>Pregunta</em> e <em>Individual</em>. El resumen muestra cada pregunta como una tabla limpia con cantidades y porcentajes, y cuántas personas respondieron o la saltaron.</p>
-        <div class="shot" style="aspect-ratio: 1030 / 1000">
-          <img lang="en" src="/work/images/hoop/results.jpg" alt="Survey results summary: each question shown as a table of answer choices with the number of responses and percentages" width="1030" height="2000" loading="lazy">
-        </div>
-        <p class="caption">El siguiente paso que daría: pequeños gráficos junto a cada tabla para que los patrones salten a la vista.</p>
+        <div class="pad pad--small"><div class="pad__screen"><video lang="en" data-film="/work/images/hoop/film-results.mp4" poster="/work/images/hoop/film-results.jpg" muted loop playsinline preload="none" aria-label="Survey results: each question as small bar charts with counts and percentages, then the answers of one person."></video></div></div>
+        <p class="caption">La versión que funciona añade pequeños gráficos a las cifras, para ver los patrones más rápido.</p>
       </div>
     </section>
 
@@ -257,6 +247,7 @@
     <span class="label">Diseñado por Natasha</span>
   </footer>
 
-  <script src="/script.js?v=9"></script>
+  <script src="/script.js?v=10"></script>
+  <script src="/work/hoop.js?v=1"></script>
 </body>
 </html>

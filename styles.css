@@ -791,3 +791,36 @@ html:not([lang="en"]) .hero__title--doodle { font-size: clamp(30px, 4.9vw, 88px)
 /* the KODE screen is a little wide for its card: let its icon rail slip out on the left, so the page fills the frame */
 .cover--kode .cover__win img, .cover--kode .demo { left: -15%; width: 115%; max-width: none; }
 .cover--kode .cover__win img { position: relative; }
+
+/* HooP: films in a thin tablet, diagrams that zoom in place, a chart that draws itself */
+.pad { margin-top: 28px; padding: clamp(4px, .85%, 9px); background: #101012; border-radius: clamp(12px, 2.6vw, 26px); box-shadow: 0 0 0 1px #2c2c30, 0 24px 50px -28px rgba(22,22,26,.45); }
+.pad--hero { margin-top: 0; }
+.pad--small { max-width: 580px; margin-inline: auto; }
+.pads .pad { border-radius: clamp(10px, 1.5vw, 18px); }
+.pad__screen { position: relative; aspect-ratio: 10 / 7; overflow: hidden; border-radius: clamp(7px, 1.7vw, 16px); background: #fefffa; }
+.pads .pad__screen { border-radius: clamp(6px, 1.1vw, 13px); }
+.pad video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+.pad__btn { position: absolute; inset-inline-end: 10px; bottom: 10px; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: rgba(16,16,18,.62); cursor: pointer; opacity: .55; transition: opacity .25s, background .25s; }
+.pad__btn svg { width: 16px; height: 16px; fill: #fff; }
+.pad:hover .pad__btn, .pad__btn:focus-visible { opacity: 1; background: #101012; }
+.shot--zoom { position: relative; cursor: zoom-in; touch-action: pan-y; }
+.shot--zoom.is-zoomed { cursor: grab; touch-action: none; }
+.shot--zoom.is-moving { cursor: grabbing; }
+.shot--zoom img { transform-origin: 0 0; user-select: none; -webkit-user-drag: none; }
+.shot--zoom:focus-visible, .pad__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.zoombar { position: absolute; inset-inline-end: 10px; bottom: 10px; display: flex; background: #fff; border-radius: 10px; box-shadow: 0 4px 18px rgba(22,22,26,.22); overflow: hidden; }
+.zoombar button { width: 38px; height: 38px; display: grid; place-items: center; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; }
+.zoombar button + button { border-inline-start: 1px solid var(--line); }
+.zoombar button:hover:not(:disabled) { background: var(--bg-soft); }
+.zoombar button:disabled { opacity: .3; cursor: default; }
+.zoombar button:focus-visible { outline: 2px solid var(--accent); outline-offset: -3px; }
+.zoombar svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.waits .ch-bar { transform: scaleX(0); transform-box: fill-box; transform-origin: 0 50%; }
+.waits .ch-lab, .waits .ch-sub { opacity: 0; }
+.draws .ch-bar { transform: none; transition: transform 1.1s cubic-bezier(.2,.8,.2,1); }
+.draws .ch-lab, .draws .ch-sub { opacity: 1; transition: opacity .6s .15s; }
+.draws .ch-sub { transition-delay: .7s; }
+.draws .ch-bar--mid { transition-delay: .3s; } .draws .ch-bar--muted { transition-delay: .6s; }
+.pads .pad__btn { width: 28px; height: 28px; inset-inline-end: 7px; bottom: 7px; }
+.pads .pad__btn svg { width: 13px; height: 13px; }
+.cs__chart + .decision__trade { margin-top: 16px; }

@@ -243,4 +243,4 @@ if (workToggle) {
 
 /* The live demo sleeps on its free server: wake it while the visitor is still reading. */
 const demo = document.querySelector('a[data-wake]');
-if (demo) fetch(new URL('/healthz', demo.href), { mode: 'no-cors', cache: 'no-store' }).catch(() => {});
+if (demo && !demo.closest('[hidden]')) fetch(new URL('/healthz', demo.href), { mode: 'no-cors', cache: 'no-store' }).catch(() => {});
