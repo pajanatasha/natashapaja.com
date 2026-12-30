@@ -30,14 +30,8 @@
   <link rel="icon" href="/favicon-192.png?v=2" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,400;9..144,500&family=Schoolbell&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css?v=16">
+  <link rel="stylesheet" href="/styles.css?v=19">
   <style>
-    /* Laptop with a scrollable screen */
-    .laptop { margin: 8px auto 0; max-width: 980px; }
-    .laptop__screen { background: #111; border-radius: 18px 18px 6px 6px; padding: 14px 14px 18px; aspect-ratio: 16 / 10; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; box-shadow: 0 30px 60px -30px rgba(0,0,0,.45); }
-    .laptop__screen img { display: block; width: 100%; height: auto; border-radius: 4px; }
-    .laptop__base { height: 16px; margin: 0 -5%; background: linear-gradient(#d9d6cf, #b9b5ac); border-radius: 0 0 14px 14px; position: relative; }
-    .laptop__base::after { content: ""; position: absolute; left: 50%; top: 0; width: 120px; height: 6px; margin-left: -60px; background: #a8a49b; border-radius: 0 0 8px 8px; }
     .hint { font: 500 12px var(--mono); color: var(--accent); margin-inline-end: 8px; }
     /* Browser window with a scrollable page */
     .win { background: #fff; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: 0 24px 50px -28px rgba(20,20,40,.35); margin-top: 20px; }
@@ -113,13 +107,7 @@
     </section>
 
     <figure class="cs__hero">
-      <div class="laptop">
-        <div lang="en" class="laptop__screen" tabindex="0" aria-label="Rewyld home page design, scrollable">
-          <img lang="en" src="/work/images/rewyld/home.jpg" alt="Rewyld home page: a hero photo with 'Where the wild earth meets the quiet soul', ways to rewyld, a terracotta section about the ancient relationship between humans and land, guides and schools, an illustrated invitation, featured experiences and the footer." width="1200" height="5222">
-        </div>
-        <div class="laptop__base"></div>
-      </div>
-      <figcaption class="caption"><span class="hint">↕ Im Bildschirm scrollen</span> Die Startseite aus dem finalen Design.</figcaption>
+      <div class="pad pad--hero" data-live="/demo/rewyld/" data-live-name="Rewyld" data-live-langs="en sq" data-live-static><div class="pad__screen"><video lang="en" data-film="/work/images/rewyld/film-tour.mp4?v=1" poster="/work/images/rewyld/film-tour.jpg?v=1" muted loop playsinline preload="none" aria-label="A walk through the Rewyld site: leaves on the home page, choosing a feeling, a pathway, the experiences, one retreat, the guides, a profile and the living web."></video></div></div>
     </figure>
 
     <section class="cs__block">
@@ -174,15 +162,16 @@
           <span class="label">Entscheidung 1</span>
           <h3>Finde deinen Moment, kein Produkt</h3>
           <p>Die Seite Experiences liest sich wie eine Einladung: „Find your moment.“ Suchende filtern nach der Art des Erlebnisses (Workshop, Zeremonie, Retreat, Community Call) und danach, was ihnen wichtig ist: Format, Dauer, Ort, Atmosphäre und Sprache. Jede Karte beginnt mit einem Foto und einem ehrlichen Satz zum Erlebnis.</p>
-          <div class="shot" style="aspect-ratio: 1200 / 1380"><img lang="en" src="/work/images/rewyld/experiences.jpg" alt="Experiences page: 'Find your moment' heading, search, category list and filters on the left, a grid of experience cards with photos, and a New section." width="1200" height="2211" loading="lazy"></div>
+          <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/rewyld/film-experiences.mp4?v=1" poster="/work/images/rewyld/film-experiences.jpg?v=1" muted loop playsinline preload="none" aria-label="The Experiences page: choosing a type, filtering by season, keeping one for later."></video></div></div>
+          <p>Nicht alle wissen, wonach sie suchen sollen. Deshalb stellt die Seite Seekers eine einzige Frage: "Was führt dich her?" Jede Antwort öffnet einen Weg und zwei konkrete Termine.</p>
+          <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/rewyld/film-seekers.mp4?v=1" poster="/work/images/rewyld/film-seekers.jpg?v=1" muted loop playsinline preload="none" aria-label="The Seekers page: choosing a feeling changes the photo and the suggested pathway, then the Forest Bathing page opens."></video></div></div>
         </article>
 
         <article class="decision">
           <span class="label">Entscheidung 2</span>
           <h3>Alles, was du für ein Ja brauchst</h3>
           <p>Ein mehrtägiges Retreat ist eine große Entscheidung. Die Detailseite beantwortet alle Fragen der Reihe nach: was es ist, wo es stattfindet (mit Karte), wo man schläft, was man isst, das Programm Tag für Tag, wer es leitet, Fotos, Stimmen und FAQ. Die Buchung bleibt die ganze Zeit in einer Seitenkarte sichtbar.</p>
-          <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>Roots of Stillness: ein viertägiges spirituelles Retreat</span></div><div lang="en" class="win__body" tabindex="0" aria-label="Single experience page, scrollable"><img lang="en" src="/work/images/rewyld/experience.jpg" alt="Single experience page for a 4-day spiritual retreat: photos, title, booking card, details, location map, accommodation, meals, a day-by-day schedule, host, media, testimonials and FAQ." width="1200" height="6966" loading="lazy"></div></div>
-          <p class="caption"><span class="hint">↕ Hier scrollen</span> Die ganze Seite eines Retreats.</p>
+          <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/rewyld/film-trip.mp4?v=1" poster="/work/images/rewyld/film-trip.jpg?v=1" muted loop playsinline preload="none" aria-label="One retreat: the booking card, the drawn map, the cabins, the schedule as a footpath and one day under a moving sun."></video></div></div>
         </article>
 
         <article class="decision">
@@ -190,8 +179,7 @@
           <h3>Profile, die eine Geschichte erzählen</h3>
           <p>Die Seite eines Guides beginnt damit, wer die Person ist, nicht was sie gesammelt hat. Foto, Name und ein kurzer Satz, dann die Erlebnisse, eine persönliche „About“-Geschichte und erst danach Ausbildung und Zertifikate, in sanfterer Form. Stimmen und Medien lassen Suchende den Menschen spüren, bevor sie buchen.</p>
           <p class="quote quote--serif">„Das ist Sara: Hüterin des Feuers, Begleiterin in der Trauer, Zuhörerin der Flüsse.“</p>
-          <div class="win"><div class="win__bar"><i></i><i></i><i></i><span>Guide profile · Sarah Moon Feather</span></div><div lang="en" class="win__body" tabindex="0" aria-label="Guide profile page, scrollable"><img lang="en" src="/work/images/rewyld/guide.jpg" alt="Guide profile: forest header photo, portrait, name and short description, featured experiences, About Sara with story and training, testimonials, a 'Quick connect and learn' section, media and more experiences." width="1200" height="5409" loading="lazy"></div></div>
-          <p class="caption"><span class="hint">↕ Hier scrollen</span> Ein Guide-Profil: zuerst die Geschichte, dann die Nachweise.</p>
+          <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/rewyld/film-guide.mp4?v=1" poster="/work/images/rewyld/film-guide.jpg?v=1" muted loop playsinline preload="none" aria-label="A guide profile: photo, name and story first, then the training, a short call and photos."></video></div></div>
         </article>
 
         <article class="decision">
@@ -203,12 +191,49 @@
             <div><s>Explore more</s><em>→</em><strong>Walk further</strong></div>
             <div><s>Explore more</s><em>→</em><strong>Continue the path</strong></div>
           </div>
+          <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/rewyld/film-book.mp4?v=1" poster="/work/images/rewyld/film-book.jpg?v=1" muted loop playsinline preload="none" aria-label="Booking a place in three quiet steps, ending with a gust of leaves."></video></div></div>
         </article>
       </div>
     </section>
 
     <section class="cs__block cs__split">
-      <p class="label cs__kicker">04 — Was ich gelernt habe</p>
+      <p class="label cs__kicker">04 — Bewegung</p>
+      <div class="cs__body">
+        <h2>Bewegung, vom Wind geliehen</h2>
+        <p>Auf der Startseite fallen Blätter über das Titelbild. Sie folgen deiner Hand, ruhen eine Weile auf der Überschrift und ziehen mit der nächsten Böe weiter. Überschriften wachsen wie Triebe, Fotos öffnen sich wie Samen, und beim Scrollen wächst zwischen zwei Abschnitten eine feine Ranke.</p>
+        <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/rewyld/film-home.mp4?v=1" poster="/work/images/rewyld/film-home.jpg?v=1" muted loop playsinline preload="none" aria-label="The home page: leaves follow the pointer, the vine grows, four suns breathe and the photos float around the invitation."></video></div></div>
+        <p>Auch die Fotos leben: Wasser bewegt sich, Feuer flackert, Gras biegt sich. Zwischen zwei Seiten hebt sich ein Hügel, und der Wind trägt die Blätter hinüber. Wer auf seinem Gerät weniger Bewegung einstellt, sieht alles ruhig.</p>
+        <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/rewyld/film-motion.mp4?v=1" poster="/work/images/rewyld/film-motion.jpg?v=1" muted loop playsinline preload="none" aria-label="Leaves in the wind, then a hill opens the Guides page, where a small bird hops from one answer to the next."></video></div></div>
+      </div>
+    </section>
+
+    <section class="cs__block">
+      <div class="cs__split">
+        <p class="label cs__kicker">05 — Auf dem Handy</p>
+        <div class="cs__body">
+          <h2>Ein Spaziergang, der in eine Hand passt</h2>
+          <p>Auf dem Telefon wird derselbe Weg zu einer Spalte: weniger Worte, größere Fotos, und der Pfad des Programms läuft an der Seite hinunter.</p>
+        </div>
+      </div>
+      <ul class="minis minis--rewyld">
+        <li><div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/rewyld/phone-home.mp4?v=1" poster="/work/images/rewyld/phone-home.jpg?v=1" muted loop playsinline preload="none" aria-label="The home page on a phone, from the leaves to the floating photos."></video></div></div><p class="minis__cap"><b>Ankommen</b> Blätter, acht Wege und ein Moment zum Atmen.</p></li>
+        <li><div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/rewyld/phone-seekers.mp4?v=1" poster="/work/images/rewyld/phone-seekers.jpg?v=1" muted loop playsinline preload="none" aria-label="The Seekers page on a phone, choosing three feelings."></video></div></div><p class="minis__cap"><b>Wählen</b> Ein Gefühl, ein Weg.</p></li>
+        <li><div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/rewyld/phone-trip.mp4?v=1" poster="/work/images/rewyld/phone-trip.jpg?v=1" muted loop playsinline preload="none" aria-label="One retreat on a phone: the booking card, the map, the schedule and the day."></video></div></div><p class="minis__cap"><b>Vertrauen</b> Der Ort, die Tage und der Himmel darüber.</p></li>
+        <li><div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/rewyld/phone-guides.mp4?v=1" poster="/work/images/rewyld/phone-guides.jpg?v=1" muted loop playsinline preload="none" aria-label="The Guides page on a phone, with the bird scene and the open menu."></video></div></div><p class="minis__cap"><b>Dazugehören</b> Eine Szene, die erklärt, was Guides bekommen.</p></li>
+      </ul>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">06 — Funktionierende Demo</p>
+      <div class="cs__body">
+        <h2>Von meiner eigenen Kritik zu einer Website, durch die man gehen kann</h2>
+        <p>2026 habe ich das Design in eine funktionierende Demo verwandelt, auf Englisch und Albanisch, und damit vollendet, was meine Überprüfung verlangt hatte. Geschichten kommen vor Zertifikaten, wiederholte Texte wurden zu neuen Erlebnissen, und "ein lebendiges Netz" kann man jetzt berühren. Guides, Termine und Preise sind Beispiele, nichts wird bezahlt oder gesendet. Sieh sie dir oben auf dieser Seite an oder probiere sie selbst aus.</p>
+        <div class="pad"><div class="pad__screen"><video lang="en" data-film="/work/images/rewyld/film-about.mp4?v=1" poster="/work/images/rewyld/film-about.jpg?v=1" muted loop playsinline preload="none" aria-label="The About page: the story fills with ink, the values open one by one and the living web moves like strings."></video></div></div>
+      </div>
+    </section>
+
+    <section class="cs__block cs__split">
+      <p class="label cs__kicker">07 — Was ich gelernt habe</p>
       <div class="cs__body">
         <h2>Ton ist eine Designentscheidung</h2>
         <p>Die größten Änderungen nach meinem Review waren keine neuen Funktionen. Es ging um den Ton: weniger Kartenstile, mehr Weißraum, Geschichte vor Nachweisen und Worte, die einladen. Bei einem Produkt über Sinn ist das Gefühl das Produkt.</p>
@@ -226,6 +251,8 @@
     <span class="label">Gestaltet von Natasha</span>
   </footer>
 
-  <script src="/script.js?v=8"></script>
+  <script src="/script.js?v=10"></script>
+  <script src="/work/hoop.js?v=3"></script>
+  <script src="/work/live-demo.js?v=2"></script>
 </body>
 </html>

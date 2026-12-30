@@ -877,3 +877,7 @@ html:not([lang="en"]) .hero__title--doodle { font-size: clamp(30px, 4.9vw, 88px)
 /* Tactica: phones on the peach of its homepage card */
 .minis--tactica { background: linear-gradient(135deg, #ffe2d1, #ffc3a3); }
 .cover--tactica .cover__win > video { object-position: left top; }
+
+/* Rewyld: phones on the sand of its homepage card */
+.minis--rewyld { background: linear-gradient(135deg, #eef0d9, #e3d2bb); }
+.cover--rewyld .cover__win > :is(video, img) { object-position: 50% 0; }
