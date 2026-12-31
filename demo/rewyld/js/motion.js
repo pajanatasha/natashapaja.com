@@ -7,6 +7,7 @@
 //   data-trail     the dotted footpath of the schedule
 //   data-drift="n" moves slower or faster than the page
 export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
+export const plain = calm || parent !== window || new URLSearchParams(location.search).has('plain') // pages simply appear: inside a case study's frame, or with ?plain for films
 const EASE = 'cubic-bezier(.2,.8,.2,1)', SOFT = 'cubic-bezier(.6,0,.15,1)', SPRING = 'cubic-bezier(.3,1.5,.5,1)'
 export const wait = ms => new Promise(r => setTimeout(r, ms))
 export const play = (el, frames, o) => {
@@ -26,12 +27,12 @@ const run = {
 const MARKS = Object.keys(run), SEL = MARKS.map(m => `[data-${m}]`).join()
 let eye
 export function enter(root, delay = 0) {
-  eye?.disconnect(); if (calm) return
+  eye?.disconnect(); if (plain) return
   eye = new IntersectionObserver(list => { for (const e of list) if (e.isIntersecting) { eye.unobserve(e.target); go(e.target, 0) } }, { rootMargin: '0px 0px -8% 0px' })
   const go = (el, d) => { el.classList.remove('unseen'); for (const m of MARKS) if (m in el.dataset) run[m](el, d) }
   for (const el of root.querySelectorAll(SEL)) if (el.getBoundingClientRect().top > innerHeight * .92) { el.classList.add('unseen'); eye.observe(el) } else go(el, delay)
 }
-export const refresh = root => { if (!calm) root.querySelectorAll(SEL).forEach(el => MARKS.forEach(m => m in el.dataset && run[m](el, 0))) }
+export const refresh = root => { if (!plain) root.querySelectorAll(SEL).forEach(el => MARKS.forEach(m => m in el.dataset && run[m](el, 0))) }
 
 const clip = v => Math.min(1, Math.max(0, v))
 
@@ -56,7 +57,7 @@ export function follow(root) {
 const sheet = document.getElementById('wipe')
 let busy = false
 export async function cross(swap, tone = '#dfe8c9') {
-  if (calm || document.hidden || busy) return swap()
+  if (plain || document.hidden || busy) return swap()
   busy = true; sheet.classList.add('on'); const s = sheet.firstElementChild; s.style.background = tone
   import('./leaves.js').then(m => m.gustOver(sheet, 7))
   s.animate([{ transform: 'translateY(104%)', borderRadius: '50% 50% 0 0 / 34vh 34vh 0 0' }, { transform: 'none', borderRadius: '50% 50% 0 0 / 0 0 0 0' }], { duration: 620, easing: SOFT, fill: 'both' })

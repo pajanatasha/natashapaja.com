@@ -1,7 +1,7 @@
 import { S, save, reset, flip, t, speak } from './store.js'
 import { ROUTES } from './pages.js'
 import { header, footer } from './parts.js'
-import { cross, enter, follow, calm, wait } from './motion.js'
+import { cross, enter, follow, calm, plain, wait } from './motion.js'
 import { living } from './wind.js'
 import { closeAll, toast, enterBox, book, ask, badMail } from './ui.js'
 import { guide } from './data.js'
@@ -51,7 +51,8 @@ const q = new URLSearchParams(location.search), start = document.getElementById(
 if (q.has('fresh')) reset(); await speak(q.get('lang') || S.lang)
 draw(where(), true)
 ;(async () => {
-  if (!calm && !document.hidden) await Promise.all([wait(1250), Promise.race([document.fonts.ready, wait(2600)])])
+  if (plain) start.remove()
+  else if (!document.hidden) await Promise.all([wait(1250), Promise.race([document.fonts.ready, wait(2600)])])
   start.classList.add('gone'); setTimeout(() => start.remove(), 1100); enter(document.body, calm ? 0 : 380)
   if (parent !== window) parent.postMessage({ demo: 'ready' }, '*') // shown inside a case study: the page may lift its curtain
   if (q.has('walk')) import('./walk.js').then(m => m.walk())
