@@ -880,4 +880,10 @@ html:not([lang="en"]) .hero__title--doodle { font-size: clamp(30px, 4.9vw, 88px)
 
 /* Rewyld: phones on the sand of its homepage card */
 .minis--rewyld { background: linear-gradient(135deg, #eef0d9, #e3d2bb); }
-.cover--rewyld .cover__win > :is(video, img) { object-position: 50% 0; }
+/* the card and three figures are a device in the forest: no browser bar, no tablet frame */
+.cover--rewyld .cover__win::before { display: none; }
+.cover--rewyld .leaves { inset: 0; }
+.cover--rewyld .cover__win > :is(video, img) { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 45% 60%; }
+.pad--scene { margin-top: 0; padding: 0; background: none; box-shadow: none; }
+.pad--scene .pad__screen { background: #2c3a22; border-radius: clamp(12px, 2vw, 22px); }
+.cs__block + .cs__hero:has(.pad--scene) { margin-top: clamp(40px, 6vw, 88px); }

@@ -21,7 +21,7 @@ export function leaves(host, { seats = [], many = 26, floor = true } = {}) {
   const g = cv.getContext('2d'), near = INKS.map(c => sprite(c, 7)), mid = INKS.map(c => sprite(c, 0))
   let W = 0, H = 0, spots = [], id = 0, seen = true, last = performance.now(), wind = 0, gust = 0, next = last + 4200, lift = 0, sy = scrollY
   const all = []
-  const born = (l, first) => { const z = Math.random(); l.z = z < .15 ? 2 : z < .75 ? 1 : 0; l.s = [rnd(14, 20), rnd(26, 42), rnd(64, 118)][l.z] * (W < 600 ? .74 : 1); l.k = Math.random() * INKS.length | 0; l.x = rnd(-.25, 1) * W; l.y = first ? rnd(-.5, .9) * H : rnd(-140, -40); l.vx = 0; l.vy = rnd(22, 46) * (1 + l.z * .5); l.a = rnd(0, 6.3); l.va = rnd(-1, 1); l.t = rnd(0, 6.3); l.vt = rnd(.9, 2.2); l.o = first ? 1 : 0; l.rest = 0; l.can = l.z === 1 && Math.random() < .6; return l }
+  const born = (l, first) => { const z = Math.random(); l.z = z < .75 ? 1 : 0; l.s = [rnd(14, 20), rnd(26, 42), rnd(64, 118)][l.z] * (W < 600 ? .74 : 1); l.k = Math.random() * INKS.length | 0; l.x = rnd(-.25, 1) * W; l.y = first ? rnd(-.5, .9) * H : rnd(-140, -40); l.vx = 0; l.vy = rnd(22, 46) * (1 + l.z * .5); l.a = rnd(0, 6.3); l.va = rnd(-1, 1); l.t = rnd(0, 6.3); l.vt = rnd(.9, 2.2); l.o = first ? 1 : 0; l.rest = 0; l.can = l.z === 1 && Math.random() < .6; return l }
   const size = () => {
     const d = Math.min(devicePixelRatio || 1, 2), b = host.getBoundingClientRect(); W = b.width; H = b.height; if (!W) return
     cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0)

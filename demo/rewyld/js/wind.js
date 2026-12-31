@@ -1,5 +1,5 @@
 // Living photos. A small shader moves only the parts of a still photo that would move outside:
-// grass sways, water ripples, mist drifts, fire flickers. No video files.
+// grass sways, water ripples, mist drifts, sparks rise from a still fire. No video files.
 // Shapes are drawn in fractions of the photo: [x, y].
 import { calm } from './motion.js'
 const ALL = [[[0, 0], [1, 0], [1, 1], [0, 1]]]
@@ -34,12 +34,11 @@ void main(){
   vec2 p=win.xy+s*win.zw,u=p,A=vec2(asp,1.);vec4 m=texture2D(msk,p);float w=0.;
   if(sway>0.){float wave=n(vec2(p.x*asp*2.2-t*.55,p.y*1.6+t*.1))-.42,tip=n(vec2(p.x*asp*9.-t*1.3,p.y*7.+t*.4))-.5;float k=m.r*sway*(1.+gust*2.4);u.x+=k*(wave*1.7+tip*.55);u.y+=k*tip*.4;}
   if(ripple>0.&&m.g>.01){float far=mix(1.8,.8,p.y);w=n(vec2(p.x*34.*asp*far,p.y*120.*far-t*1.1))+n(vec2(p.x*60.*asp*far+t*.6,p.y*170.*far+t*.7))-1.;u+=m.g*ripple*vec2(w*1.2,w*.7);}
-  if(fire.z>0.){vec2 e=(p-fire.xy)/fire.zw;float r=smoothstep(1.,.2,length(e));u.x+=r*.012*(n(vec2(p.x*60.,p.y*30.+t*5.))-.5)*(1.-e.y);u.y+=r*.02*(n(vec2(p.x*50.+9.,p.y*24.+t*6.))-.5);}
   vec3 c=texture2D(tex,clamp(u,.001,.999)).rgb;float L=dot(c,vec3(.3,.59,.11));
   if(ripple>0.)c+=m.g*smoothstep(.4,.95,w)*(.05+L*.35)*vec3(1.,.97,.9);
   if(mist>0.){float k=fbm(p*A*1.9+vec2(t*.05,-t*.012)),q=fbm(p*A*3.4+vec2(t*.09,t*.02));c=mix(c,mix(c,vec3(.93,.95,.93),.75),clamp((k*.7+q*.3-.42)*mist*1.7,0.,.6)*(.35+L));}
   if(light>0.){float a=(p.x*asp*.9+p.y*.75);float k=n(vec2(a*5.-t*.09,t*.07))*.6+n(vec2(a*13.+t*.12,t*.1))*.4;c*=1.+light*(k-.5)*.75*(1.15-p.y*.5);}
-  if(fire.z>0.){vec2 d=(p-fire.xy)*A;float f=.7+.3*n(vec2(t*5.,1.))+.14*sin(t*17.);c+=vec3(1.,.5,.16)*f*(exp(-dot(d,d)/.012)*.34+exp(-dot(d,d)/.12)*.16*L*2.);
+  if(fire.z>0.){vec2 d=(p-fire.xy)*A;c+=vec3(1.,.5,.16)*(.8+.06*sin(t*.9))*(exp(-dot(d,d)/.012)*.34+exp(-dot(d,d)/.12)*.16*L*2.);
     for(int i=0;i<9;i++){float o=float(i),y=fract(t*(.13+h(vec2(o,2.))*.12)+h(vec2(o,7.)));vec2 q=fire.xy+vec2((h(vec2(o,1.))-.5)*.07+sin(t*1.7+o*2.)*.014*y,.02-y*.42);c+=vec3(1.,.62,.24)*smoothstep(.0042,.0,length((p-q)*A))*(1.-y);}}
   if(seeds>0.){for(int i=0;i<3;i++){float f=float(i);vec2 q=p*A*(7.+f*6.)+vec2(-t*(.18+f*.09)*(1.+gust),t*(.05-f*.035)+sin(t*.4+f)*.3);vec2 k=floor(q);float o=h(k+f*17.);vec2 d=fract(q)-.5-vec2(sin(t*.7+o*6.3),cos(t*.5+o*9.))*.3;c+=vec3(1.,.95,.78)*step(.88,o)*smoothstep(.075-f*.012,.0,length(d))*seeds*(.45+.4*sin(t*1.4+o*40.));}}
   gl_FragColor=vec4(c,1.);}`
