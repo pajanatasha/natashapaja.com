@@ -40,7 +40,7 @@ void main(){
   if(light>0.){float a=(p.x*asp*.9+p.y*.75);float k=n(vec2(a*5.-t*.09,t*.07))*.6+n(vec2(a*13.+t*.12,t*.1))*.4;c*=1.+light*(k-.5)*.75*(1.15-p.y*.5);}
   if(fire.z>0.){vec2 d=(p-fire.xy)*A;c+=vec3(1.,.5,.16)*(.8+.06*sin(t*.9))*(exp(-dot(d,d)/.012)*.34+exp(-dot(d,d)/.12)*.16*L*2.);
     for(int i=0;i<9;i++){float o=float(i),y=fract(t*(.13+h(vec2(o,2.))*.12)+h(vec2(o,7.)));vec2 q=fire.xy+vec2((h(vec2(o,1.))-.5)*.07+sin(t*1.7+o*2.)*.014*y,.02-y*.42);c+=vec3(1.,.62,.24)*smoothstep(.0042,.0,length((p-q)*A))*(1.-y);}}
-  if(seeds>0.){for(int i=0;i<3;i++){float f=float(i);vec2 q=p*A*(7.+f*6.)+vec2(-t*(.18+f*.09)*(1.+gust),t*(.05-f*.035)+sin(t*.4+f)*.3);vec2 k=floor(q);float o=h(k+f*17.);vec2 d=fract(q)-.5-vec2(sin(t*.7+o*6.3),cos(t*.5+o*9.))*.3;c+=vec3(1.,.95,.78)*step(.88,o)*smoothstep(.075-f*.012,.0,length(d))*seeds*(.45+.4*sin(t*1.4+o*40.));}}
+  if(seeds>0.){for(int i=0;i<2;i++){float f=float(i);vec2 q=p*A*(7.+f*6.)+vec2(-t*(.18+f*.09)*(1.+gust),t*(.05-f*.035)+sin(t*.4+f)*.3);vec2 k=floor(q);float o=h(k+f*17.);vec2 d=fract(q)-.5-vec2(sin(t*.7+o*6.3),cos(t*.5+o*9.))*.3;c+=vec3(1.,.95,.78)*step(.992,o)*smoothstep(.075-f*.012,.0,length(d))*seeds*(.32+.28*sin(t*1.4+o*40.));}}
   gl_FragColor=vec4(c,1.);}`
 const all = new Set(); let id = 0, gust = 0
 const loop = now => { id = 0; gust *= .97; for (const f of all) if (f.seen) f.draw(now / 1000); if ([...all].some(f => f.seen)) id = requestAnimationFrame(loop) }
