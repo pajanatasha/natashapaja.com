@@ -887,3 +887,9 @@ html:not([lang="en"]) .hero__title--doodle { font-size: clamp(30px, 4.9vw, 88px)
 .pad--scene { margin-top: 0; padding: 0; background: none; box-shadow: none; }
 .pad--scene .pad__screen { background: #2c3a22; border-radius: clamp(12px, 2vw, 22px); }
 .cs__block + .cs__hero:has(.pad--scene) { margin-top: clamp(40px, 6vw, 88px); }
+
+/* GiG: phones on the lilac of its card, the card is one device on a plain colour */
+.minis--gig { background: #e6dcff; }
+.cover--full .cover__win::before { display: none; }
+.cover--full .cover__win { inset: 0; width: 100%; height: 100%; }
+.cover--full .cover__win > :is(video, img) { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; }
