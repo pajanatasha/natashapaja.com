@@ -1,7 +1,7 @@
 import { S, save, reset, flip, t, speak } from './store.js'
 import { ROUTES } from './pages.js'
 import { header, footer, toast, box, shut, retop } from './parts.js'
-import { cross, enter, videos, calm, plain, wait } from './motion.js'
+import { enter, videos, calm, plain, wait } from './motion.js'
 import { course } from './data.js'
 const main = document.getElementById('main'), top = document.getElementById('top'), foot = document.getElementById('foot'), html = document.documentElement
 let leave, here = ''
@@ -11,10 +11,10 @@ const toSpot = soft => { const el = spot() && document.getElementById(spot()); i
 function draw(still) {
   const [r, id] = match(path()), p = path(); leave?.(); html.lang = S.lang; document.body.className = r.cls || ''; document.querySelector('.skip').textContent = t('Skip to content¦Kalo te përmbajtja'); top.innerHTML = header(p); foot.innerHTML = footer()
   const v = document.createElement('div'); v.className = 'view'; v.innerHTML = r.html(id); main.replaceChildren(v); if (full() !== here) scrollTo({ top: 0, behavior: 'instant' }); here = full()
-  leave = r.mount?.(v, id); videos(v); const h = v.querySelector('h1'); document.title = (p !== '/home' && h ? (h.querySelector('.sr') || h).textContent.trim() + ' · ' : '') + 'GiG'; toSpot(); if (!still) enter(v, calm ? 0 : 200)
+  leave = r.mount?.(v, id); videos(v); const h = v.querySelector('h1'); document.title = (p !== '/home' && h ? (h.querySelector('.sr') || h).textContent.trim() + ' · ' : '') + 'GiG'; toSpot(); if (!still) enter(v, 0)
 }
 addEventListener('redraw', () => { const y = scrollY; draw(true); scrollTo({ top: y, behavior: 'instant' }) }); addEventListener('redraw-top', () => { top.innerHTML = header(path()) })
-addEventListener('hashchange', () => { shut(); menu(false); drops(); const same = path() === here.split('?')[0]; if (same) { if (spot()) { here = full(); return toSpot(true) } const y = scrollY; draw(true); if (!path().startsWith('/courses')) scrollTo({ top: y, behavior: 'instant' }); return } cross(() => { draw(); main.focus({ preventScroll: true }) }) })
+addEventListener('hashchange', () => { shut(); menu(false); drops(); const same = path() === here.split('?')[0]; if (same) { if (spot()) { here = full(); return toSpot(true) } const y = scrollY; draw(true); if (!path().startsWith('/courses')) scrollTo({ top: y, behavior: 'instant' }); return } draw(); main.focus({ preventScroll: true }) })
 const menu = on => { top.classList.toggle('open', on); html.classList.toggle('locked', on); top.querySelector('.burger')?.setAttribute('aria-expanded', on) }
 const drops = but => top.querySelectorAll('.drop > button').forEach(b => { if (b !== but) { b.setAttribute('aria-expanded', false); b.nextElementSibling.hidden = true } })
 const fly = from => { if (calm) return; const c = document.getElementById('cart'); if (!c || !from) return; const a = from.getBoundingClientRect(), b = c.getBoundingClientRect(), d = document.createElement('i'); d.className = 'fly'; document.body.append(d); d.animate([{ transform: `translate(${a.left + a.width / 2}px,${a.top}px) scale(1.4)` }, { transform: `translate(${(a.left + b.left) / 2}px,${Math.min(a.top, b.top) - 60}px) scale(1.8) rotate(160deg)`, offset: .5 }, { transform: `translate(${b.left + 12}px,${b.top + 12}px) scale(.3) rotate(320deg)` }], { duration: 700, easing: 'ease-in-out' }).finished.finally(() => d.remove()) }

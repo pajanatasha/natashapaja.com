@@ -7,7 +7,7 @@
 export const calm = matchMedia('(prefers-reduced-motion: reduce)').matches
 export const plain = calm || new URLSearchParams(location.search).has('plain')
 export const wait = ms => new Promise(r => setTimeout(r, ms))
-const EASE = 'cubic-bezier(.2,.8,.2,1)', SHARP = 'cubic-bezier(.7,0,.2,1)'
+const EASE = 'cubic-bezier(.2,.8,.2,1)'
 const play = (el, f, o) => { const a = el.animate(f, { easing: EASE, fill: 'backwards', ...o }); setTimeout(() => { if (a.playState !== 'finished') a.finish() }, (o.delay || 0) + o.duration + 500); return a } // content must never stay hidden
 export const title = (text, tag = 'h2', cls = '') => `<${tag} class="${cls}" data-title><span class="sr">${text}</span><span aria-hidden="true">${text.split(' ').map(w => `<span class="w"><b>${w}</b></span>`).join(' ')}</span></${tag}>`
 const run = {
@@ -39,16 +39,6 @@ export function stage(el) {
   const step = now => { if (!live) return; id = requestAnimationFrame(step); if (scrollY > innerHeight) return; x += (tx - x) * .06; y += (ty - y) * .06
     parts.forEach((p, i) => { const k = +p.dataset.deep, s = Math.sin(now / 1900 + i * 1.7); p.style.transform = `translate(${(x * k + s * k * .1).toFixed(2)}px,${(y * k * .6 + Math.cos(now / 2300 + i) * k * .1).toFixed(2)}px) rotate(${(x * k * .03 + s * k * .012).toFixed(2)}deg)` }) }
   el.addEventListener('pointermove', move); id = requestAnimationFrame(step); return () => { live = false; cancelAnimationFrame(id) }
-}
-// Between two pages three shards cut across the screen.
-const sheet = document.getElementById('wipe'); let busy = false
-export async function cross(swap) {
-  if (plain || document.hidden || busy) return swap()
-  busy = true; sheet.innerHTML = '<i></i><i></i><i></i>'; sheet.classList.add('on'); const s = [...sheet.children]
-  const A = 'polygon(-60% 100%,-60% 100%,-30% 100%,-90% 100%)', B = 'polygon(-60% 0%,130% -20%,160% 120%,-90% 100%)', C = 'polygon(130% 0%,130% -20%,160% 120%,160% 100%)'
-  s.forEach((e, i) => e.animate([{ clipPath: 'polygon(-60% 0%,-60% -20%,-30% 120%,-90% 100%)' }, { clipPath: B }], { duration: 480, delay: i * 70, easing: SHARP, fill: 'both' }))
-  await wait(630)
-  try { swap() } finally { s.reverse().forEach((e, i) => e.animate([{ clipPath: B }, { clipPath: C }], { duration: 520, delay: 60 + i * 70, easing: SHARP, fill: 'both' })); setTimeout(() => { sheet.classList.remove('on'); sheet.innerHTML = ''; busy = false }, 800) }
 }
 export function party(root) { // after a passed test
   if (calm) return; const box = document.createElement('div'); box.className = 'party'; root.append(box); const col = ['#844aff', '#ecf2ae', '#eb5528', '#c1a4ff', '#3d3bf6', '#d8dafc']
