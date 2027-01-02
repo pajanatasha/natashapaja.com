@@ -24,6 +24,7 @@ function mount(v, q) {
   const find = $('.find input', v); if (find) { let a = ''; const go = () => { $('.names', v).innerHTML = filterTeam(find.value, a) }; find.oninput = go; $$('.chips button', v).forEach(b => b.onclick = () => { a = b.dataset.a; $$('.chips button', v).forEach(k => k.setAttribute('aria-pressed', k === b)); go() }) }
   $$('.pick button', v).forEach(b => b.onclick = () => { $$('.pick button', v).forEach(k => k.setAttribute('aria-pressed', k === b)); $('.jl', v).innerHTML = jobList(b.dataset.j) })
   $$('[data-draw]', v).forEach(drawing)
+  $$('[data-flip]', v).forEach(b => b.onclick = () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'))
   // photo follows the pointer inside a card
   $$('.cap', v).forEach(c => c.onpointermove = e => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX - r.left) / r.width - .5); c.style.setProperty('--y', (e.clientY - r.top) / r.height - .5) })
   if (matchMedia('(hover:none)').matches) { const io = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('show', e.isIntersecting)), { rootMargin: '-38% 0px -38% 0px' }); $$('.cap', v).forEach(c => io.observe(c)); off.push(() => io.disconnect()) }
